@@ -488,6 +488,16 @@
 
 > 提取自 trae.cn 的深色开发者工具美学。纯黑虚空（#0A0B0D / #000）上以薄荷绿（#32F08C）为唯一强调色，点阵像素云 Hero 由数千抖动方块构成；等宽绿色编号 `[01]` 组织功能卡片，演示面板用虚线连接器与色块节点呈现"设计图"质感；2px/4px 锐角体系与菱形 ◆ 母题贯穿细节，页脚以巨型裁切字标绿带收尾。终端般的锋利与信号感。
 
+### [Understory Linework](./templates/Understory-Linework/)
+
+<p>
+  <img src="./assets/screenshots/Understory-Linework-01-understory-hero.png" width="32.5%" alt="Understory Linework — understory hero" />
+  <img src="./assets/screenshots/Understory-Linework-02-machines-diagram.png" width="32.5%" alt="Understory Linework — machines diagram" />
+  <img src="./assets/screenshots/Understory-Linework-03-dark-cta-footer.png" width="32.5%" alt="Understory Linework — dark CTA footer" />
+</p>
+
+> 锌灰单色画布上的手绘线稿"林下层"与等距线稿图解：三层景深插图（blur 3.5 / 0.35 / 13px）随风摆动并响应指针弹簧，蝴蝶受惊飞离再换枝降落，等距设备图解带 9s 虚线脉冲，1px 环 + 单一柔影的产品窗口配 340ms 共享布局胶囊指示器；深浅双主题，prefers-reduced-motion 全量降级。示例文案与名称均为测试数据。
+
 ### [Vaporwave](./templates/Vaporwave/)
 
 <p>

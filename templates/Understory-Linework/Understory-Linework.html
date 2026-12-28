@@ -1,0 +1,2386 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understory Linework — 组件库模板</title>
+<meta name="description" content="锌灰单色画布 + 手绘线稿林下层插图 + 等距线稿图解的组件库模板。示例文案与名称均为测试数据。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   1. Token 层 —— 页面级 Token（Light 默认 / Dark 翻转）
+   ============================================================ */
+:root{
+  color-scheme: light;
+
+  /* 页面表面与文字 */
+  --color-background:#fff;
+  --color-foreground:#18181b;
+  --color-muted:#f4f4f5;
+  --color-muted-foreground:#52525b;
+  --color-extra-muted-foreground:#6b6b74;
+  --color-card:#f5f5f6;
+  --color-popover:#fff;
+  --color-border:#e4e4e7;
+  --color-primary:#3f3f46;
+  --color-primary-foreground:#fff;
+  --color-accent-text:#3f3f46;
+  --color-emphasis:#a1a1aa;
+  --color-secondary:#ececee;
+  --color-secondary-foreground:#18181b;
+
+  /* 发丝边与表面态 */
+  --color-hairline:#18181b17;
+  --color-hairline-strong:#18181b29;
+  --color-tick:#18181b3d;
+  --color-surface-subtle:#18181b06;
+  --color-surface-hover:#18181b0b;
+  --color-surface-active:#18181b14;
+  --color-surface-code:#f7f7f8;
+  --color-surface-code-header:#18181b09;
+  --color-prose:#18181bc7;
+  --color-prose-strong:#18181beb;
+
+  /* 语义色（低饱和墨色） */
+  --color-status-success:#3e704a;
+  --color-status-warning:#8f6224;
+  --color-status-danger:#9d433b;
+  --color-dot-success:#299f51;
+  --color-dot-warning:#b37824;
+  --color-dot-danger:#dc2626;
+  --color-dot-running:#268ae0;
+
+  /* 环、浮层、窗口 */
+  --color-overlay-backdrop:#18181b59;
+  --color-ring:#18181b52;
+  --color-popover-shadow:#18181b1f;
+  --color-mockup-ring:#18181b1f;
+  --color-mockup-shadow:#18181b24;
+
+  /* 图解舞台与线稿 */
+  --color-stage-top:#f6f6f7;
+  --color-stage-bottom:#eeeef0;
+  --color-stage-ring:#18181b0f;
+  --color-drawing-side:#f3f3f5;
+  --color-drawing-top:#fbfbfc;
+
+  /* 产品窗口内部（与页面 Token 分离） */
+  --color-mock-surface0:#fff;
+  --color-mock-surface1:#fafafa;
+  --color-mock-surface2:#f4f4f5;
+  --color-mock-surface3:#e4e4e7;
+  --color-mock-surface4:#d4d4d8;
+  --color-mock-sidebar:#f4f4f5;
+  --color-mock-sidebar-selected:#d4d4d5;
+  --color-mock-glass:#fbfbfb;
+  --color-mock-fg:#1a1a1e;
+  --color-mock-fg-muted:#71717a;
+  --color-mock-border:#e4e4e7;
+  --color-mock-border-accent:#dcdce0;
+  --color-mock-accent:#20744a;
+  --color-mock-accent-bright:#1e7e48;
+  --color-mock-destructive:#b04138;
+  --color-mock-success:#3e704a;
+  --color-mock-danger:#9d433b;
+  --color-mock-warning:#7b5d39;
+  --color-mock-merged:#7347af;
+  --color-mock-dot-success:#299f51;
+  --color-mock-dot-danger:#f12e2f;
+  --color-mock-dot-warning:#b37824;
+  --color-mock-dot-running:#268ae0;
+  --color-mock-diff-add:#3e704a1a;
+  --color-mock-diff-remove:#9d433b17;
+  --color-mock-diff-add-fg:#15803d;
+  --color-mock-diff-remove-fg:#b91c1c;
+
+  /* 代码语法着色 */
+  --color-syn-keyword:#cf222e;
+  --color-syn-comment:#6e7781;
+  --color-syn-string:#0a3069;
+  --color-syn-number:#0550ae;
+  --color-syn-function:#8250df;
+  --color-syn-tag:#116329;
+  --color-syn-property:#0550ae;
+  --color-syn-variable:#24292f;
+  --color-syn-punctuation:#24292f;
+  --color-syn-operator:#0550ae;
+
+  /* 林下层插图 */
+  --understory-ground:#fbfbfb;
+  --understory-ink:#dadadd;
+  --understory-far:#f5f5f6;
+  --understory-near:#f1f1f2;
+  --understory-near-opacity:.45;
+  --understory-butterfly:#5f5f66;
+  --understory-butterfly-opacity:.66;
+  --understory-fade-solid:78px;
+  --understory-fade-end:210px;
+  --understory-fade-opacity:1;
+
+  /* 字体 */
+  --font-sans:"Geist Variable","Geist",ui-sans-serif,system-ui,sans-serif;
+  --font-display:"Plus Jakarta Sans Variable","Plus Jakarta Sans","Geist Variable","Geist",ui-sans-serif,system-ui,sans-serif;
+  --font-mock:-apple-system,BlinkMacSystemFont,var(--font-sans);
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+
+  /* 圆角 */
+  --radius-xs:3px;
+  --radius-sm:4px;
+  --radius-md:6px;
+  --radius-lg:8px;
+  --radius-bubble:11px;
+  --radius-card:14px;
+  --radius-2xl:16px;
+  --radius-stage:20px;
+  --radius-pill:9999px;
+
+  /* 动效 */
+  --ease-standard:cubic-bezier(.4,0,.2,1);
+  --ease-layout:cubic-bezier(.22,.61,.36,1);
+  --duration-fast:150ms;
+  --duration-layout:340ms;
+}
+
+html[data-theme="dark"]{
+  color-scheme: dark;
+  --color-background:#000;
+  --color-foreground:#fafafa;
+  --color-muted:#0a0a0a;
+  --color-muted-foreground:#a1a1aa;
+  --color-extra-muted-foreground:#71717a;
+  --color-card:#0e0e0e;
+  --color-popover:#0f0f0f;
+  --color-border:#1c1c1c;
+  --color-primary:#d4d4d8;
+  --color-primary-foreground:#000;
+  --color-accent-text:#d4d4d8;
+  --color-emphasis:#3a3a3a;
+  --color-secondary:#181818;
+  --color-secondary-foreground:#fafafa;
+  --color-hairline:#ffffff14;
+  --color-hairline-strong:#ffffff24;
+  --color-tick:#ffffff40;
+  --color-surface-subtle:#ffffff05;
+  --color-surface-hover:#ffffff0d;
+  --color-surface-active:#ffffff17;
+  --color-surface-code:#0a0a0a;
+  --color-surface-code-header:#ffffff06;
+  --color-prose:#ffffffa8;
+  --color-prose-strong:#ffffffd9;
+  --color-status-success:#6cb17b;
+  --color-status-warning:#c09664;
+  --color-status-danger:#d8847b;
+  --color-dot-success:#35c264;
+  --color-dot-warning:#db932e;
+  --color-dot-danger:#d8847b;
+  --color-dot-running:#4da3ff;
+  --color-overlay-backdrop:#000000a6;
+  --color-ring:#ffffff4d;
+  --color-popover-shadow:#00000073;
+  --color-mockup-ring:#ffffff24;
+  --color-mockup-shadow:#000000a6;
+  --color-stage-top:#161616;
+  --color-stage-bottom:#0b0b0b;
+  --color-stage-ring:#ffffff0f;
+  --color-drawing-side:#0d0d0d;
+  --color-drawing-top:#131313;
+  --color-mock-surface0:#000;
+  --color-mock-surface1:#0a0a0a;
+  --color-mock-surface2:#181818;
+  --color-mock-surface3:#303030;
+  --color-mock-surface4:#454545;
+  --color-mock-sidebar:#000;
+  --color-mock-sidebar-selected:#1d1d1d;
+  --color-mock-glass:#202020;
+  --color-mock-fg:#fafafa;
+  --color-mock-fg-muted:#a1a1aa;
+  --color-mock-border:#161616;
+  --color-mock-border-accent:#252525;
+  --color-mock-accent:#20744a;
+  --color-mock-accent-bright:#7ccba0;
+  --color-mock-destructive:#c64f43;
+  --color-mock-success:#6cb17b;
+  --color-mock-danger:#d8847b;
+  --color-mock-warning:#c09664;
+  --color-mock-merged:#a78bfa;
+  --color-mock-diff-add:#6cb17b26;
+  --color-mock-diff-remove:#d8847b26;
+  --color-mock-diff-add-fg:#7ccba0;
+  --color-mock-diff-remove-fg:#d8847b;
+  --color-syn-keyword:#ff7b72;
+  --color-syn-comment:#8b949e;
+  --color-syn-string:#a5d6ff;
+  --color-syn-number:#79c0ff;
+  --color-syn-function:#d2a8ff;
+  --color-syn-tag:#7ee787;
+  --color-syn-property:#79c0ff;
+  --color-syn-variable:#e6edf3;
+  --color-syn-punctuation:#e6edf3;
+  --color-syn-operator:#79c0ff;
+  --understory-ground:#030303;
+  --understory-ink:#2c2c2c;
+  --understory-far:#0b0b0b;
+  --understory-near:#111111;
+  --understory-near-opacity:.5;
+  --understory-butterfly:#8c8c8c;
+  --understory-butterfly-opacity:.72;
+  --understory-fade-solid:44px;
+  --understory-fade-end:176px;
+  --understory-fade-opacity:.9;
+}
+
+/* ============================================================
+   2. 基础排版
+   ============================================================ */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--color-background);
+  color:var(--color-foreground);
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+svg{display:block}
+code,pre{font-family:var(--font-mono)}
+
+h1,h2,h3{font-family:var(--font-display);font-weight:600;text-wrap:balance}
+h1{font-size:clamp(36px,4.2vw,60px);line-height:1.02;letter-spacing:-.025em}
+h2{font-size:clamp(26px,2.3vw,32px);line-height:1.16;letter-spacing:-.022em}
+h2.display{font-size:clamp(30px,3.1vw,44px);letter-spacing:-.028em;line-height:1.16}
+h3{font-size:24px;line-height:1.2;letter-spacing:-.022em}
+h4{font-size:15px;line-height:1.5;font-weight:500}
+
+.lead{font-size:18px;line-height:1.625;color:var(--color-muted-foreground);max-width:512px}
+.section-lead{font-size:17px;line-height:1.55;color:var(--color-muted-foreground);max-width:38rem}
+.statement{font-family:var(--font-display);font-size:clamp(22px,2vw,28px);line-height:1.3;font-weight:500;letter-spacing:-.014em;color:var(--color-muted-foreground);max-width:46rem;text-wrap:balance}
+.muted{color:var(--color-muted-foreground)}
+.small{font-size:13.5px;line-height:1.5}
+.tiny{font-size:12px;line-height:1.5;color:var(--color-extra-muted-foreground)}
+.label{font-family:var(--font-mono);font-size:11px;line-height:1.43;text-transform:uppercase;letter-spacing:.12em;color:var(--color-extra-muted-foreground)}
+.mono{font-family:var(--font-mono)}
+
+/* ============================================================
+   3. 布局
+   ============================================================ */
+.container{width:100%;max-width:1160px;margin-inline:auto;padding-inline:20px}
+@media (min-width:640px){.container{padding-inline:32px}}
+@media (min-width:768px){.container{padding-inline:56px}}
+
+.section{margin-top:96px}
+@media (min-width:768px){.section{margin-top:128px}}
+@media (min-width:1024px){.section{margin-top:168px}}
+.section--tight{margin-top:64px}
+@media (min-width:768px){.section--tight{margin-top:96px}}
+@media (min-width:1024px){.section--tight{margin-top:120px}}
+
+.split{display:grid;gap:40px}
+@media (min-width:1024px){
+  .split{grid-template-columns:minmax(0,392px) minmax(0,1fr);column-gap:56px;align-items:center}
+}
+@media (min-width:1280px){.split{column-gap:80px}}
+.split--start{align-items:start}
+
+.grid-3{display:grid;gap:12px}
+@media (min-width:640px){.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grid-2{display:grid;gap:12px}
+@media (min-width:640px){.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.section-head{display:grid;gap:20px}
+@media (min-width:1024px){
+  .section-head{grid-template-columns:minmax(0,392px) minmax(0,1fr);column-gap:56px;align-items:start}
+}
+@media (min-width:1280px){.section-head{column-gap:80px}}
+.center{text-align:center;margin-inline:auto}
+.center .section-lead{margin-inline:auto}
+
+/* ============================================================
+   4. 按钮 / 链接 / 输入
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:var(--radius-lg);font-size:14px;line-height:1.43;font-weight:500;
+  white-space:nowrap;
+  transition:color var(--duration-fast) var(--ease-standard),
+             background-color var(--duration-fast) var(--ease-standard),
+             border-color var(--duration-fast) var(--ease-standard),
+             outline-color var(--duration-fast) var(--ease-standard),
+             box-shadow var(--duration-fast) var(--ease-standard);
+}
+.btn-primary{background:var(--color-foreground);color:var(--color-background);padding:10px 16px}
+.btn-primary:hover{background:color-mix(in oklab,var(--color-foreground) 90%,transparent)}
+.btn-secondary{background:var(--color-secondary);color:var(--color-secondary-foreground);padding:10px 16px}
+.btn-secondary:hover{background:color-mix(in oklab,var(--color-secondary) 86%,var(--color-foreground))}
+.btn-outline{border:1px solid var(--color-hairline-strong);color:var(--color-foreground);padding:10px 12px;font-weight:400}
+.btn-outline:hover{background:var(--color-surface-hover)}
+.btn-icon{width:42px;height:42px;padding:0}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.btn-block{width:100%}
+
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible{
+  outline:none;
+  box-shadow:0 0 0 2px var(--color-ring);
+}
+
+.arrow-link{
+  display:inline-flex;align-items:center;gap:6px;font-size:14px;line-height:1.43;
+  color:color-mix(in oklab,var(--color-foreground) 85%,transparent);
+  border-radius:var(--radius-sm);
+  transition:color var(--duration-fast) var(--ease-standard);
+}
+.arrow-link svg{color:var(--color-extra-muted-foreground);transition:transform var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard)}
+.arrow-link:hover{color:var(--color-foreground)}
+.arrow-link:hover svg{color:var(--color-foreground);transform:translateX(2px)}
+
+.input{
+  width:100%;height:40px;padding:0 12px;border-radius:var(--radius-lg);
+  border:1px solid var(--color-border);background:var(--color-background);
+  color:var(--color-foreground);font-size:14px;
+  transition:border-color var(--duration-fast) var(--ease-standard),box-shadow var(--duration-fast) var(--ease-standard);
+}
+.input::placeholder{color:var(--color-extra-muted-foreground)}
+.input:focus{border-color:var(--color-foreground)}
+.field{display:grid;gap:6px}
+.field .label{color:var(--color-extra-muted-foreground)}
+
+/* ============================================================
+   5. Header
+   ============================================================ */
+.site-header{padding-block:16px}
+@media (min-width:768px){.site-header{padding-block:20px}}
+.site-header .container{
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;
+}
+@media (min-width:1024px){
+  .site-header .container{grid-template-columns:1fr auto 1fr}
+}
+.brand{display:inline-flex;align-items:center;gap:8px;border-radius:var(--radius-md);font-size:15px;font-weight:600;justify-self:start}
+.brand svg{width:20px;height:20px;color:var(--color-foreground)}
+.nav{display:none;align-items:center;gap:4px}
+@media (min-width:1024px){.nav{display:flex}}
+.nav a{
+  border-radius:var(--radius-md);padding:6px 10px;font-size:14px;line-height:1.43;
+  color:var(--color-muted-foreground);white-space:nowrap;
+  transition:color var(--duration-fast) var(--ease-standard),background-color var(--duration-fast) var(--ease-standard);
+}
+.nav a:hover{color:var(--color-foreground);background:var(--color-surface-hover)}
+.header-tools{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.tool-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;
+  padding-inline:8px;border-radius:var(--radius-lg);font-size:13px;font-weight:500;
+  color:var(--color-muted-foreground);
+  transition:color var(--duration-fast) var(--ease-standard),background-color var(--duration-fast) var(--ease-standard);
+}
+.tool-btn:hover{color:var(--color-foreground);background:var(--color-surface-hover)}
+.tool-btn svg{width:16px;height:16px}
+.star-count{font-family:var(--font-mono);font-size:13px}
+.menu-btn{display:inline-flex}
+@media (min-width:1024px){.menu-btn{display:none}}
+.mobile-nav{display:none;margin-top:12px;padding:8px;border-radius:var(--radius-card);background:var(--color-popover);box-shadow:0 8px 24px var(--color-popover-shadow)}
+.mobile-nav[data-open="true"]{display:grid;gap:2px}
+.mobile-nav a{border-radius:var(--radius-md);padding:6px 10px;font-size:14px;color:var(--color-muted-foreground)}
+.mobile-nav a:hover{color:var(--color-foreground);background:var(--color-surface-hover)}
+
+/* ============================================================
+   6. Hero + 林下层插图
+   ============================================================ */
+.hero{position:relative;padding-top:72px;padding-bottom:0;isolation:isolate}
+@media (min-width:768px){.hero{padding-top:96px}}
+.hero-body{position:relative;z-index:1}
+.hero h1{max-width:16ch}
+.hero .lead{margin-top:20px}
+@media (min-width:768px){.hero .lead{margin-top:24px}}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px}
+
+.understory{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;animation:understory-enter .9s ease-out both}
+.understory-foliage{position:absolute;inset:0}
+.understory-foliage::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse var(--clearing-rx,640px) var(--clearing-ry,300px) at 50% var(--clearing-cy,44%),
+      var(--color-background) 0,var(--color-background) 66%,transparent 100%),
+    linear-gradient(to bottom,transparent 0,transparent 66%,var(--color-background) 96%);
+}
+.understory-layer{position:absolute;inset:0}
+.understory-layer svg{position:absolute;top:0;left:0;display:block;overflow:visible;stroke:currentColor;fill:none;stroke-width:1}
+.understory-far{color:var(--understory-far)}
+.understory-mid{color:var(--understory-ink)}
+.understory-near{color:var(--understory-near);opacity:var(--understory-near-opacity)}
+.understory-mid .leaf-ground{fill:var(--understory-ground)}
+.understory-spray{
+  position:absolute;width:0;height:0;transform-origin:0 0;will-change:transform;
+  animation:understory-sway var(--sway-duration) ease-in-out var(--sway-delay) infinite alternate,
+             understory-drift var(--drift-duration) ease-in-out var(--sway-delay) infinite alternate;
+}
+.understory-far svg{filter:blur(3.5px)}
+.understory-mid svg{filter:blur(.35px)}
+.understory-near svg{filter:blur(13px)}
+.understory-top-fade{
+  position:absolute;top:0;right:0;left:0;height:var(--understory-fade-end);
+  background:var(--color-background);opacity:var(--understory-fade-opacity);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 var(--understory-fade-solid),rgb(0 0 0 / .42) 62%,transparent 100%);
+          mask-image:linear-gradient(to bottom,#000 0,#000 var(--understory-fade-solid),rgb(0 0 0 / .42) 62%,transparent 100%);
+}
+.understory-butterfly{
+  position:absolute;top:0;left:0;color:var(--understory-butterfly);opacity:0;
+  transform-origin:0 0;will-change:transform;transition:opacity .8s ease;
+}
+.understory-butterfly[data-visible]{opacity:var(--understory-butterfly-opacity)}
+.understory-butterfly svg{display:block;overflow:visible;translate:-50% -50%}
+.understory-still .understory-spray{will-change:auto;animation:none}
+.understory-still .understory{animation:none}
+
+/* ============================================================
+   7. 标签页 + 产品窗口
+   ============================================================ */
+.stage{margin-top:56px}
+@media (min-width:768px){.stage{margin-top:80px}}
+@media (min-width:1024px){.stage{margin-top:104px}}
+.tabs{position:relative;display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  position:relative;z-index:1;flex:none;cursor:pointer;border-radius:var(--radius-pill);
+  padding:6px 14px;font-size:13px;line-height:1.43;color:var(--color-muted-foreground);
+  transition:color var(--duration-fast) var(--ease-standard);
+}
+@media (min-width:640px){.tab{padding:6px 14px;font-size:14px}}
+.tab[aria-selected="true"]{color:var(--color-foreground)}
+.tab-indicator{
+  position:absolute;top:0;left:0;z-index:0;height:32px;border-radius:var(--radius-pill);
+  background:var(--color-surface-active);
+  box-shadow:inset 0 0 0 1px var(--color-hairline-strong);
+  transform-origin:0 50%;
+  pointer-events:none;
+}
+
+.window-wrap{margin-top:20px;padding-inline:20px}
+@media (min-width:640px){.window-wrap{padding-inline:32px}}
+@media (min-width:1024px){.window-wrap{padding-inline:52px}}
+.window{
+  position:relative;overflow:hidden;border-radius:19px;background:var(--color-mock-surface0);
+  max-width:1336px;margin-inline:auto;
+  box-shadow:0 0 0 1px var(--color-mockup-ring),0 24px 64px -24px var(--color-mockup-shadow);
+  font-family:var(--font-mock);color:var(--color-mock-fg);font-size:13px;line-height:1.5;
+  text-rendering:geometricPrecision;
+}
+.window-scale{width:1280px;transform-origin:0 0;transform:scale(var(--window-scale,1))}
+.panel{display:none}
+.panel[data-active="true"]{display:block}
+
+/* 窗口内部界面 */
+.w-topbar{display:flex;align-items:center;gap:10px;height:42px;padding:0 14px;border-bottom:1px solid var(--color-mock-border);background:var(--color-mock-surface1)}
+.w-lights{display:flex;gap:7px}
+.w-lights i{width:11px;height:11px;border-radius:50%;background:var(--color-mock-surface3)}
+.w-lights i:nth-child(1){background:#f12e2f}
+.w-lights i:nth-child(2){background:#b37824}
+.w-lights i:nth-child(3){background:#299f51}
+.w-title{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500}
+.w-title .tiny{color:var(--color-mock-fg-muted)}
+.w-chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:var(--radius-lg);border:1px solid var(--color-mock-border-accent);background:var(--color-mock-surface0);font-size:12px;color:var(--color-mock-fg-muted)}
+.w-chip kbd{font-family:var(--font-mono);font-size:11px}
+.w-body{display:grid;grid-template-columns:220px minmax(0,1fr) 320px;min-height:560px}
+.w-side{border-right:1px solid var(--color-mock-border);background:var(--color-mock-sidebar);padding:12px 10px}
+.w-side-h{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;font-size:11.5px;color:var(--color-mock-fg-muted)}
+.w-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--radius-lg);font-size:13px;color:var(--color-mock-fg)}
+.w-item:hover{background:var(--color-mock-surface2)}
+.w-item[aria-current="true"]{background:var(--color-mock-sidebar-selected)}
+.w-item .meta{margin-left:auto;font-size:11.5px;color:var(--color-mock-fg-muted)}
+.w-main{display:flex;flex-direction:column;background:var(--color-mock-surface0)}
+.w-tabs{display:flex;align-items:center;gap:2px;height:36px;padding:0 12px;border-bottom:1px solid var(--color-mock-border);font-size:12px;color:var(--color-mock-fg-muted)}
+.w-tabs span{padding:4px 10px;border-radius:var(--radius-md)}
+.w-tabs span[aria-selected="true"]{background:var(--color-mock-surface2);color:var(--color-mock-fg)}
+.w-chat{flex:1;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.bubble{max-width:80%;align-self:flex-end;border-radius:var(--radius-bubble);background:var(--color-mock-surface2);padding:8px 13px;font-size:13px;line-height:19px}
+.bubble .who{display:block;font-size:11px;color:var(--color-mock-fg-muted);margin-bottom:2px}
+.tool-line{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--color-mock-fg-muted)}
+.tool-line code{font-family:var(--font-mono);font-size:11.5px}
+.w-input{margin:0 20px 18px;border-radius:var(--radius-card);border:1px solid var(--color-mock-border);background:var(--color-mock-surface0);padding:10px 12px}
+.w-input .ph{font-size:13px;color:var(--color-mock-fg-muted)}
+.w-input-row{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px;color:var(--color-mock-fg-muted)}
+.w-input-row .sp{flex:1}
+.w-right{border-left:1px solid var(--color-mock-border);background:var(--color-mock-surface1);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.diff-head{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--color-mock-fg-muted)}
+.diff-stat{font-family:var(--font-mono);font-size:12px}
+.add{color:var(--color-mock-diff-add-fg)}
+.del{color:var(--color-mock-diff-remove-fg)}
+.tree{display:grid;gap:2px;font-size:12.5px}
+.tree div{display:flex;align-items:center;gap:8px;padding:3px 6px;border-radius:var(--radius-sm)}
+.tree .num{margin-left:auto;font-family:var(--font-mono);font-size:11.5px}
+.tree .indent{padding-left:18px}
+.diff-block{border-radius:var(--radius-lg);border:1px solid var(--color-mock-border);background:var(--color-mock-surface0);overflow:hidden;font-family:var(--font-mono);font-size:11.5px;line-height:1.75}
+.diff-block .row{display:flex;gap:10px;padding:0 10px}
+.diff-block .row .n{width:22px;text-align:right;color:var(--color-mock-fg-muted)}
+.diff-block .row.add-row{background:var(--color-mock-diff-add)}
+.diff-block .row.del-row{background:var(--color-mock-diff-remove)}
+.diff-block .file{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--color-mock-border);font-family:var(--font-mock);font-size:12px}
+.kw{color:var(--color-syn-keyword)}
+.st{color:var(--color-syn-string)}
+.nm{color:var(--color-syn-number)}
+.fn{color:var(--color-syn-function)}
+.tg{color:var(--color-syn-tag)}
+.cm{color:var(--color-syn-comment)}
+.pn{color:var(--color-syn-punctuation)}
+
+.demo-cursor{
+  position:absolute;top:0;left:0;width:18px;height:18px;border-radius:4px;background:var(--color-mock-fg);
+  transform-origin:0 0;transition:scale 100ms var(--ease-standard),transform var(--duration-layout) var(--ease-layout);
+  box-shadow:0 1px 2px rgba(0,0,0,.5);
+}
+.demo-tooltip{
+  position:absolute;top:0;left:0;translate:-50% -100%;
+  border-radius:9px;border:1px solid var(--color-mock-border);background:var(--color-mock-surface0);
+  padding:4px 8px;font-size:11.5px;color:var(--color-mock-fg);white-space:nowrap;opacity:0;
+  box-shadow:0 8px 24px var(--color-popover-shadow);
+}
+.demo-toast{
+  position:absolute;inset-inline:0;bottom:16px;display:flex;justify-content:center;pointer-events:none;opacity:0;
+}
+.demo-toast span{display:inline-flex;align-items:center;gap:6px;border-radius:var(--radius-pill);background:var(--color-mock-accent);color:#fff;padding:6px 12px;font-size:12px}
+.w-relative{position:relative}
+
+/* 简易面板（远程 / 合并请求 / 插件） */
+.mini{display:grid;gap:12px;padding:18px 20px;min-height:560px;background:var(--color-mock-surface0)}
+.mini-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-lg);border:1px solid var(--color-mock-border);background:var(--color-mock-surface1);font-size:13px}
+.mini-row .sp{flex:1}
+.mini-grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mini-card{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:var(--radius-card);background:var(--color-mock-surface2)}
+.mini-card .ic{width:36px;height:36px;border-radius:var(--radius-lg);background:var(--color-mock-surface0);display:grid;place-items:center;flex:none}
+.mini-card h5{margin:0;font-size:13.5px;font-weight:500}
+.mini-card p{margin:2px 0 0;font-size:12px;color:var(--color-mock-fg-muted)}
+.dot{width:6px;height:6px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--color-mock-surface0)}
+.dot--success{background:var(--color-mock-dot-success)}
+.dot--warning{background:var(--color-mock-dot-warning)}
+.dot--danger{background:var(--color-mock-dot-danger)}
+.dot--running{background:var(--color-mock-dot-running)}
+.term{border-radius:var(--radius-lg);background:var(--color-mock-surface2);padding:12px 14px;font-family:var(--font-mono);font-size:11.5px;line-height:1.75;color:var(--color-mock-fg)}
+.term .pr{color:var(--color-mock-fg-muted)}
+
+/* ============================================================
+   8. 通用卡片 / 面板 / 列表
+   ============================================================ */
+.card{
+  display:flex;align-items:flex-start;gap:14px;padding:18px;border-radius:var(--radius-card);
+  background:var(--color-card);
+  transition:background-color var(--duration-fast) var(--ease-standard);
+}
+.card:hover{background:var(--color-surface-active)}
+.card:focus-visible{outline:2px solid var(--color-ring);outline-offset:4px;box-shadow:none}
+.card .ic{width:40px;height:40px;flex:none;border-radius:var(--radius-lg);background:var(--color-background);display:grid;place-items:center;color:var(--color-foreground)}
+.card .ic svg{width:20px;height:20px}
+.card h4{margin:0}
+.card p{margin-top:2px;font-size:13.5px;line-height:1.5;color:var(--color-muted-foreground)}
+.card .meta{margin-top:6px;font-size:12px;color:var(--color-extra-muted-foreground)}
+
+.panel-card{border-radius:var(--radius-stage);background:var(--color-surface-code);padding:20px}
+@media (min-width:640px){.panel-card{padding:28px 40px}}
+@media (min-width:1024px){.panel-card{padding:36px 40px}}
+.stage-panel{border-radius:var(--radius-stage);background-image:linear-gradient(to bottom in oklab,var(--color-stage-top) 0%,var(--color-stage-bottom) 100%);padding:20px;overflow:hidden}
+@media (min-width:640px){.stage-panel{padding:28px}}
+
+.icon-card{display:grid;gap:10px;padding:22px;border-radius:var(--radius-card);background:var(--color-card)}
+.icon-card svg{width:20px;height:20px;color:var(--color-foreground)}
+.icon-card h3{font-size:17px;font-weight:500;letter-spacing:0;font-family:var(--font-sans)}
+.icon-card p{font-size:15px;line-height:1.5;color:var(--color-muted-foreground)}
+
+.name-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:34px}
+@media (min-width:640px){.name-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.name-grid li{font-size:15px}
+.name-grid li span{display:block;font-size:12px;color:var(--color-extra-muted-foreground);margin-top:2px}
+
+.sponsor-grid{display:grid;gap:36px 40px}
+@media (min-width:640px){.sponsor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.sponsor-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sponsor{max-width:20rem;border-radius:var(--radius-sm)}
+.sponsor p{font-size:15.5px;line-height:1.5;color:var(--color-prose-strong)}
+.sponsor .domain{display:inline-block;margin-top:6px;font-family:var(--font-mono);font-size:12px;color:var(--color-extra-muted-foreground)}
+.sponsor:hover .domain{text-decoration:underline}
+
+/* 手机外框 */
+.phones{display:grid;gap:24px;justify-items:center;margin-top:36px}
+@media (min-width:1024px){.phones{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
+.phone{
+  width:100%;max-width:300px;border-radius:38px;border:3px solid var(--color-foreground);
+  background:var(--color-background);padding:10px;box-shadow:0 24px 64px -32px var(--color-mockup-shadow);
+  transition:transform var(--duration-layout) var(--ease-layout);
+}
+@media (min-width:1024px){
+  .phone:nth-child(1){transform:perspective(1200px) rotateY(9deg) rotateX(2deg)}
+  .phone:nth-child(3){transform:perspective(1200px) rotateY(-9deg) rotateX(2deg)}
+}
+.phone-screen{border-radius:28px;background:var(--color-mock-surface0);overflow:hidden;font-family:var(--font-mock);font-size:12px;color:var(--color-mock-fg)}
+.phone-status{display:flex;align-items:center;justify-content:space-between;padding:8px 14px 4px;font-size:11.5px;font-weight:500}
+.phone-notch{width:78px;height:22px;border-radius:12px;background:var(--color-foreground)}
+.phone-bar{display:flex;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--color-mock-border);font-size:12.5px;font-weight:500}
+.phone-list{padding:8px}
+.phone-list .row{display:flex;align-items:center;gap:8px;padding:8px;border-radius:var(--radius-lg)}
+.phone-list .row[aria-current="true"]{background:var(--color-mock-sidebar-selected)}
+.phone-list .row .meta{margin-left:auto;font-size:11px;color:var(--color-mock-fg-muted)}
+.phone-chat{display:grid;gap:8px;padding:12px}
+.phone-foot{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--color-mock-border);color:var(--color-mock-fg-muted)}
+.phone-fab{width:30px;height:30px;border-radius:50%;background:var(--color-mock-accent);color:#fff;display:grid;place-items:center;margin-left:auto}
+
+/* 图解 */
+.diagram{width:100%;height:auto;color:var(--color-foreground)}
+.diagram .machines{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.diagram .machines-side,.diagram .machines-top{stroke-opacity:.42;stroke-width:1.15}
+.diagram .machines-side{fill:var(--color-drawing-side)}
+.diagram .machines-top{fill:var(--color-drawing-top)}
+.diagram .machines-detail{stroke-opacity:.2;stroke-width:1.1}
+.diagram .machines-light{fill:currentColor;fill-opacity:.85;stroke:none}
+.diagram .machines-light-off{fill-opacity:.25}
+.diagram .machines-cable{stroke-opacity:.15;stroke-width:1.1}
+.diagram .machines-pulse{stroke-dasharray:3 97;stroke-opacity:.62;stroke-width:1.3;animation:machines-pulse 9s linear infinite}
+.diagram text{font-family:var(--font-sans);font-size:13px;fill:var(--color-foreground)}
+.diagram text.sub{font-size:11.5px;fill:var(--color-muted-foreground)}
+.diagram text.mono{font-family:var(--font-mono);font-size:11px;fill:var(--color-extra-muted-foreground)}
+
+/* 触发面板 */
+.triggers{display:grid;gap:24px;align-items:center}
+@media (min-width:1024px){
+  .triggers{grid-template-columns:minmax(0,1fr) auto minmax(0,12rem) auto minmax(0,1fr)}
+}
+.trig-col{display:grid;gap:10px}
+.trig-col .label{margin-bottom:2px}
+.trig-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.trig-item{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:var(--radius-lg);background:var(--color-mock-surface2);font-size:13.5px}
+.trig-item svg{width:16px;height:16px;color:var(--color-muted-foreground)}
+.trig-hub{display:grid;gap:4px;justify-items:center;text-align:center;padding:18px 16px;border-radius:var(--radius-card);background:var(--color-mock-surface3)}
+.trig-hub svg{width:22px;height:22px}
+.trig-hub strong{font-size:20px;font-weight:500}
+.trig-arrow{display:none;justify-content:center;color:var(--color-muted-foreground)}
+@media (min-width:1024px){.trig-arrow{display:flex}}
+.machine-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--radius-lg);background:var(--color-mock-surface2);font-size:13.5px}
+.machine-row .sp{flex:1}
+.machine-row .ghost{color:var(--color-extra-muted-foreground);font-size:13px}
+
+/* 评价瀑布流 */
+.masonry{columns:1;column-gap:12px;margin-top:36px}
+@media (min-width:640px){.masonry{columns:2}}
+@media (min-width:1024px){.masonry{columns:3}}
+.quote{break-inside:avoid;margin-bottom:12px;padding:22px;border-radius:var(--radius-card);background:var(--color-card);transition:background-color var(--duration-fast) var(--ease-standard)}
+.quote:hover{background:var(--color-surface-active)}
+.quote p{font-size:15.5px;line-height:1.5;color:var(--color-prose-strong)}
+.quote footer{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px}
+.quote footer .handle{font-family:var(--font-mono);font-size:12px;color:var(--color-extra-muted-foreground)}
+.avatar{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--color-mock-surface3);color:var(--color-foreground);font-size:10.5px;font-weight:600}
+
+/* 价值网格 */
+.values{display:grid;gap:44px 48px;margin-top:36px}
+@media (min-width:640px){.values{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.values{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:44px}}
+.values h3{font-family:var(--font-sans);font-size:16px;font-weight:500;letter-spacing:0}
+.values p{margin-top:6px;font-size:15px;line-height:1.5;color:var(--color-muted-foreground)}
+
+/* 支持区块 */
+.link-list{display:grid;gap:10px;justify-items:start}
+.avatar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,36px));justify-content:space-between;gap:10px 4px;margin-top:24px}
+@media (min-width:768px){.avatar-grid{grid-template-columns:repeat(21,minmax(0,40px))}}
+.avatar-grid .av{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--color-card);font-size:11px;font-weight:600;color:var(--color-muted-foreground);transition:transform var(--duration-fast) var(--ease-standard),background-color var(--duration-fast) var(--ease-standard)}
+.avatar-grid .av:hover{transform:translateY(-1px);background:var(--color-surface-active)}
+.avatar-grid .more{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-family:var(--font-mono);font-size:11px;color:var(--color-muted-foreground);box-shadow:0 0 0 1px var(--color-hairline-strong)}
+
+/* FAQ */
+.faq{display:grid;gap:0}
+.faq details{border-bottom:1px solid var(--color-hairline)}
+.faq details:first-child{border-top:1px solid var(--color-hairline)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;cursor:pointer;list-style:none;font-size:15px;color:color-mix(in oklab,var(--color-foreground) 90%,transparent);transition:color var(--duration-fast) var(--ease-standard)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{width:14px;height:14px;flex:none;color:var(--color-extra-muted-foreground);transition:rotate var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard)}
+.faq details[open] summary{color:var(--color-foreground)}
+.faq details[open] summary svg{rotate:45deg;color:var(--color-foreground)}
+.faq details p{padding:0 0 14px;font-size:15px;line-height:1.55;color:var(--color-muted-foreground);max-width:44rem}
+
+/* 组件样例 */
+.specimens{display:grid;gap:24px}
+@media (min-width:1024px){.specimens{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}}
+.spec{display:grid;gap:12px}
+.spec-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:var(--radius-pill);background:var(--color-surface-active);box-shadow:inset 0 0 0 1px var(--color-hairline-strong);font-size:12.5px}
+.pill--plain{background:none;box-shadow:none;color:var(--color-muted-foreground)}
+.badge-count{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;font-family:var(--font-mono);font-size:11px;color:var(--color-muted-foreground);box-shadow:0 0 0 1px var(--color-hairline-strong)}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--color-muted-foreground)}
+
+/* 页脚 */
+.site-footer{padding-top:96px;padding-bottom:48px}
+@media (min-width:768px){.site-footer{padding-top:120px;padding-bottom:56px}}
+.footer-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+@media (min-width:640px){.footer-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1024px){.footer-cols{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.footer-cols .label{margin-bottom:16px}
+.footer-cols ul{display:grid;gap:12px}
+.footer-cols a{display:block;font-size:14px;line-height:1.43;color:var(--color-muted-foreground);transition:color var(--duration-fast) var(--ease-standard)}
+.footer-cols a:hover{color:var(--color-foreground)}
+.footer-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:48px;font-size:12px;color:var(--color-extra-muted-foreground)}
+.footer-bottom .sp{flex:1}
+.theme-switch{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:var(--radius-pill);box-shadow:inset 0 0 0 1px var(--color-hairline-strong);font-size:12px;color:var(--color-muted-foreground);transition:color var(--duration-fast) var(--ease-standard),background-color var(--duration-fast) var(--ease-standard)}
+.theme-switch:hover{color:var(--color-foreground);background:var(--color-surface-hover)}
+
+/* ============================================================
+   9. 关键帧与降级
+   ============================================================ */
+@keyframes understory-enter{from{opacity:0}}
+@keyframes understory-sway{from{rotate:calc(var(--sway) * -1)}to{rotate:var(--sway)}}
+@keyframes understory-drift{from{translate:0 -0.5px}to{translate:0 0.8px}}
+@keyframes machines-pulse{from{stroke-dashoffset:103}to{stroke-dashoffset:3}}
+
+@media (prefers-reduced-motion: reduce){
+  .understory,.understory-spray{animation:none}
+  .understory-butterfly{transition:none}
+  .machines-pulse{display:none}
+  .panel[data-active="true"]{animation:none}
+  .phone,.demo-cursor,.avatar-grid .av,.arrow-link svg{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================ Header ============================ -->
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="#top" aria-label="Understory 首页">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 17V9"/>
+        <path d="M10 9C10 5.5 6.5 3 3 3c0 3.5 2.5 6 7 6Z"/>
+        <path d="M10 12c0-2.8 2.6-4.8 6-4.8 0 3.2-2.6 4.8-6 4.8Z"/>
+      </svg>
+      <span>Understory</span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href="#providers">枢纽</a>
+      <a href="#plugins">插件</a>
+      <a href="#values">博客</a>
+      <a href="#faq">文档</a>
+      <a href="#automation">更新</a>
+      <a href="#cta">下载</a>
+      <a href="#support">赞助</a>
+    </nav>
+
+    <div class="header-tools">
+      <button class="tool-btn" type="button" id="theme-toggle" aria-label="切换深浅主题">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+          <circle cx="8" cy="8" r="3.2"/>
+          <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/>
+        </svg>
+        <span id="theme-label">浅色</span>
+      </button>
+      <a class="tool-btn" href="#community" aria-label="社区">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2.5 4.5h11v7h-6l-3 2.5v-2.5h-2Z"/>
+        </svg>
+      </a>
+      <a class="tool-btn" href="#support" aria-label="仓库 Star 数">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6 4.2 13.6l.7-4.3-3.1-3 4.3-.6Z"/>
+        </svg>
+        <span class="star-count">29.1k</span>
+      </a>
+      <button class="tool-btn menu-btn" type="button" id="menu-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-nav">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+          <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="container">
+    <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航">
+      <a href="#providers">枢纽</a>
+      <a href="#plugins">插件</a>
+      <a href="#values">博客</a>
+      <a href="#faq">文档</a>
+      <a href="#automation">更新</a>
+      <a href="#cta">下载</a>
+      <a href="#support">赞助</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============================ Hero ============================ -->
+  <section class="hero" id="hero">
+    <div class="understory" id="understory" aria-hidden="true">
+      <div class="understory-foliage" id="understory-foliage"></div>
+      <div class="understory-top-fade"></div>
+    </div>
+
+    <div class="container hero-body">
+      <h1 id="hero-headline">在林下层里，同时照看许多个智能体</h1>
+      <p class="lead" id="hero-lead">在任意机器上并行运行多个编码智能体，从桌面或手机查看它们各自在做什么。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#cta">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.5 3.5h11v9h-11Z"/><path d="M2.5 6.5h11M5.5 12.5h5"/>
+          </svg>
+          <span>下载桌面版</span>
+        </a>
+        <a class="btn btn-outline btn-icon" href="#cta" aria-label="应用商店">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 3.2c1.6 0 2.9 1.2 3.5 2.3.6-1.1 1.9-2.3 3.5-2.3-.2 1.7-1.1 3-2.2 3.7.9.7 1.6 1.9 1.6 3.4-1.5 0-2.6-.9-3.2-2-.3.5-.6.9-1 1.2-.5-.5-.9-1.2-1-2-.9.5-2 .8-3.2.7.1-1.7 1.3-3 2.9-3.3-.4-.6-.6-1.4-.6-2.2 0-.5.1-1 .3-1.5Z"/>
+            <path d="M4.5 12.8c1.2 0 2.2-.6 2.9-1.5h1.2c.7.9 1.7 1.5 2.9 1.5"/>
+          </svg>
+        </a>
+        <a class="btn btn-outline btn-icon" href="#cta" aria-label="应用市场">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3.5 2.5v11l9-5.5Z"/>
+          </svg>
+        </a>
+        <button class="btn btn-outline btn-icon" type="button" id="hero-terminal" aria-label="在远程机器上运行">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 4.5l3 3.5-3 3.5M8.5 11.5h4.5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 标签页 + 产品窗口 -->
+    <div class="stage">
+      <div class="container">
+        <div class="tabs" role="tablist" aria-label="产品能力">
+          <button class="tab" type="button" role="tab" aria-selected="true" data-tab="orchestration">编排</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="remote">远程</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="review">代码评审</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="prs">合并请求</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="plugins">插件</button>
+          <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="window-wrap">
+        <div class="window" id="window">
+          <div class="window-scale" id="window-scale">
+
+            <!-- 面板 1：编排 -->
+            <div class="panel" data-panel="orchestration" data-active="true">
+              <div class="w-topbar">
+                <div class="w-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="w-title">演示工作区 <span class="tiny">demo</span></div>
+                <span class="w-chip"><kbd>⌘</kbd><kbd>K</kbd></span>
+                <span class="w-chip">运行 <kbd>▸</kbd></span>
+                <span class="w-chip">提交 <kbd>⌘</kbd><kbd>⏎</kbd></span>
+                <span style="flex:1"></span>
+                <span class="w-chip">文件</span>
+                <span class="w-chip">变更</span>
+                <span class="w-chip">⇅ 3981</span>
+              </div>
+              <div class="w-body">
+                <aside class="w-side">
+                  <div class="w-side-h"><span>已固定</span></div>
+                  <div class="w-item" aria-current="true">
+                    <span class="dot dot--running"></span><span>skills / dotfiles</span><span class="meta">1h</span>
+                  </div>
+                  <div class="w-side-h" style="margin-top:10px"><span>工作区</span><span>⌘</span></div>
+                  <div class="w-item"><span class="dot dot--success"></span><span>待评审</span></div>
+                  <div class="w-item"><span class="dot dot--warning"></span><span>演示首页</span><span class="meta">now</span></div>
+                  <div class="w-item"><span class="dot dot--success"></span><span>devbox · 3981</span><span class="meta">passed</span></div>
+                  <div class="w-item"><span class="dot dot--success"></span><span>自动页面标题</span><span class="meta">12m</span></div>
+                  <div class="w-item"><span class="dot dot--success"></span><span>修复安全区提交</span><span class="meta">4m</span></div>
+                  <div class="w-item"><span class="dot dot--running"></span><span>编辑器输入延迟</span><span class="meta">18m</span></div>
+                </aside>
+                <div class="w-main">
+                  <div class="w-tabs">
+                    <span aria-selected="true">会话</span><span>Demo Agent</span><span>npm run dev</span><span>https://localhost:3000</span>
+                  </div>
+                  <div class="w-chat">
+                    <div class="bubble"><span class="who">你 · 18:52</span>把标记为 ready 的问题逐个修掉，每个问题一个工作树。</div>
+                    <div class="tool-line">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2.5 4.5h11v7h-11Z"/><path d="M5 7.5h6"/></svg>
+                      <span>Shell</span><code>gh issue list --label ready</code>
+                    </div>
+                    <div class="tool-line">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg>
+                      <span>列出智能体档案</span>
+                    </div>
+                    <div class="tool-line">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>
+                      <span>已创建 2 个智能体：<code>agent-01</code>、<code>agent-02</code></span>
+                    </div>
+                    <div class="bubble"><span class="who">你 · 19:04</span>顺手把首页的排版也收拾一下。</div>
+                  </div>
+                  <div class="w-input">
+                    <div class="ph">给智能体发消息，@ 文件，或用 / 命令与 / 技能</div>
+                    <div class="w-input-row">
+                      <span>+</span><span>Demo 5 Preview</span><span>中等</span><span>完全访问</span>
+                      <span class="sp"></span><span>语音</span>
+                    </div>
+                  </div>
+                </div>
+                <aside class="w-right">
+                  <div class="diff-head"><span>main</span><span class="sp" style="flex:1"></span><span>未提交</span></div>
+                  <div class="diff-stat"><span class="add">+1.9k</span> <span class="del">−684</span></div>
+                  <div class="tree">
+                    <div><span>packages/website/src</span><span class="num"><span class="add">+1.9k</span> <span class="del">−684</span></span></div>
+                    <div class="indent"><span>components</span><span class="num"><span class="add">+1.5k</span> <span class="del">−512</span></span></div>
+                    <div class="indent"><span>mockup</span><span class="num"><span class="add">+1.3k</span> <span class="del">−389</span></span></div>
+                    <div class="indent"><span>mobile</span><span class="num"><span class="add">+480</span> <span class="del">−231</span></span></div>
+                  </div>
+                  <div class="diff-block">
+                    <div class="file"><span>titlebar.tsx</span><span class="num" style="margin-left:auto"><span class="add">+117</span> <span class="del">−61</span></span></div>
+                    <div class="row"><span class="n">86</span><span><span class="kw">const</span> <span class="fn">AGENT_TABS</span>: <span class="tg">Tab</span>[] = [</span></div>
+                    <div class="row del-row"><span class="n">87</span><span>  { id: <span class="st">"terminal"</span>, label: <span class="st">"npm run dev"</span> },</span></div>
+                    <div class="row add-row"><span class="n">87</span><span>  { id: <span class="st">"terminal"</span>, label: <span class="st">"npm run dev"</span>, icon: <span class="tg">&lt;Terminal</span> /&gt; },</span></div>
+                    <div class="row add-row"><span class="n">88</span><span>  { id: <span class="st">"browser"</span>, label: <span class="st">"https://localhost:3000"</span> },</span></div>
+                    <div class="row"><span class="n">89</span><span>];</span></div>
+                  </div>
+                </aside>
+              </div>
+            </div>
+
+            <!-- 面板 2：远程 -->
+            <div class="panel" data-panel="remote">
+              <div class="w-topbar">
+                <div class="w-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="w-title">远程会话 <span class="tiny">3 台机器</span></div>
+                <span style="flex:1"></span>
+                <span class="w-chip">全部在线</span>
+              </div>
+              <div class="mini">
+                <div class="mini-row"><span class="dot dot--success"></span><span>devbox</span><span class="muted">2 个智能体运行中</span><span class="sp"></span><span class="tiny mono">ssh · 22ms</span></div>
+                <div class="mini-row"><span class="dot dot--success"></span><span>mac-mini</span><span class="muted">1 个智能体运行中</span><span class="sp"></span><span class="tiny mono">relay · 41ms</span></div>
+                <div class="mini-row"><span class="dot dot--warning"></span><span>workstation</span><span class="muted">等待输入</span><span class="sp"></span><span class="tiny mono">relay · 68ms</span></div>
+                <div class="term">
+                  <div><span class="pr">$</span> agent ls</div>
+                  <div>AGENT     STATUS    TITLE</div>
+                  <div>agent-01  running   修复 #412 与补充测试</div>
+                  <div>agent-02  running   修复 #417 菜单栏图标</div>
+                  <div>agent-03  waiting   等待确认</div>
+                </div>
+                <div class="mini-grid">
+                  <div class="mini-card">
+                    <span class="ic">
+                      <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2.5 3.5h11v8h-11Z"/><path d="M2.5 6.5h11"/></svg>
+                    </span>
+                    <div><h5>从手机继续</h5><p>同一台服务器，桌面与移动端共享会话。</p></div>
+                  </div>
+                  <div class="mini-card">
+                    <span class="ic">
+                      <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg>
+                    </span>
+                    <div><h5>自建或托管</h5><p>SSH、Tailscale 或中继，三种连法任选。</p></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 面板 3：代码评审（含脚本化演示） -->
+            <div class="panel" data-panel="review">
+              <div class="w-topbar">
+                <div class="w-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="w-title">代码评审 <span class="tiny">演示仓库</span></div>
+                <span style="flex:1"></span>
+                <span class="w-chip">文件</span>
+                <span class="w-chip">变更</span>
+                <span class="w-chip">⇅ 3981</span>
+              </div>
+              <div class="w-body w-relative" id="review-stage">
+                <aside class="w-side">
+                  <div class="w-side-h"><span>待评审</span></div>
+                  <div class="w-item"><span class="dot dot--success"></span><span>发布 v0.7.0-beta.2</span><span class="meta">2h</span></div>
+                  <div class="w-item"><span class="dot dot--success"></span><span>保留页面焦点</span><span class="meta">3h</span></div>
+                  <div class="w-item" aria-current="true"><span class="dot dot--running"></span><span>语义化权限设计</span><span class="meta">7h</span></div>
+                  <div class="w-side-h" style="margin-top:10px"><span>用量</span></div>
+                  <div class="w-item"><span>36% 5h</span><span class="meta">62% 5h</span></div>
+                </aside>
+                <div class="w-main">
+                  <div class="w-tabs"><span aria-selected="true">变更</span><span>文件</span><span>提交</span></div>
+                  <div class="w-chat" style="gap:10px">
+                    <div class="diff-block">
+                      <div class="file"><span>titlebar.tsx</span><span class="tiny" style="margin-left:8px">packages/website/src/components/mockup/desktop</span><span class="num" style="margin-left:auto"><span class="add">+117</span> <span class="del">−61</span></span></div>
+                      <div class="row"><span class="n">86</span><span><span class="kw">const</span> <span class="fn">AGENT_TABS</span>: <span class="tg">Tab</span>[] = [</span></div>
+                      <div class="row del-row" id="review-focus"><span class="n">87</span><span>  { id: <span class="st">"terminal"</span>, label: <span class="st">"npm run dev"</span> },</span></div>
+                      <div class="row add-row"><span class="n">87</span><span>  { id: <span class="st">"terminal"</span>, label: <span class="st">"npm run dev"</span>, icon: <span class="tg">&lt;Terminal</span> /&gt; },</span></div>
+                      <div class="row add-row"><span class="n">88</span><span>  { id: <span class="st">"browser"</span>, label: <span class="st">"https://localhost:3000"</span> },</span></div>
+                      <div class="row"><span class="n">89</span><span>];</span></div>
+                    </div>
+                    <div class="diff-block">
+                      <div class="file"><span>window.tsx</span><span class="num" style="margin-left:auto"><span class="add">+167</span> <span class="del">−42</span></span></div>
+                      <div class="row"><span class="n">118</span><span><span class="cm">// 紧凑 diff 摘要</span></span></div>
+                      <div class="row add-row"><span class="n">119</span><span><span class="kw">export function</span> <span class="fn">DiffStat</span>() {</span></div>
+                      <div class="row"><span class="n">120</span><span>  <span class="kw">return</span> <span class="tg">&lt;span</span> <span class="fn">className</span>=<span class="st">"text-mock-success"</span><span class="tg">&gt;</span></span></div>
+                    </div>
+                  </div>
+                </div>
+                <aside class="w-right">
+                  <div class="diff-head"><span>main</span><span style="flex:1"></span><span>全部变更</span></div>
+                  <div class="diff-stat" id="review-stat"><span class="add">+1.9k</span> <span class="del">−684</span></div>
+                  <div class="tree">
+                    <div><span>toolbar.tsx</span><span class="num"><span class="add">+204</span> <span class="del">−0</span></span></div>
+                    <div><span>old-tabs.tsx</span><span class="num"><span class="add">+0</span> <span class="del">−40</span></span></div>
+                    <div class="indent"><span>icons.tsx</span><span class="num"><span class="add">+62</span> <span class="del">−15</span></span></div>
+                    <div class="indent"><span>geometry.ts</span><span class="num"><span class="add">+17</span> <span class="del">−0</span></span></div>
+                    <div><span>hero-mockup.tsx</span><span class="num"><span class="add">+89</span> <span class="del">−52</span></span></div>
+                  </div>
+                </aside>
+                <span class="demo-cursor" id="demo-cursor" aria-hidden="true"></span>
+                <span class="demo-tooltip" id="demo-tooltip" aria-hidden="true">已选中 1 行</span>
+                <div class="demo-toast" id="demo-toast" aria-hidden="true"><span>发送反馈（1）</span></div>
+              </div>
+            </div>
+
+            <!-- 面板 4：合并请求 -->
+            <div class="panel" data-panel="prs">
+              <div class="w-topbar">
+                <div class="w-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="w-title">合并请求 <span class="tiny">演示仓库</span></div>
+                <span style="flex:1"></span>
+                <span class="w-chip">新建</span>
+              </div>
+              <div class="mini">
+                <div class="mini-row"><span class="dot dot--success"></span><span>重建首页：围绕实时工作流</span><span class="muted">#3981</span><span class="sp"></span><span class="tiny mono">全部检查通过</span></div>
+                <div class="mini-row"><span class="dot dot--running"></span><span>修复中继握手竞态</span><span class="muted">#3982</span><span class="sp"></span><span class="tiny mono">2 项运行中</span></div>
+                <div class="mini-row"><span class="dot dot--warning"></span><span>补充模拟器安全区测试</span><span class="muted">#3983</span><span class="sp"></span><span class="tiny mono">等待评审</span></div>
+                <div class="mini-row"><span class="dot dot--danger"></span><span>菜单栏图标在暗色下不可见</span><span class="muted">#3984</span><span class="sp"></span><span class="tiny mono">1 项失败</span></div>
+                <div class="mini-grid">
+                  <div class="mini-card">
+                    <span class="ic"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg></span>
+                    <div><h5>检查摘要</h5><p>12 项通过 · 1 项失败 · 0 项跳过</p></div>
+                  </div>
+                  <div class="mini-card">
+                    <span class="ic"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg></span>
+                    <div><h5>合并策略</h5><p>线性历史 + 必需评审 1 人。</p></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 面板 5：插件 -->
+            <div class="panel" data-panel="plugins">
+              <div class="w-topbar">
+                <div class="w-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="w-title">插件 <span class="tiny">1,186 个可用</span></div>
+                <span style="flex:1"></span>
+                <span class="w-chip">浏览全部</span>
+              </div>
+              <div class="mini">
+                <div class="mini-grid">
+                  <div class="mini-card">
+                    <span class="ic"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2.5 3.5h5v5h-5ZM8.5 7.5h5v5h-5Z"/></svg></span>
+                    <div><h5>生成式界面</h5><p>智能体用图表、地图、计划与表单直接回答。</p><p class="tiny mono">demo-a · 7.3k 安装</p></div>
+                  </div>
+                  <div class="mini-card">
+                    <span class="ic"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 2.5l5 2.8v5.4L8 13.5 3 10.7V5.3Z"/></svg></span>
+                    <div><h5>清理器</h5><p>找出并移除把磁盘塞满的构建产物。</p><p class="tiny mono">demo-b · 416 安装</p></div>
+                  </div>
+                  <div class="mini-card">
+                    <span class="ic"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h7"/></svg></span>
+                    <div><h5>项目分组</h5><p>在侧栏按项目分组，并跨组运行智能体。</p><p class="tiny mono">demo-c · 1.1k 安装</p></div>
+                  </div>
+                  <div class="mini-card">
+                    <span class="ic"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 5.5h10v6H3Z"/><path d="M5.5 5.5V3.5h5v2"/></svg></span>
+                    <div><h5>浮动岛</h5><p>在任意窗口之上悬浮一个新的工作区对话框。</p><p class="tiny mono">demo-d · 162 安装</p></div>
+                  </div>
+                </div>
+                <div class="term">
+                  <div><span class="pr">$</span> agent plugin add demo/generative-ui</div>
+                  <div>已安装 · 无需重启</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Statement ============================ -->
+  <section class="section" id="statement">
+    <div class="container">
+      <p class="statement">这是一个开源的智能体工作环境：启动它们、看清每一个在做什么、评审它们的改动并合并，全部在一个窗口里完成。</p>
+    </div>
+  </section>
+
+  <!-- ============================ Providers ============================ -->
+  <section class="section" id="providers">
+    <div class="container split">
+      <div>
+        <h2>带上你自己的智能体与订阅</h2>
+        <p class="section-lead" style="margin-top:14px">按你原本的安装方式运行，保留你的技能与配置。</p>
+        <p style="margin-top:18px"><a class="arrow-link" href="#plugins">全部 43 个提供方 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4.5l4 3.5-4 3.5"/></svg></a></p>
+      </div>
+      <ul class="name-grid">
+        <li>Demo Coder<span>终端编码</span></li>
+        <li>Demo Shell<span>命令行</span></li>
+        <li>Demo Review<span>代码评审</span></li>
+        <li>Demo Docs<span>文档写作</span></li>
+        <li>Demo Test<span>测试生成</span></li>
+        <li>Demo Ops<span>运维脚本</span></li>
+        <li>Demo SQL<span>数据查询</span></li>
+        <li>Demo UI<span>界面生成</span></li>
+        <li>Demo API<span>接口联调</span></li>
+        <li>Demo Infra<span>基础设施</span></li>
+        <li>Demo Data<span>数据管道</span></li>
+        <li>Demo Mobile<span>移动端</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================ Sponsors ============================ -->
+  <section class="section section--tight" id="sponsors">
+    <div class="container">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px">
+        <h2 style="font-size:14px;font-weight:400;letter-spacing:0;font-family:var(--font-sans)">赞助商</h2>
+        <a class="arrow-link" href="#support">成为赞助商 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4.5l4 3.5-4 3.5"/></svg></a>
+      </div>
+      <div class="sponsor-grid" style="margin-top:28px">
+        <a class="sponsor" href="#support"><p>在云端并行运行成群的编码智能体。</p><span class="domain">demo-a.example</span></a>
+        <a class="sponsor" href="#support"><p>让智能体安全地发布到生产环境。</p><span class="domain">demo-b.example</span></a>
+        <a class="sponsor" href="#support"><p>训练定制模型并提供优化过的推理服务。</p><span class="domain">demo-c.example</span></a>
+        <a class="sponsor" href="#support"><p>价格实惠、开机即用的云主机。</p><span class="domain">demo-d.example</span></a>
+        <a class="sponsor" href="#support"><p>面向智能体规模的持续集成。</p><span class="domain">demo-e.example</span></a>
+        <a class="sponsor" href="#support"><p>为团队提供可审计的发布流水线。</p><span class="domain">demo-f.example</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Phones ============================ -->
+  <section class="section" id="phones">
+    <div class="container">
+      <div class="center">
+        <h2>桌面上的东西，手机上都有</h2>
+        <p class="section-lead" style="margin-top:14px">移动端是原生应用：启动智能体、评审改动、合并，随时随地。</p>
+      </div>
+      <div class="phones">
+        <div class="phone" aria-label="手机界面：工作区列表">
+          <div class="phone-screen">
+            <div class="phone-status"><span>18:54</span><span class="phone-notch" aria-hidden="true"></span><span>5G · 36%</span></div>
+            <div class="phone-bar"><span>演示工作区</span><span style="margin-left:auto" class="tiny">列表</span></div>
+            <div class="phone-list">
+              <div class="row"><span class="dot dot--warning"></span><span>需要输入</span><span class="meta">⌄</span></div>
+              <div class="row"><span class="dot dot--running"></span><span>批准发布构建</span><span class="meta">⋮</span></div>
+              <div class="row"><span class="dot dot--success"></span><span>待评审</span><span class="meta">⌄</span></div>
+              <div class="row" aria-current="true"><span class="dot dot--running"></span><span>演示首页</span><span class="meta">⋮</span></div>
+              <div class="row"><span class="dot dot--success"></span><span>自动页面标题</span><span class="meta">⋮</span></div>
+              <div class="row"><span class="dot dot--running"></span><span>编辑器输入延迟</span><span class="meta">⋮</span></div>
+              <div class="row"><span class="dot dot--success"></span><span>已完成</span><span class="meta">⌄</span></div>
+            </div>
+            <div class="phone-foot"><span>⌕</span><span>⚙</span><span class="phone-fab">+</span></div>
+          </div>
+        </div>
+
+        <div class="phone" aria-label="手机界面：会话">
+          <div class="phone-screen">
+            <div class="phone-status"><span>18:53</span><span class="phone-notch" aria-hidden="true"></span><span>5G · 62%</span></div>
+            <div class="phone-bar"><span>演示首页</span><span style="margin-left:auto" class="tiny">demo</span></div>
+            <div class="phone-chat">
+              <div class="bubble" style="align-self:flex-end"><span class="who">你 · 18:52</span>/create-pr</div>
+              <div class="tool-line"><span>已运行 6 条命令</span></div>
+              <div class="tool-line"><code>Shell sed -n 1,240p src/hero.tsx</code></div>
+              <div class="tool-line"><code>Shell npm run typecheck</code></div>
+              <div class="tool-line"><code>Shell git push -u origin homepage</code></div>
+              <div style="font-size:13px">合并请求已创建：围绕实时工作流重建首页。</div>
+              <div class="tiny mono" style="color:var(--color-mock-accent)">demo.example/demo/pull/3981</div>
+              <div class="tool-line"><span>· 发布新的 hero 与 mockup</span></div>
+              <div class="tool-line"><span>· 更新标签与 diff</span></div>
+              <div class="tool-line"><span>· 格式化、类型检查与 lint 全部通过</span></div>
+            </div>
+            <div class="phone-foot"><span>消息、@ 文件、/ 命令</span></div>
+          </div>
+        </div>
+
+        <div class="phone" aria-label="手机界面：变更">
+          <div class="phone-screen">
+            <div class="phone-status"><span>18:55</span><span class="phone-notch" aria-hidden="true"></span><span>5G · 24%</span></div>
+            <div class="phone-bar"><span>变更</span><span style="margin-left:auto" class="tiny">⇅ 3981</span></div>
+            <div class="phone-chat" style="gap:6px">
+              <div class="diff-block">
+                <div class="file"><span>atoms.tsx</span><span class="num" style="margin-left:auto"><span class="add">+56</span> <span class="del">−18</span></span></div>
+                <div class="row"><span class="n">7</span><span><span class="kw">type</span> <span class="fn">DotTone</span> = <span class="st">"success"</span> | <span class="st">"danger"</span> | <span class="st">"idle"</span>;</span></div>
+                <div class="row del-row"><span class="n">8</span><span><span class="kw">export const</span> <span class="fn">DotTone</span> = {</span></div>
+                <div class="row add-row"><span class="n">8</span><span><span class="kw">export const</span> <span class="fn">DOT_TONE</span> = {</span></div>
+                <div class="row add-row"><span class="n">9</span><span>  success: <span class="st">"success"</span>,</span></div>
+                <div class="row"><span class="n">10</span><span>  danger: <span class="st">"danger"</span>,</span></div>
+              </div>
+            </div>
+            <div class="phone-foot"><span>提交</span><span class="phone-fab" style="background:var(--color-mock-surface3);color:var(--color-mock-fg)">⇅</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Machines ============================ -->
+  <section class="section" id="machines">
+    <div class="container">
+      <div class="section-head">
+        <h2>在任何机器上运行，从任何设备接入</h2>
+        <p class="section-lead">先在笔记本上用桌面应用起步；需要更多时，把同一个服务器跑在家里或云上的机器里。</p>
+      </div>
+
+      <div class="stage-panel" style="margin-top:36px">
+        <svg class="diagram" id="machines-diagram" viewBox="0 0 1046 589" role="img" aria-label="设备连线图解：笔记本、手机与三台服务器由线缆连接"></svg>
+      </div>
+
+      <div class="grid-3" style="margin-top:12px">
+        <div class="icon-card">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h14v9H3Z"/><path d="M1.5 16.5h17"/></svg>
+          <h3>在你的笔记本上</h3>
+          <p>下载桌面应用就能开始工作，没有需要额外配置的东西。</p>
+          <a class="arrow-link" href="#cta">下载 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4.5l4 3.5-4 3.5"/></svg></a>
+        </div>
+        <div class="icon-card">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h14v4H3ZM3 10.5h14v4H3Z"/><path d="M5.5 6.5h.01M5.5 12.5h.01"/></svg>
+          <h3>在你自己的机器上</h3>
+          <p>把服务器跑在家里或云上，通过 SSH、Tailscale 或中继连接。</p>
+          <a class="arrow-link" href="#faq">服务器文档 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4.5l4 3.5-4 3.5"/></svg></a>
+        </div>
+        <div class="icon-card">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="2.5"/><circle cx="14" cy="8.5" r="2"/><path d="M2.5 15.5c.6-2.6 2.3-4 4.5-4s3.9 1.4 4.5 4M12 15.5c.3-1.7 1.3-2.8 3-2.8 1.2 0 2.1.5 2.7 1.5"/></svg>
+          <h3>和你的团队一起</h3>
+          <p>共享机器，并从代码托管、任务看板或聊天工具启动智能体。</p>
+          <a class="arrow-link" href="#plugins">团队枢纽 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4.5l4 3.5-4 3.5"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Plugins ============================ -->
+  <section class="section" id="plugins">
+    <div class="container">
+      <div class="split">
+        <div>
+          <h2>让智能体改造它自己</h2>
+          <p class="section-lead" style="margin-top:14px">你的智能体可以修改这个应用本身。它们做出来的东西会作为插件安装到桌面、网页与移动端，无需重启。</p>
+        </div>
+        <div class="panel-card">
+          <div class="term" style="background:var(--color-background)">
+            <div><span class="pr">$</span> agent plugin build ./plugins/panel-demo</div>
+            <div>已打包 · 1 个面板 · 2 条命令</div>
+            <div><span class="pr">$</span> agent plugin install ./plugins/panel-demo</div>
+            <div>已安装到桌面 / 网页 / 移动端 · 无需重启</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="split split--start" style="margin-top:96px">
+        <div>
+          <h3>社区插件</h3>
+          <p class="section-lead" style="margin-top:14px">提供方、面板、主题与命令，都基于和智能体同一套插件接口。</p>
+          <div class="link-list" style="margin-top:22px">
+            <a class="arrow-link" href="#plugins">浏览全部 1,186 个插件 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4.5l4 3.5-4 3.5"/></svg></a>
+            <a class="arrow-link" href="#faq">插件文档 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4.5l4 3.5-4 3.5"/></svg></a>
+            <a class="arrow-link" href="#support">复刻仓库 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4.5l4 3.5-4 3.5"/></svg></a>
+          </div>
+        </div>
+        <div class="grid-2">
+          <a class="card" href="#plugins">
+            <span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3.5 4.5h6v6h-6ZM10.5 9.5h6v6h-6Z"/></svg></span>
+            <span>
+              <h4>生成式界面</h4>
+              <p>智能体用图表、图解、地图、计划与表单直接在对话里回答。</p>
+              <span class="meta">demo-a · 7.3k 安装</span>
+            </span>
+          </a>
+          <a class="card" href="#plugins">
+            <span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M10 3l6 3.4v6.8L10 16.6 4 13.2V6.4Z"/></svg></span>
+            <span>
+              <h4>清理器</h4>
+              <p>找出并移除把磁盘塞满的产物：孤立的分支、工作树与镜像。</p>
+              <span class="meta">demo-b · 416 安装</span>
+            </span>
+          </a>
+          <a class="card" href="#plugins">
+            <span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h8"/></svg></span>
+            <span>
+              <h4>项目分组</h4>
+              <p>在侧栏按项目分组，并跨分组运行智能体与子智能体。</p>
+              <span class="meta">demo-c · 1.1k 安装</span>
+            </span>
+          </a>
+          <a class="card" href="#plugins">
+            <span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 7h12v7H4Z"/><path d="M7 7V4.5h6V7"/></svg></span>
+            <span>
+              <h4>浮动岛</h4>
+              <p>一个悬浮的工作区对话框，随时接上正在运行的会话。</p>
+              <span class="meta">demo-d · 162 安装</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Automation ============================ -->
+  <section class="section" id="automation">
+    <div class="container">
+      <div class="section-head">
+        <h2>从一开始就是可自动化的</h2>
+        <p class="section-lead">桌面与移动应用都只是同一个服务器接口的客户端，而这个接口对你开放。</p>
+      </div>
+      <div class="grid-3" style="margin-top:36px">
+        <div class="panel-card">
+          <div style="display:grid;gap:10px">
+            <div class="bubble" style="align-self:flex-start;background:var(--color-background)"><span class="who">你</span>把标记为 ready 的问题逐个修掉，每个问题一个工作树。</div>
+            <p class="small">我找到两个 ready 的问题，会各开一个工作树。</p>
+            <p class="small"><strong style="font-weight:500">创建智能体</strong> 修复 #412：中继握手竞态</p>
+            <p class="small"><strong style="font-weight:500">创建智能体</strong> 修复 #417：菜单栏图标</p>
+            <p class="small">完成，两个智能体已在运行。</p>
+          </div>
+        </div>
+        <div class="panel-card">
+          <pre class="term" style="margin:0;background:var(--color-background);white-space:pre-wrap">$ agent run --no-wait \
+    --provider demo/demo-5 \
+    "修复 #412 并补充测试。"
+✓ 已启动智能体 a7f3c2
+
+$ agent ls
+AGENT    STATUS   TITLE
+a7f3c2   running  修复 #412 并…</pre>
+        </div>
+        <div class="panel-card">
+          <pre class="term" style="margin:0;background:var(--color-background);white-space:pre-wrap">const agent = await client.agents.create({
+  config: {
+    provider: "demo/demo-5",
+  },
+  cwd: "/Users/me/dev/demo",
+  prompt: "修复 #412 并补充测试。",
+});
+
+await agent.waitForFinish();</pre>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top:16px">
+        <div>
+          <h3 style="font-family:var(--font-sans);font-size:18px;font-weight:500;letter-spacing:0">从另一个智能体</h3>
+          <p class="small muted" style="margin-top:6px">用工具协议让智能体启动并管理其他智能体。</p>
+          <p style="margin-top:12px"><a class="arrow-link" href="#faq">工具协议文档 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4.5l4 3.5-4 3.5"/></svg></a></p>
+        </div>
+        <div>
+          <h3 style="font-family:var(--font-sans);font-size:18px;font-weight:500;letter-spacing:0">从终端</h3>
+          <p class="small muted" style="margin-top:6px">在任意主机上启动、列出并跟踪智能体。</p>
+          <p style="margin-top:12px"><a class="arrow-link" href="#faq">命令行文档 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4.5l4 3.5-4 3.5"/></svg></a></p>
+        </div>
+        <div>
+          <h3 style="font-family:var(--font-sans);font-size:18px;font-weight:500;letter-spacing:0">从代码</h3>
+          <p class="small muted" style="margin-top:6px">类型化客户端与 App 使用同一个服务器。</p>
+          <p style="margin-top:12px"><a class="arrow-link" href="#faq">开发包文档 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4.5l4 3.5-4 3.5"/></svg></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Triggers ============================ -->
+  <section class="section" id="triggers">
+    <div class="container">
+      <div class="section-head">
+        <h2>有事发生就自动开始，即使你不在</h2>
+        <p class="section-lead">一条任务、一个聊天消息或一个定时计划，都会在你的机器上启动运行。</p>
+      </div>
+      <div class="panel-card" style="margin-top:36px">
+        <div class="triggers">
+          <div class="trig-col">
+            <span class="label">触发源</span>
+            <div class="trig-grid">
+              <span class="trig-item"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 2.5l5 2.8v5.4L8 13.5 3 10.7V5.3Z"/></svg>代码托管</span>
+              <span class="trig-item"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg>任务看板</span>
+              <span class="trig-item"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2.5 4.5h11v7h-6l-3 2.5v-2.5h-2Z"/></svg>团队聊天</span>
+              <span class="trig-item"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2.5 4.5h11v7h-6l-3 2.5v-2.5h-2Z"/><path d="M5.5 7.5h5"/></svg>社区频道</span>
+              <span class="trig-item"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2 1.3"/></svg>定时计划</span>
+              <span class="trig-item"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 2.5v11M4 6l4-3.5L12 6"/></svg>网络钩子</span>
+            </div>
+          </div>
+          <div class="trig-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4.5l4 3.5-4 3.5"/></svg>
+          </div>
+          <div class="trig-hub">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><path d="M10 3v3M10 14v3M3 10h3M14 10h3M5 5l2 2M13 13l2 2M5 15l2-2M13 7l2-2"/></svg>
+            <strong>枢纽</strong>
+            <span class="tiny">自建或托管</span>
+          </div>
+          <div class="trig-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4.5l4 3.5-4 3.5"/></svg>
+          </div>
+          <div class="trig-col">
+            <span class="label">你的机器</span>
+            <div class="machine-row"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2.5 4.5h11v7h-11Z"/><path d="M2.5 10.5h11"/></svg><span>笔记本</span><span class="sp"></span><span class="dot dot--success"></span></div>
+            <div class="machine-row"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2.5 4.5h11v7h-11Z"/><path d="M2.5 10.5h11"/></svg><span>云主机</span><span class="sp"></span><span class="dot dot--success"></span></div>
+            <div class="machine-row"><span class="ghost">在演示应用里打开实时会话</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cta-row" style="margin-top:24px">
+        <a class="btn btn-primary" href="#cta">了解枢纽 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4.5l4 3.5-4 3.5"/></svg></a>
+        <a class="arrow-link" href="#faq">自建文档 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4.5l4 3.5-4 3.5"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 组件样例 ============================ -->
+  <section class="section" id="specimens">
+    <div class="container">
+      <div class="section-head">
+        <h2>界面基元</h2>
+        <p class="section-lead">按钮、输入、徽章与卡片的完整状态集合，全部只引用 Token 变量。</p>
+      </div>
+      <div class="specimens" style="margin-top:36px">
+        <div class="panel-card spec">
+          <span class="label">按钮体系</span>
+          <div class="spec-row">
+            <button class="btn btn-primary" type="button">主按钮</button>
+            <button class="btn btn-secondary" type="button">次按钮</button>
+            <button class="btn btn-outline" type="button">描边按钮</button>
+            <button class="btn btn-primary" type="button" disabled>禁用</button>
+          </div>
+          <div class="spec-row">
+            <a class="arrow-link" href="#specimens">文字箭头链接 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4.5l4 3.5-4 3.5"/></svg></a>
+            <button class="btn btn-outline btn-icon" type="button" aria-label="图标按钮">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg>
+            </button>
+          </div>
+          <span class="label" style="margin-top:8px">输入框</span>
+          <label class="field">
+            <span class="label">工作区名称</span>
+            <input class="input" type="text" placeholder="例如：演示工作区">
+          </label>
+          <label class="field">
+            <span class="label">搜索</span>
+            <input class="input" type="search" placeholder="搜索插件、命令或面板">
+          </label>
+        </div>
+
+        <div class="panel-card spec">
+          <span class="label">徽章与标签</span>
+          <div class="spec-row">
+            <span class="pill">激活标签</span>
+            <span class="pill pill--plain">未激活标签</span>
+            <span class="badge-count">+293</span>
+          </div>
+          <div class="spec-row">
+            <span class="status"><span class="dot dot--success" style="box-shadow:0 0 0 2px var(--color-background)"></span>运行中</span>
+            <span class="status"><span class="dot dot--warning" style="box-shadow:0 0 0 2px var(--color-background)"></span>等待输入</span>
+            <span class="status"><span class="dot dot--danger" style="box-shadow:0 0 0 2px var(--color-background)"></span>失败</span>
+            <span class="status"><span class="dot dot--running" style="box-shadow:0 0 0 2px var(--color-background)"></span>排队中</span>
+          </div>
+          <div class="spec-row">
+            <span class="label">等宽微标签 11px / 0.12em</span>
+          </div>
+          <span class="label" style="margin-top:8px">卡片</span>
+          <a class="card" href="#specimens" style="background:var(--color-background)">
+            <span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3.5 4.5h13v11h-13Z"/><path d="M3.5 8h13"/></svg></span>
+            <span>
+              <h4>卡片标题 15px / 500</h4>
+              <p>说明文字 13.5px，悬停时底色从 --color-card 过渡到 --color-surface-active。</p>
+              <span class="meta">meta · 12px · extra-muted</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Testimonials ============================ -->
+  <section class="section" id="community">
+    <div class="container">
+      <div class="center">
+        <h2 class="display" style="max-width:17ch">每天都有成千上万的开发者在用它</h2>
+      </div>
+      <div class="masonry">
+        <figure class="quote"><p>毫无疑问是目前最被低估的编排器。开源、每个平台都有，移动端体验让我惊艳。</p><footer><span class="avatar">C</span>Cam <span class="handle">@demo_cam</span></footer></figure>
+        <figure class="quote"><p>出门在外也能从手机上查看并管理智能体进度，非常方便。</p><footer><span class="avatar">R</span>RUI <span class="handle">@demo_rui</span></footer></figure>
+        <figure class="quote"><p>这是我今年用过最好的软件，太惊艳了。</p><footer><span class="avatar">D</span>Dong <span class="handle">@demo_dong</span></footer></figure>
+        <figure class="quote"><p>可以从任何地方控制智能体——电脑、手机、网页。一个简单的改动就让我的效率翻倍。</p><footer><span class="avatar">E</span>Erik <span class="handle">@demo_erik</span></footer></figure>
+        <figure class="quote"><p>跨平台的智能体编排，内置中继与自建选项，加上这个领域里最好的界面。</p><footer><span class="avatar">A</span>A9 <span class="handle">@demo_a9</span></footer></figure>
+        <figure class="quote"><p>它不只做一件事，但正好是我现在最需要的那件事。</p><footer><span class="avatar">A</span>Arnold <span class="handle">@demo_arnold</span></footer></figure>
+        <figure class="quote"><p>这是一件了不起的软件。我需要的最后一块拼图，就是能在手机上完整工作。</p><footer><span class="avatar">B</span>Boris <span class="handle">@demo_boris</span></footer></figure>
+        <figure class="quote"><p>可以在多个提供方之间自由切换，稳定的移动端与桌面端通过安全中继连接。</p><footer><span class="avatar">J</span>Jason <span class="handle">@demo_jason</span></footer></figure>
+        <figure class="quote"><p>我试过上百个编排器，这是最好的一个。请一定试试。</p><footer><span class="avatar">A</span>Aman <span class="handle">@demo_aman</span></footer></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Values ============================ -->
+  <section class="section" id="values">
+    <div class="container">
+      <div class="center">
+        <h2 class="display" style="max-width:17ch">它坚持的六件事</h2>
+        <p class="section-lead" style="margin-top:14px">每一个功能都建立在这六件事之上。</p>
+      </div>
+      <div class="values">
+        <div><h3>私密</h3><p>没有遥测、没有追踪、没有强制登录。代码留在你的机器上。</p></div>
+        <div><h3>独立</h3><p>它不听投资人的，由用户决定该做什么。</p></div>
+        <div><h3>精致</h3><p>装上应用就能开始工作，不需要先弄懂什么是守护进程。</p></div>
+        <div><h3>统一</h3><p>桌面、网页与移动端是同一个服务器的客户端。</p></div>
+        <div><h3>可组合</h3><p>提供方、面板、主题与命令都可以用同一套插件接口扩展。</p></div>
+        <div><h3>可自动化</h3><p>从终端、从代码、从另一个智能体都能驱动它。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Support ============================ -->
+  <section class="section" id="support">
+    <div class="container split split--start">
+      <div>
+        <h2>支持这个项目</h2>
+        <div class="link-list" style="margin-top:22px">
+          <a class="arrow-link" href="#support">代码托管赞助 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4.5l4 3.5-4 3.5"/></svg></a>
+          <a class="arrow-link" href="#support">公开募资平台 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4.5l4 3.5-4 3.5"/></svg></a>
+          <a class="arrow-link" href="#support">请维护者喝咖啡 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4.5l4 3.5-4 3.5"/></svg></a>
+          <a class="arrow-link" href="#support">以公司名义赞助 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4.5l4 3.5-4 3.5"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:15px">这是一个独立项目，每天有数以万计的开发者在使用。</p>
+        <p class="small muted" style="margin-top:12px">它由社区塑造，背后没有大公司或投资机构。为了保持这一点，维护者拒绝过融资。</p>
+        <p class="small muted" style="margin-top:12px">项目靠赞助与枢纽服务自我造血，你的支持让它能继续做下去。</p>
+        <div class="avatar-grid" id="avatar-grid" aria-label="贡献者头像"></div>
+        <p class="tiny mono" style="margin-top:14px">Mo，维护者</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FAQ ============================ -->
+  <section class="section" id="faq">
+    <div class="container split split--start">
+      <div><h2>常见问题</h2></div>
+      <div class="faq">
+        <details>
+          <summary>这是免费的吗？<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+          <p>是。应用与服务器都是开源的，你可以自己部署，也可以直接使用托管的枢纽服务。</p>
+        </details>
+        <details>
+          <summary>我的代码会离开我的机器吗？<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+          <p>不会。智能体在你自己的机器上运行，只有你显式配置的提供方会收到你发出的提示。</p>
+        </details>
+        <details>
+          <summary>它支持哪些智能体？<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+          <p>任何提供命令行入口的编码智能体都可以接入，插件接口还能扩展面板、主题与命令。</p>
+        </details>
+        <details>
+          <summary>需要桌面应用吗？<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+          <p>不需要。服务器可以单独运行在任意机器上，网页端与移动端都能连接它。</p>
+        </details>
+        <details>
+          <summary>如何从外网连接？<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+          <p>三种方式：直接暴露端口、SSH 隧道，或使用内置的安全中继。</p>
+        </details>
+        <details>
+          <summary>动画可以关掉吗？<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+          <p>可以。系统开启"减少动态效果"后，插图摆动、蝴蝶、图解脉冲与窗口内演示都会停用。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Final CTA ============================ -->
+  <section class="section" id="cta" style="position:relative;isolation:isolate">
+    <div class="understory understory-still" aria-hidden="true" style="transform:scaleX(-1)">
+      <div class="understory-foliage" id="understory-cta"></div>
+    </div>
+    <div class="container center" style="position:relative;z-index:1">
+      <h2 class="display" style="max-width:17ch">现在开始使用</h2>
+      <p class="section-lead" style="margin-top:14px">下载桌面应用，或把服务器跑在任意机器上。开源，可自由部署与修改。</p>
+      <div class="cta-row" style="justify-content:center">
+        <a class="btn btn-primary" href="#top">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h11v9h-11Z"/><path d="M2.5 6.5h11M5.5 12.5h5"/></svg>
+          <span>下载桌面版</span>
+        </a>
+        <a class="btn btn-outline btn-icon" href="#top" aria-label="应用商店">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 3.2c1.6 0 2.9 1.2 3.5 2.3.6-1.1 1.9-2.3 3.5-2.3-.2 1.7-1.1 3-2.2 3.7.9.7 1.6 1.9 1.6 3.4-1.5 0-2.6-.9-3.2-2-.3.5-.6.9-1 1.2-.5-.5-.9-1.2-1-2-.9.5-2 .8-3.2.7.1-1.7 1.3-3 2.9-3.3-.4-.6-.6-1.4-.6-2.2 0-.5.1-1 .3-1.5Z"/><path d="M4.5 12.8c1.2 0 2.2-.6 2.9-1.5h1.2c.7.9 1.7 1.5 2.9 1.5"/></svg>
+        </a>
+        <a class="btn btn-outline btn-icon" href="#top" aria-label="应用市场">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 2.5v11l9-5.5Z"/></svg>
+        </a>
+        <a class="btn btn-outline btn-icon" href="#top" aria-label="在远程机器上运行">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3.5-3 3.5M8.5 11.5h4.5"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================ Footer ============================ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cols">
+      <div>
+        <p class="label">产品</p>
+        <ul>
+          <li><a href="#providers">博客</a></li>
+          <li><a href="#faq">文档</a></li>
+          <li><a href="#plugins">插件</a></li>
+          <li><a href="#automation">更新日志</a></li>
+          <li><a href="#providers">枢纽</a></li>
+          <li><a href="#cta">命令行</a></li>
+          <li><a href="#support">隐私</a></li>
+          <li><a href="#support">条款</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">智能体</p>
+        <ul>
+          <li><a href="#providers">Demo Coder</a></li>
+          <li><a href="#providers">Demo Shell</a></li>
+          <li><a href="#providers">Demo Review</a></li>
+          <li><a href="#providers">Demo Docs</a></li>
+          <li><a href="#providers">Demo Test</a></li>
+          <li><a href="#providers">全部提供方</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">同类工具</p>
+        <ul>
+          <li><a href="#providers">演示替代品 A</a></li>
+          <li><a href="#providers">演示替代品 B</a></li>
+          <li><a href="#providers">演示替代品 C</a></li>
+          <li><a href="#providers">演示替代品 D</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">社区</p>
+        <ul>
+          <li><a href="#community">聊天频道</a></li>
+          <li><a href="#community">论坛</a></li>
+          <li><a href="#community">代码仓库</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">下载</p>
+        <ul>
+          <li><a href="#cta">应用商店</a></li>
+          <li><a href="#cta">应用市场</a></li>
+          <li><a href="#cta">桌面版</a></li>
+          <li><a href="#cta">网页版</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>测试备案号 00000000000000</span>
+      <span>©2026 Understory Linework · 示例文案与名称均为测试数据</span>
+      <span class="sp"></span>
+      <button class="theme-switch" type="button" id="theme-toggle-footer" aria-label="切换深浅主题">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M8 1.5v13M1.5 8h13"/><path d="M8 4.5a3.5 3.5 0 0 1 0 7"/></svg>
+        <span id="theme-label-footer">切换到深色</span>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wideEnough = window.matchMedia('(min-width: 1101px)').matches;
+
+  /* ----------------------------------------------------------
+     1. 主题切换（data-theme 翻转，localStorage 记忆）
+     ---------------------------------------------------------- */
+  var root = document.documentElement;
+  var label = document.getElementById('theme-label');
+  var labelFooter = document.getElementById('theme-label-footer');
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    root.classList.toggle('dark', theme === 'dark');
+    root.classList.toggle('light', theme === 'light');
+    root.style.colorScheme = theme;
+    if (label) label.textContent = theme === 'dark' ? '深色' : '浅色';
+    if (labelFooter) labelFooter.textContent = theme === 'dark' ? '切换到浅色' : '切换到深色';
+    try { localStorage.setItem('understory-linework-theme', theme); } catch (e) {}
+  }
+  var stored = null;
+  try { stored = localStorage.getItem('understory-linework-theme'); } catch (e) {}
+  applyTheme(stored === 'dark' ? 'dark' : 'light');
+
+  function toggleTheme() {
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  }
+  var t1 = document.getElementById('theme-toggle');
+  var t2 = document.getElementById('theme-toggle-footer');
+  if (t1) t1.addEventListener('click', toggleTheme);
+  if (t2) t2.addEventListener('click', toggleTheme);
+
+  /* ----------------------------------------------------------
+     2. 移动端菜单
+     ---------------------------------------------------------- */
+  var menuBtn = document.getElementById('menu-toggle');
+  var mobileNav = document.getElementById('mobile-nav');
+  if (menuBtn && mobileNav) {
+    menuBtn.addEventListener('click', function () {
+      var open = mobileNav.getAttribute('data-open') === 'true';
+      mobileNav.setAttribute('data-open', open ? 'false' : 'true');
+      menuBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  }
+
+  /* ----------------------------------------------------------
+     3. 林下层插图：程序化线稿 + 摆动 + 指针弹簧 + 蝴蝶
+     ---------------------------------------------------------- */
+  function mulberry32(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  var SPRAYS = [
+    /* layer, anchor, x, y, angle, length, curl, leaves, sway */
+    ['far', 'left', -20, 150, 8, 210, 0.5, 7, 0.9],
+    ['far', 'left', 270, -30, 72, 170, -0.4, 9, 1.1],
+    ['far', 'center', -250, -40, 98, 130, 0.5, 6, 1.2],
+    ['far', 'center', 190, -40, 80, 120, -0.5, 8, 1.2],
+    ['far', 'right', 300, -30, 112, 180, 0.4, 7, 1.0],
+    ['far', 'right', 96, -34, 100, 150, -0.3, 8, 1.0],
+    ['far', 'right', 20, 150, 172, 210, -0.5, 7, 0.9],
+    ['far', 'left', -20, 470, 14, 190, 0.4, 6, 0.8],
+    ['far', 'left', -20, 660, -6, 170, -0.3, 6, 0.8],
+    ['far', 'right', 20, 690, 186, 180, 0.3, 6, 0.8],
+    ['mid', 'left', -34, 330, 18, 230, 0.4, 8, 1.0],
+    ['mid', 'left', 92, -34, 78, 200, -0.4, 8, 1.1],
+    ['mid', 'right', 34, 262, 165, 220, 0.4, 8, 1.0],
+    ['mid', 'right', 30, 566, 190, 200, -0.3, 7, 1.0],
+    ['near', 'left', -90, -70, 30, 260, 0.3, 5, 0.5],
+    ['near', 'right', 90, 770, 200, 260, -0.3, 5, 0.5]
+  ];
+  var SWAY_SCALE = 0.3;      /* dt.sway */
+  var SLOW_SCALE = 1.4;      /* dt.slow */
+  var MAX_SWING = { far: 1.6, mid: 2.6, near: 0 };
+
+  function anchorLeft(anchor, x) {
+    if (anchor === 'left') return x + 'px';
+    if (anchor === 'right') return 'calc(100% - ' + x + 'px)';
+    return 'calc(50% + ' + x + 'px)';
+  }
+
+  /* 生成一根枝条：主茎贝塞尔 + 交替叶片；返回 svg 字符串与叶片尖端坐标 */
+  function buildSpray(rng, spec) {
+    var layer = spec[0], angle = spec[4] * Math.PI / 180, length = spec[5], curl = spec[6], leaves = spec[7];
+    var dirX = Math.cos(angle), dirY = Math.sin(angle);
+    var endX = dirX * length, endY = dirY * length;
+    var ctrlX = endX * 0.5 - dirY * curl * length * 0.22;
+    var ctrlY = endY * 0.5 + dirX * curl * length * 0.22;
+    var stem = 'M0 0 Q' + ctrlX.toFixed(1) + ' ' + ctrlY.toFixed(1) + ' ' + endX.toFixed(1) + ' ' + endY.toFixed(1);
+    var parts = ['<path d="' + stem + '" stroke-opacity=".55"/>'];
+    var tips = [];
+    var leafLen = layer === 'near' ? 96 : (layer === 'mid' ? 62 : 46);
+    var leafWid = layer === 'near' ? 26 : (layer === 'mid' ? 18 : 13);
+    for (var i = 0; i < leaves; i++) {
+      var t = (i + 1) / (leaves + 1);
+      var mt = 1 - t;
+      var bx = mt * mt * 0 + 2 * mt * t * ctrlX + t * t * endX;
+      var by = mt * mt * 0 + 2 * mt * t * ctrlY + t * t * endY;
+      var side = (i % 2 === 0) ? 1 : -1;
+      var la = angle + side * (0.55 + rng() * 0.35);
+      var len = leafLen * (0.72 + rng() * 0.5);
+      var tipX = bx + Math.cos(la) * len, tipY = by + Math.sin(la) * len;
+      var nx = -Math.sin(la) * leafWid, ny = Math.cos(la) * leafWid;
+      var c1x = bx + Math.cos(la) * len * 0.45 + nx, c1y = by + Math.sin(la) * len * 0.45 + ny;
+      var c2x = bx + Math.cos(la) * len * 0.45 - nx, c2y = by + Math.sin(la) * len * 0.45 - ny;
+      var d = 'M' + bx.toFixed(1) + ' ' + by.toFixed(1) +
+        ' Q' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + tipX.toFixed(1) + ' ' + tipY.toFixed(1) +
+        ' Q' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ' ' + bx.toFixed(1) + ' ' + by.toFixed(1) + 'Z';
+      var fillOpacity = layer === 'mid' ? 0.09 : 0.06;
+      parts.push('<path d="' + d + '" fill="currentColor" fill-opacity="' + fillOpacity + '" stroke-opacity=".5"/>');
+      parts.push('<path d="M' + bx.toFixed(1) + ' ' + by.toFixed(1) + ' L' + tipX.toFixed(1) + ' ' + tipY.toFixed(1) + '" stroke-opacity=".22"/>');
+      tips.push({ x: tipX, y: tipY });
+    }
+    var size = Math.max(Math.abs(endX), Math.abs(endY)) + leafLen + 40;
+    var svg = '<svg viewBox="' + (-size) + ' ' + (-size) + ' ' + (size * 2) + ' ' + (size * 2) + '" width="' + (size * 2) + '" height="' + (size * 2) + '" style="left:' + (-size) + 'px;top:' + (-size) + 'px">' + parts.join('') + '</svg>';
+    return { svg: svg, tips: tips, origin: { x: 0, y: 0 }, end: { x: endX, y: endY } };
+  }
+
+  function buildScene(host, opts) {
+    if (!host) return null;
+    var rng = mulberry32(opts.seed || 20261228);
+    var layers = { far: [], mid: [], near: [] };
+    var perches = { left: [], right: [] };
+    var sprays = [];
+    SPRAYS.forEach(function (spec, index) {
+      var built = buildSpray(rng, spec);
+      var duration = (7.5 + rng() * 5) * SLOW_SCALE;
+      var delay = -rng() * 12;
+      var sway = (spec[8] * SWAY_SCALE).toFixed(3);
+      var el = document.createElement('div');
+      el.className = 'understory-spray';
+      el.setAttribute('data-understory-spray', String(index));
+      el.style.left = anchorLeft(spec[1], spec[2]);
+      el.style.top = spec[3] + 'px';
+      el.style.setProperty('--sway', sway + 'deg');
+      el.style.setProperty('--sway-duration', duration.toFixed(1) + 's');
+      el.style.setProperty('--sway-delay', delay.toFixed(1) + 's');
+      el.style.setProperty('--drift-duration', (duration * 1.37).toFixed(1) + 's');
+      el.innerHTML = built.svg;
+      layers[spec[0]].push(el);
+      var side = spec[1] === 'left' ? 'left' : (spec[1] === 'right' ? 'right' : (spec[2] < 0 ? 'left' : 'right'));
+      sprays.push({
+        el: el, layer: spec[0], side: side, angle: 0, velocity: 0, isMoving: false,
+        maxSwing: MAX_SWING[spec[0]], gain: spec[0] === 'mid' ? 0.25 : 0.18,
+        origin: { x: 0, y: 0 }, tips: built.tips
+      });
+      if (spec[0] !== 'near' && spec[1] !== 'center') {
+        built.tips.forEach(function (tip) {
+          perches[side].push({ spray: sprays[sprays.length - 1], x: tip.x, y: tip.y });
+        });
+      }
+    });
+    ['far', 'mid', 'near'].forEach(function (name) {
+      if (!layers[name].length) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'understory-layer understory-' + name;
+      layers[name].forEach(function (el) { wrap.appendChild(el); });
+      host.appendChild(wrap);
+    });
+    return { host: host, sprays: sprays, perches: perches };
+  }
+
+  var heroScene = buildScene(document.getElementById('understory-foliage'), { seed: 20261228 });
+  buildScene(document.getElementById('understory-cta'), { seed: 77123 });
+
+  /* 蝴蝶：停栖 → 受惊飞离 → 换枝降落 → 停栖 */
+  function buildButterfly(scene, side) {
+    var host = document.getElementById('understory');
+    if (!host || !scene) return null;
+    var el = document.createElement('div');
+    el.className = 'understory-butterfly';
+    el.setAttribute('data-understory-butterfly', side);
+    el.innerHTML = '<svg viewBox="-12 -12 24 24" width="34" height="34">' +
+      '<path class="wing-l" fill="currentColor" fill-opacity=".11" stroke="currentColor" stroke-width="1"/>' +
+      '<path class="wing-r" fill="currentColor" fill-opacity=".11" stroke="currentColor" stroke-width="1"/>' +
+      '<path d="M0 -3.2 L0 3.6" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>' +
+      '<path d="M0 -3.2 L-2.2 -6.4 M0 -3.2 L2.2 -6.4" fill="none" stroke="currentColor" stroke-width=".6" stroke-linecap="round" stroke-opacity=".8"/>' +
+      '</svg>';
+    host.appendChild(el);
+    var list = scene.perches[side];
+    var start = list[Math.floor(list.length * (side === 'left' ? 0.35 : 0.7))] || list[0];
+    return {
+      el: el, side: side, scene: scene,
+      wingL: el.querySelector('.wing-l'), wingR: el.querySelector('.wing-r'),
+      mode: 'perch', perch: start, x: 0, y: 0, vx: 0, vy: 0,
+      heading: side === 'left' ? -38 : 28, calm: 0, phase: Math.random() * 6.28, drawnOpen: -1
+    };
+  }
+
+  function wingPath(side, open) {
+    var w = 3 + 8.5 * open;
+    return 'M0 0 C' + (side * w * 0.55).toFixed(2) + ' -6.5,' + (side * w * 1.25).toFixed(2) + ' -7.5,' + (side * w).toFixed(2) + ' -2.6' +
+      ' C' + (side * w * 1.05).toFixed(2) + ' 1.8,' + (side * w * 0.45).toFixed(2) + ' 3.6,0 1.8 Z';
+  }
+
+  function seatOf(bf) {
+    var hostRect = bf.scene.host.getBoundingClientRect();
+    var sprayRect = bf.perch.spray.el.getBoundingClientRect();
+    return {
+      x: sprayRect.left - hostRect.left + bf.perch.x,
+      y: sprayRect.top - hostRect.top + bf.perch.y
+    };
+  }
+
+  /* 活动区：标题左右两侧的窄带，避让标题（±44px）与产品窗口（上方 28px） */
+  var zonesCache = null;
+  function getZones() {
+    if (zonesCache) return zonesCache;
+    var host = document.getElementById('understory');
+    var hl = document.getElementById('hero-headline');
+    var win = document.getElementById('window');
+    if (!host) return null;
+    var hostRect = host.getBoundingClientRect();
+    var W = hostRect.width, H = hostRect.height;
+    var left = 196, right = W - 196, top = 88, bottom = H - 40;
+    if (hl) {
+      var hr = hl.getBoundingClientRect();
+      left = hr.left - hostRect.left;
+      right = hr.right - hostRect.left;
+    }
+    if (win) {
+      var wr = win.getBoundingClientRect();
+      bottom = Math.min(bottom, wr.top - hostRect.top - 28);
+    }
+    bottom = Math.max(top + 140, bottom);
+    zonesCache = {
+      left: { x0: 56, x1: Math.max(110, Math.min(W - 56, left - 44)), y0: top, y1: bottom },
+      right: { x0: Math.max(56, Math.min(W - 110, right + 44)), x1: W - 56, y0: top, y1: bottom }
+    };
+    return zonesCache;
+  }
+  window.addEventListener('resize', function () { zonesCache = null; });
+
+  function perchAllowed(bf, perch) {
+    var zones = getZones();
+    if (!zones) return true;
+    var z = zones[bf.side];
+    var seat = seatOf({ scene: bf.scene, perch: perch });
+    return seat.x >= z.x0 - 10 && seat.x <= z.x1 + 10 && seat.y >= z.y0 - 10 && seat.y <= z.y1 + 10;
+  }
+
+  function firstAllowedPerch(bf) {
+    var list = bf.scene.perches[bf.side];
+    for (var i = 0; i < list.length; i++) {
+      if (perchAllowed(bf, list[i])) return list[i];
+    }
+    return list[0];
+  }
+
+  var butterflies = [];
+  if (heroScene) {
+    [buildButterfly(heroScene, 'left'), buildButterfly(heroScene, 'right')].forEach(function (bf) {
+      if (!bf) return;
+      bf.perch = firstAllowedPerch(bf);
+      var seat = seatOf(bf);
+      bf.x = seat.x; bf.y = seat.y;
+      butterflies.push(bf);
+    });
+  }
+
+  function drawButterfly(bf, open) {
+    if (Math.abs(open - bf.drawnOpen) > 0.004) {
+      bf.drawnOpen = open;
+      bf.wingL.setAttribute('d', wingPath(-1, open));
+      bf.wingR.setAttribute('d', wingPath(1, open));
+    }
+    bf.el.style.transform = 'translate3d(' + bf.x.toFixed(2) + 'px,' + bf.y.toFixed(2) + 'px,0) rotate(' + bf.heading.toFixed(2) + 'deg)';
+  }
+
+  var FLEE_RADIUS = 76, CALM_RADIUS = 178, CALM_TIME = 0.42, FLEE_SPEED = 46, FLEE_LIFT = 16;
+  var cursor = { x: 0, y: 0, has: false };
+  var cursorVel = { x: 0, y: 0 };
+
+  function pickPerch(bf, cx, cy) {
+    var list = bf.scene.perches[bf.side];
+    var best = bf.perch, bestScore = -Infinity;
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      if (!perchAllowed(bf, p)) continue;
+      var seat = seatOf({ scene: bf.scene, perch: p });
+      var dist = Math.sqrt(Math.pow(seat.x - bf.x, 2) + Math.pow(seat.y - bf.y, 2));
+      var fromCursor = (cx === null) ? 999 : Math.sqrt(Math.pow(seat.x - cx, 2) + Math.pow(seat.y - cy, 2));
+      var score = fromCursor * 0.6 - Math.abs(dist - 160) * 0.4;
+      if (score > bestScore) { bestScore = score; best = p; }
+    }
+    return best;
+  }
+
+  function stepButterfly(bf, dt, time) {
+    var hostRect = bf.scene.host.getBoundingClientRect();
+    var cx = cursor.has ? cursor.x - hostRect.left : null;
+    var cy = cursor.has ? cursor.y - hostRect.top : null;
+    var dist = (cx === null) ? 9999 : Math.sqrt(Math.pow(bf.x - cx, 2) + Math.pow(bf.y - cy, 2));
+    var seat = seatOf(bf);
+
+    if (bf.mode === 'perch') {
+      if (dist < FLEE_RADIUS) {
+        var nx = (bf.x - cx) / Math.max(dist, 1), ny = (bf.y - cy) / Math.max(dist, 1);
+        bf.vx = nx * FLEE_SPEED; bf.vy = ny * FLEE_SPEED - FLEE_LIFT;
+        bf.mode = 'flee'; bf.calm = 0;
+      } else {
+        if (!perchAllowed(bf, bf.perch)) { bf.perch = firstAllowedPerch(bf); seat = seatOf(bf); }
+        bf.x = seat.x; bf.y = seat.y; bf.vx = 0; bf.vy = 0;
+        bf.phase += dt * 0.5;
+        drawButterfly(bf, 0.72 + 0.28 * Math.sin(bf.phase * 6.283));
+        return;
+      }
+    }
+
+    if (bf.mode === 'flee') {
+      if (dist > CALM_RADIUS) bf.calm += dt; else bf.calm = 0;
+      if (bf.calm > CALM_TIME) {
+        bf.perch = pickPerch(bf, cx, cy);
+        bf.mode = 'land'; bf.calm = 0;
+      }
+      bf.vx += (Math.sin(time * 1.7 + bf.phase) * 14) * dt;
+      bf.vy += (Math.cos(time * 1.3 + bf.phase) * 10) * dt;
+    } else if (bf.mode === 'land') {
+      if (!perchAllowed(bf, bf.perch)) bf.perch = pickPerch(bf, cx, cy);
+      var target = seatOf(bf);
+      bf.vx += ((target.x - bf.x) * 9 - bf.vx * 4.2) * dt * 6;
+      bf.vy += ((target.y - bf.y) * 9 - bf.vy * 4.2) * dt * 6;
+    }
+
+    bf.x += bf.vx * dt; bf.y += bf.vy * dt;
+
+    var zones = getZones();
+    if (zones) {
+      var z = zones[bf.side];
+      if (bf.x < z.x0) { bf.x = z.x0; if (bf.vx < 0) bf.vx *= -0.4; }
+      if (bf.x > z.x1) { bf.x = z.x1; if (bf.vx > 0) bf.vx *= -0.4; }
+      if (bf.y < z.y0) { bf.y = z.y0; if (bf.vy < 0) bf.vy *= -0.4; }
+      if (bf.y > z.y1) { bf.y = z.y1; if (bf.vy > 0) bf.vy *= -0.4; }
+    }
+
+    var speed = Math.sqrt(bf.vx * bf.vx + bf.vy * bf.vy);
+    if (speed > 22) bf.heading = Math.atan2(bf.vy, bf.vx) * 180 / Math.PI + 90;
+    bf.phase += dt * (bf.mode === 'flee' ? 9 : 6);
+
+    var toSeat = Math.sqrt(Math.pow(seat.x - bf.x, 2) + Math.pow(seat.y - bf.y, 2));
+    if (bf.mode === 'land' && toSeat < 0.9 && speed < 14) {
+      bf.mode = 'perch'; bf.vx = 0; bf.vy = 0;
+    }
+    drawButterfly(bf, 0.5 + 0.5 * Math.sin(bf.phase * 6.283));
+  }
+
+  /* 指针弹簧：光标速度平滑 → 命中枝条受力 → 归零后交还 CSS 摆动 */
+  var heroHost = document.getElementById('understory');
+  var headline = document.getElementById('hero-headline');
+  var windowEl = document.getElementById('window');
+  var rafId = 0, lastT = 0, lastPos = null;
+
+  function cursorInFoliage() {
+    if (!cursor.has || !heroHost) return false;
+    var hostRect = heroHost.getBoundingClientRect();
+    var lx = cursor.x - hostRect.left, ly = cursor.y - hostRect.top;
+    if (ly < 88) return false;
+    if (headline) {
+      var hr = headline.getBoundingClientRect();
+      if (lx > hr.left - hostRect.left - 28 && lx < hr.right - hostRect.left + 28) return false;
+    }
+    if (windowEl) {
+      var wr = windowEl.getBoundingClientRect();
+      if (cursor.y > wr.top - 12 && cursor.x > wr.left - 12 && cursor.x < wr.right + 12) return false;
+    }
+    return true;
+  }
+
+  function hitSpray() {
+    if (!heroScene) return null;
+    var hostRect = heroHost.getBoundingClientRect();
+    var lx = cursor.x - hostRect.left, ly = cursor.y - hostRect.top;
+    var best = null, bestDist = 190;
+    for (var i = 0; i < heroScene.sprays.length; i++) {
+      var s = heroScene.sprays[i];
+      if (!s.maxSwing) continue;
+      var rect = s.el.getBoundingClientRect();
+      var cx = rect.left - hostRect.left + (s.tips.length ? s.tips[0].x : 60);
+      var cy = rect.top - hostRect.top + (s.tips.length ? s.tips[0].y : 60);
+      var d = Math.sqrt(Math.pow(lx - cx, 2) + Math.pow(ly - cy, 2));
+      if (d < bestDist) { bestDist = d; best = s; }
+    }
+    return best;
+  }
+
+  function frame(now) {
+    var dt = lastT ? Math.min(Math.max((now - lastT) / 1000, 0.001), 0.0333) : 0.016;
+    lastT = now;
+    var m = 1 - Math.exp(-dt * 18);
+    if (cursor.has && lastPos) {
+      cursorVel.x += (((cursor.x - lastPos.x) / dt) - cursorVel.x) * m;
+      cursorVel.y += (((cursor.y - lastPos.y) / dt) - cursorVel.y) * m;
+    } else {
+      cursorVel.x *= (1 - m); cursorVel.y *= (1 - m);
+    }
+    lastPos = cursor.has ? { x: cursor.x, y: cursor.y } : null;
+
+    var inFoliage = cursorInFoliage();
+    var speed = Math.abs(cursorVel.x) + Math.abs(cursorVel.y);
+    var hit = (inFoliage && speed > 4) ? hitSpray() : null;
+
+    if (heroScene) {
+      for (var i = 0; i < heroScene.sprays.length; i++) {
+        var s = heroScene.sprays[i];
+        if (!s.maxSwing) continue;
+        if (s === hit) {
+          var depth = 0.5;
+          var force = (cursorVel.x * 0.6 - cursorVel.y * 0.4) * s.gain * 0.32;
+          s.velocity += (force - 30 * s.angle * (1 + depth * depth) - 4.2 * s.velocity) * dt;
+        } else {
+          s.velocity += (-30 * s.angle - 4.2 * s.velocity) * dt;
+        }
+        s.angle += s.velocity * dt;
+        if (s.angle > 1.6 * s.maxSwing) s.angle = 1.6 * s.maxSwing;
+        if (s.angle < -1.6 * s.maxSwing) s.angle = -1.6 * s.maxSwing;
+        if (Math.abs(s.angle) < 0.004 && Math.abs(s.velocity) < 0.03) {
+          s.angle = 0; s.velocity = 0; s.isMoving = false;
+          s.el.style.transform = '';
+        } else {
+          s.isMoving = true;
+          s.el.style.transform = 'rotate(' + s.angle.toFixed(3) + 'deg)';
+        }
+      }
+    }
+
+    for (var j = 0; j < butterflies.length; j++) stepButterfly(butterflies[j], dt, now / 1000);
+
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function startLoop() { if (!rafId) { lastT = 0; lastPos = null; rafId = requestAnimationFrame(frame); } }
+  function stopLoop() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
+
+  if (heroScene && wideEnough && !reduceMotion) {
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      cursor.x = e.clientX; cursor.y = e.clientY; cursor.has = true;
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', function () { cursor.has = false; });
+    window.addEventListener('blur', function () { cursor.has = false; });
+
+    if ('IntersectionObserver' in window && heroHost) {
+      new IntersectionObserver(function (entries) {
+        entries[0] && entries[0].isIntersecting ? startLoop() : stopLoop();
+      }).observe(heroHost);
+    } else {
+      startLoop();
+    }
+  } else if (heroHost) {
+    heroHost.classList.add('understory-still');
+  }
+  butterflies.forEach(function (bf) {
+    bf.el.setAttribute('data-visible', '');
+    drawButterfly(bf, 0.72);
+  });
+
+  /* ----------------------------------------------------------
+     4. 标签页：共享布局指示器（340ms）+ 面板交叉淡变
+     ---------------------------------------------------------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var indicator = document.getElementById('tab-indicator');
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var tablist = document.querySelector('.tabs');
+
+  var indicatorState = { x: 0, w: 0, ready: false };
+
+  function placeIndicator(animate) {
+    var active = document.querySelector('.tab[aria-selected="true"]');
+    if (!active || !indicator || !tablist) return;
+    var listRect = tablist.getBoundingClientRect();
+    var rect = active.getBoundingClientRect();
+    var to = { x: rect.left - listRect.left + tablist.scrollLeft, w: rect.width };
+    var y = rect.top - listRect.top;
+    var from = { x: indicatorState.x, w: indicatorState.w || to.w };
+
+    indicator.style.height = rect.height + 'px';
+    indicator.style.width = to.w + 'px';
+    indicator.style.transform = 'translate3d(' + to.x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0)';
+
+    if (animate && indicatorState.ready && !reduceMotion && indicator.animate) {
+      var scaleX = from.w / to.w;
+      var dx = from.x - to.x;
+      indicator.animate([
+        { transform: 'translate3d(' + (to.x + dx).toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) scale(' + scaleX.toFixed(4) + ',1)' },
+        { transform: 'translate3d(' + to.x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) scale(1,1)' }
+      ], { duration: 340, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)' });
+    }
+    indicatorState.x = to.x; indicatorState.w = to.w; indicatorState.ready = true;
+  }
+
+  function activate(name, animate) {
+    tabs.forEach(function (tab) {
+      tab.setAttribute('aria-selected', tab.getAttribute('data-tab') === name ? 'true' : 'false');
+    });
+    panels.forEach(function (panel) {
+      var isTarget = panel.getAttribute('data-panel') === name;
+      if (isTarget) {
+        panel.setAttribute('data-active', 'true');
+        panel.style.display = 'block';
+        if (animate && !reduceMotion && panel.animate) {
+          panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 340, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)' });
+        }
+      } else if (panel.getAttribute('data-active') === 'true') {
+        panel.removeAttribute('data-active');
+        panel.style.display = 'none';
+      } else {
+        panel.style.display = 'none';
+      }
+    });
+    placeIndicator(animate);
+    fitWindow();
+    if (name === 'review') startDemo(); else stopDemo();
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () { activate(tab.getAttribute('data-tab'), true); });
+  });
+
+  /* 窗口等比缩放：内部以 1280px 为基准 */
+  var scaleWrap = document.getElementById('window-scale');
+  function fitWindow() {
+    if (!windowEl || !scaleWrap) return;
+    var w = windowEl.clientWidth;
+    var scale = w / 1280;
+    scaleWrap.style.setProperty('--window-scale', scale.toFixed(5));
+    scaleWrap.style.height = 'auto';
+    var natural = scaleWrap.offsetHeight;
+    windowEl.style.height = (natural * scale) + 'px';
+  }
+  window.addEventListener('resize', function () { fitWindow(); placeIndicator(false); });
+  fitWindow();
+  placeIndicator(false);
+  window.addEventListener('load', function () { fitWindow(); placeIndicator(false); });
+
+  /* ----------------------------------------------------------
+     5. 代码评审面板内的脚本化演示（仅该面板；reduce-motion 下不播放）
+     ---------------------------------------------------------- */
+  var demoTimer = 0, demoStep = 0;
+  var demoCursor = document.getElementById('demo-cursor');
+  var demoTip = document.getElementById('demo-tooltip');
+  var demoToast = document.getElementById('demo-toast');
+  var reviewFocus = document.getElementById('review-focus');
+  var reviewStat = document.getElementById('review-stat');
+
+  function fade(el, from, to) {
+    if (!el || !el.animate) { if (el) el.style.opacity = to; return; }
+    el.animate([{ opacity: from }, { opacity: to }], { duration: 340, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)', fill: 'forwards' });
+    el.style.opacity = to;
+  }
+
+  function runDemoStep() {
+    if (!demoCursor || !reviewFocus) return;
+    var stage = document.getElementById('review-stage');
+    if (!stage) return;
+    var stageRect = stage.getBoundingClientRect();
+    var focusRect = reviewFocus.getBoundingClientRect();
+    var x = focusRect.left - stageRect.left + focusRect.width * (0.35 + 0.2 * (demoStep % 3));
+    var y = focusRect.top - stageRect.top + focusRect.height * 0.5;
+    demoCursor.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+    demoCursor.style.scale = '1.12';
+    setTimeout(function () { demoCursor.style.scale = '1'; }, 100);
+    if (demoStep % 3 === 1) {
+      if (demoTip) { demoTip.style.left = x + 'px'; demoTip.style.top = (y - 10) + 'px'; demoTip.style.bottom = 'auto'; demoTip.style.marginBottom = '0'; }
+      fade(demoTip, 0, 1);
+    } else if (demoTip) {
+      fade(demoTip, 1, 0);
+    }
+    if (demoStep % 3 === 2) {
+      fade(demoToast, 0, 1);
+      if (reviewStat) reviewStat.innerHTML = '<span class="add">+2.0k</span> <span class="del">−702</span>';
+    } else {
+      fade(demoToast, 1, 0);
+    }
+    demoStep++;
+  }
+
+  function startDemo() {
+    if (reduceMotion || demoTimer) return;
+    runDemoStep();
+    demoTimer = setInterval(runDemoStep, 2400);
+  }
+  function stopDemo() {
+    if (demoTimer) { clearInterval(demoTimer); demoTimer = 0; }
+    if (demoTip) demoTip.style.opacity = 0;
+    if (demoToast) demoToast.style.opacity = 0;
+  }
+
+  /* ----------------------------------------------------------
+     6. 等距线稿图解：设备 + 线缆 + 虚线脉冲（9s linear，错相 1.7s）
+     ---------------------------------------------------------- */
+  function buildMachines() {
+    var svg = document.getElementById('machines-diagram');
+    if (!svg) return;
+    var cx = 523, cy = 330;
+    function P(x, y, z) {
+      return [(cx + (x - y) * 0.866).toFixed(1), (cy + (x + y) * 0.5 - (z || 0)).toFixed(1)];
+    }
+    function d(points, close) {
+      return 'M' + points.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L') + (close ? 'Z' : '');
+    }
+    function box(x, y, w, dp, h, z0) {
+      z0 = z0 || 0;
+      var top = [P(x, y, z0 + h), P(x + w, y, z0 + h), P(x + w, y + dp, z0 + h), P(x, y + dp, z0 + h)];
+      var sideX = [P(x + w, y, z0), P(x + w, y + dp, z0), P(x + w, y + dp, z0 + h), P(x + w, y, z0 + h)];
+      var sideY = [P(x, y + dp, z0), P(x + w, y + dp, z0), P(x + w, y + dp, z0 + h), P(x, y + dp, z0 + h)];
+      return '<path class="machines-side" d="' + d(sideX, true) + '"/>' +
+             '<path class="machines-side" d="' + d(sideY, true) + '"/>' +
+             '<path class="machines-top" d="' + d(top, true) + '"/>';
+    }
+    function line(a, b, cls) { return '<path class="' + (cls || 'machines-detail') + '" d="M' + a[0] + ' ' + a[1] + ' L' + b[0] + ' ' + b[1] + '"/>'; }
+    function dot(p, r, cls) { return '<circle class="' + (cls || 'machines-light') + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (r || 2) + '"/>'; }
+    function label(p, text, cls, anchor) {
+      return '<text x="' + p[0] + '" y="' + p[1] + '" text-anchor="' + (anchor || 'middle') + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + text + '</text>';
+    }
+
+    var drawing = [];
+    var labels = [];
+
+    /* 线缆：6 条，各带一条错相脉冲（pathLength=100，dasharray 3 97） */
+    var cables = [
+      [[-250, 120], [-130, 120], [-130, -60], [10, -60]],
+      [[-156, 196], [-60, 196], [-60, -20], [65, -20]],
+      [[120, -60], [200, -60], [200, 82], [150, 82]],
+      [[246, 82], [270, 82], [270, -10], [300, -10]],
+      [[-250, 150], [-230, 150], [-230, 196], [-200, 196]],
+      [[120, -90], [360, -90], [360, -40], [300, -40]]
+    ];
+    cables.forEach(function (pts, i) {
+      var path = d(pts.map(function (p) { return P(p[0], p[1], 0); }), false);
+      drawing.push('<path class="machines-cable" d="' + path + '"/>');
+      drawing.push('<path class="machines-pulse" pathLength="100" style="animation-delay:' + (-1.7 * i).toFixed(1) + 's" d="' + path + '"/>');
+    });
+
+    /* 设备（按前后顺序绘制：y 越小越靠后） */
+    var devices = [
+      { x: 10, y: -110, w: 110, dp: 90, h: 18, stack: 4, gap: 26, name: 'devbox', sub: ['修复中继握手竞态', '加速测试套件'], place: 'above' },
+      { x: 300, y: -40, w: 62, dp: 62, h: 150, stack: 1, gap: 0, name: 'workstation', sub: ['更新容器部署文档'], place: 'above' },
+      { x: 150, y: 40, w: 96, dp: 84, h: 26, stack: 1, gap: 0, name: 'mac-mini', sub: ['修复菜单栏图标'], place: 'below' },
+      { x: -420, y: 60, w: 170, dp: 120, h: 6, stack: 1, gap: 0, name: '笔记本', sub: ['演示首页'], place: 'above', screen: true },
+      { x: -200, y: 150, w: 44, dp: 92, h: 8, stack: 1, gap: 0, name: '手机', sub: [], place: 'below' }
+    ];
+    function bounds(dv) {
+      var zTop = (dv.stack - 1) * dv.gap + dv.h + (dv.screen ? 96 : 0);
+      var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      [[dv.x, dv.y, 0], [dv.x + dv.w, dv.y, 0], [dv.x + dv.w, dv.y + dv.dp, 0], [dv.x, dv.y + dv.dp, 0],
+       [dv.x, dv.y, zTop], [dv.x + dv.w, dv.y, zTop], [dv.x + dv.w, dv.y + dv.dp, zTop], [dv.x, dv.y + dv.dp, zTop]].forEach(function (c) {
+        var p = P(c[0], c[1], c[2]);
+        minX = Math.min(minX, +p[0]); maxX = Math.max(maxX, +p[0]);
+        minY = Math.min(minY, +p[1]); maxY = Math.max(maxY, +p[1]);
+      });
+      return { minX: minX, maxX: maxX, minY: minY, maxY: maxY, cx: (minX + maxX) / 2 };
+    }
+    devices.forEach(function (dv) {
+      if (dv.screen) drawing.push(box(dv.x, dv.y, dv.w, 8, 96, dv.h));
+      for (var i = 0; i < dv.stack; i++) drawing.push(box(dv.x, dv.y, dv.w, dv.dp, dv.h, i * dv.gap));
+      var b = bounds(dv);
+      var y0 = dv.place === 'above' ? b.minY - 20 - dv.sub.length * 16 : b.maxY + 26;
+      labels.push(label([b.cx, y0], dv.name));
+      dv.sub.forEach(function (text, k) { labels.push(label([b.cx, y0 + (k + 1) * 16], text, 'sub')); });
+    });
+
+    /* 细节：键盘线、屏幕内容、手机、服务器指示灯、主机散热槽 */
+    drawing.push(line(P(-400, 84, 6), P(-270, 84, 6)));
+    drawing.push(line(P(-400, 104, 6), P(-270, 104, 6)));
+    drawing.push(line(P(-400, 124, 6), P(-270, 124, 6)));
+    drawing.push(line(P(-400, 144, 6), P(-320, 144, 6)));
+    drawing.push(line(P(-405, 68, 26), P(-270, 68, 26)));
+    drawing.push(line(P(-405, 68, 46), P(-300, 68, 46)));
+    drawing.push(line(P(-405, 68, 66), P(-330, 68, 66)));
+    drawing.push(line(P(-190, 162, 8), P(-190, 230, 8)));
+    for (var s = 0; s < 4; s++) {
+      drawing.push(dot(P(120, -92, 9 + s * 26), 2));
+      drawing.push(dot(P(120, -76, 9 + s * 26), 2, 'machines-light machines-light-off'));
+      drawing.push(line(P(120, -60, 9 + s * 26), P(120, -30, 9 + s * 26)));
+    }
+    drawing.push(line(P(362, -30, 20), P(362, 12, 20)));
+    drawing.push(line(P(362, -30, 34), P(362, 12, 34)));
+    drawing.push(line(P(362, -30, 48), P(362, 12, 48)));
+    drawing.push(dot(P(362, -28, 130), 2.4));
+
+    svg.innerHTML = '<g class="machines">' + drawing.join('') + '</g><g class="labels">' + labels.join('') + '</g>';
+  }
+  buildMachines();
+
+  /* ----------------------------------------------------------
+     7. 贡献者头像网格（21 列 × 2 行，末位为计数徽章）
+     ---------------------------------------------------------- */
+  var grid = document.getElementById('avatar-grid');
+  if (grid) {
+    var initials = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+    for (var i = 0; i < 41; i++) {
+      var cell = document.createElement('span');
+      cell.className = 'av';
+      cell.textContent = initials[i % initials.length];
+      grid.appendChild(cell);
+    }
+    var more = document.createElement('span');
+    more.className = 'more';
+    more.textContent = '+293';
+    grid.appendChild(more);
+  }
+})();
+</script>
+</body>
+</html>
