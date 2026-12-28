@@ -458,6 +458,16 @@ Browse, preview, and copy the templates in the interactive home page, or explore
 
 > Extracted from trae.cn's dark developer-tool aesthetic. A pure-black void (#0A0B0D / #000) with mint green (#32F08C) as the single accent; the hero dot-matrix cloud is built from thousands of dithered squares. Monospaced green `[01]` indices organize the feature cards, whose mock panels render as "design diagrams" with dashed connectors and colored node tiles. A 2/4px sharp-radius system and the diamond ◆ motif run through every detail, and the page signs off with a giant cropped wordmark band. Terminal-grade sharpness and signal.
 
+### [Understory Linework](./templates/Understory-Linework/)
+
+<p>
+  <img src="./assets/screenshots/Understory-Linework-01-understory-hero.png" width="32.5%" alt="Understory Linework — understory hero" />
+  <img src="./assets/screenshots/Understory-Linework-02-machines-diagram.png" width="32.5%" alt="Understory Linework — machines diagram" />
+  <img src="./assets/screenshots/Understory-Linework-03-dark-cta-footer.png" width="32.5%" alt="Understory Linework — dark CTA footer" />
+</p>
+
+> Hand-drawn botanical "understory" linework and isometric line diagrams on a monochrome zinc canvas: three depth layers (blur 3.5 / 0.35 / 13px) sway with the wind and react to the pointer with spring physics, butterflies flee when startled and re-perch, the isometric device diagram carries 9s dashed pulses, and a 1px-ring product window pairs with a 340ms shared-layout pill indicator. Light/dark themes, full prefers-reduced-motion fallback. Sample copy and names are test data.
+
 ### [Vaporwave](./templates/Vaporwave/)
 
 <p>
