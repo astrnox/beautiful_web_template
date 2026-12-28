@@ -108,6 +108,16 @@ Browse, preview, and copy the templates in the interactive home page, or explore
 
 > Bright collaboration blue-green: a white base with dual brand identity of blue #3b72ff and collab green #43cf7c, sparing orange #ff5733 accents. Pill chips, 16px rounded cards, 1px light borders and micro-shadows. Signatures include a 7-column dot-matrix activity chart, an infinite canvas with dot-grid space and colored relation edges, a blue-to-green wave brand loader, mascot blob characters, and a blue/lavender/mint aurora mesh profile background. System font stack with zero external dependencies; motion stays short at 140/200/260ms.
 
+### [Carbon Physics Stage](./templates/Carbon-Physics-Stage/)
+
+<p>
+  <img src="./assets/screenshots/Carbon-Physics-Stage-01.png" width="32.5%" alt="Carbon Physics Stage — slide 01" />
+  <img src="./assets/screenshots/Carbon-Physics-Stage-02.png" width="32.5%" alt="Carbon Physics Stage — slide 02" />
+  <img src="./assets/screenshots/Carbon-Physics-Stage-03.png" width="32.5%" alt="Carbon Physics Stage — slide 03" />
+</p>
+
+> Monochrome, high-contrast product stage on a pure-black canvas with a single electric-blue CTA: a 1440×1010 scaled hero, grab-and-throw physics icon tiles, a scroll-driven sticky "relay" diagram, overshooting inline icon stacks, and a tilted card wall. Zero bitmaps — everything is built with DOM/SVG — with full responsive rules and reduced-motion fallbacks.
+
 ### [Clay-Terminal-Ivory](./templates/Clay-Terminal-Ivory/)
 
 <p>

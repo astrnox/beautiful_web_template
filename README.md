@@ -108,6 +108,16 @@
 
 > 明亮协作蓝绿：白色基底配品牌蓝 #3b72ff 与协作绿 #43cf7c 双识别，橙色 #ff5733 少量强调。胶囊标签、16px 圆润卡片、1px 轻边框与微阴影，签名元素包括 7 列点阵活跃度图、无限画布点阵空间与彩色关系连线、蓝绿波浪品牌加载、吉祥物色块角色，以及个人主页的蓝/薰衣草/薄荷极光网格背景。系统字体栈零外部依赖，动效 140/200/260ms 短而克制。
 
+### [Carbon Physics Stage](./templates/Carbon-Physics-Stage/)
+
+<p>
+  <img src="./assets/screenshots/Carbon-Physics-Stage-01.png" width="32.5%" alt="Carbon Physics Stage — slide 01" />
+  <img src="./assets/screenshots/Carbon-Physics-Stage-02.png" width="32.5%" alt="Carbon Physics Stage — slide 02" />
+  <img src="./assets/screenshots/Carbon-Physics-Stage-03.png" width="32.5%" alt="Carbon Physics Stage — slide 03" />
+</p>
+
+> 纯黑画布配唯一电光蓝 CTA 的单色高对比产品舞台：1440×1010 缩放首屏、可抓取抛掷的物理图标块、滚动驱动"接力装配"粘性图、行内图标栈过冲入场与倾斜卡片墙；零位图、全部 DOM/SVG 构建，支持完整响应式与减少动态降级。
+
 ### [Clay-Terminal-Ivory](./templates/Clay-Terminal-Ivory/)
 
 <p>

@@ -1,0 +1,1842 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Carbon Physics Stage — 纯黑画布上的单色高对比产品舞台模板（示例文案与名称均为测试数据）。">
+  <title>Demo Kit — Run your agents from anywhere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* ============================================================
+       1. Token 层：所有组件只引用这些变量
+       ============================================================ */
+    :root {
+      /* 表面 */
+      --bg: #000000;
+      --bg-elev: #0a0a0a;
+      --bg-card: #0d0d0d;
+      --tile: #111111;
+      --tile-2: #1d1d1f;
+      --panel: #0e0e0f;
+      --chip: #232326;
+      /* 文字 */
+      --fg: #f5f5f5;
+      --fg-muted: #a3a3a3;
+      --fg-dim: #737373;
+      --fg-faint: #525252;
+      --quote-dim: #7d7d82;
+      /* 描边 */
+      --border: #ffffff14;
+      --border-strong: #ffffff24;
+      --hover-fill: #ffffff0f;
+      --hover-border: #ffffff3d;
+      /* 语义色 */
+      --cta: #346bf1;          /* oklch(57.1% .21 264) */
+      --cta-hover: #457cfd;    /* oklch(62% .2 264) */
+      --accent: #6193ff;       /* oklch(.68 .17 264) */
+      --ok: #4ac06c;           /* oklch(72% .16 150) */
+      --ok-strong: #4ade80;
+      --ok-border: #2c6b43;
+      --warn: #e8a127;         /* oklch(76% .15 75) */
+      --wire: #5a5a60;
+      --bezel-1: #3d3d40;
+      --bezel-2: #161617;
+      /* 字体 */
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter Variable", "Inter", "Segoe UI", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+      /* 圆角 */
+      --radius-sm: 8px;
+      --radius: 12px;
+      --radius-lg: 16px;
+      /* 阴影 */
+      --shadow-tile: 0 12px 32px -16px #000;
+      --shadow-float: 0 20px 50px -10px #000;
+      --shadow-menu: 0 12px 32px -16px rgba(0, 0, 0, .65);
+      --ring: 0 0 0 1px var(--border-strong);
+      /* 动效 */
+      --ease-out: cubic-bezier(.2, .7, .2, 1);
+      --ease-pop: cubic-bezier(.3, 1.35, .5, 1);
+      --ease-pop-rotate: cubic-bezier(.3, 1.2, .5, 1);
+      --fit: 1;
+    }
+
+    /* ============================================================
+       2. 基础与工具类
+       ============================================================ */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { color-scheme: dark; scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; color: inherit; background: 0 0; border: 0; font-family: inherit; }
+    img, svg { max-width: 100%; display: block; }
+    ul, ol { list-style: none; }
+    .skip {
+      position: absolute; left: -9999px; top: 8px; z-index: 100;
+      background: var(--bg-card); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm); padding: 8px 12px; font-size: 13px;
+    }
+    .skip:focus { left: 12px; }
+
+    .eyebrow {
+      font-family: var(--font-mono); letter-spacing: .14em; text-transform: uppercase;
+      color: var(--fg-dim); font-size: 11px; font-weight: 500;
+    }
+    .display { letter-spacing: -.03em; font-weight: 600; line-height: 1.05; }
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+
+    .btn {
+      white-space: nowrap; border-radius: var(--radius-sm);
+      justify-content: center; align-items: center; gap: 8px;
+      padding: 10px 18px; font-size: 14px; font-weight: 500;
+      transition: transform .18s, background .18s, border-color .18s, color .18s;
+      display: inline-flex;
+    }
+    .btn-primary { color: #fff; background: var(--cta); font-weight: 600; }
+    .btn-primary:hover { background: var(--cta-hover); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-ghost { color: var(--fg-muted); border: 1px solid var(--border); background: 0 0; }
+    .btn-ghost:hover { color: var(--fg); border-color: var(--border-strong); background: #ffffff05; }
+    .btn-lg { border-radius: 10px; padding: 14px 22px; font-size: 15px; }
+    .btn[disabled], .dl-btn[disabled] { opacity: .4; cursor: not-allowed; pointer-events: none; }
+
+    .tile {
+      border: 1px solid var(--border-strong); border-radius: var(--radius);
+      background: var(--bg-card); position: relative; overflow: hidden;
+    }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+    @keyframes fade-in { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes rise { 0% { opacity: 0; transform: translateY(16px); } 100% { opacity: 1; transform: none; } }
+    @keyframes mark-in { 0% { opacity: 0; transform: translateY(28px) rotate(20deg) scale(.6); } }
+
+    [data-rise] { animation: .7s var(--ease-out) both rise; animation-delay: var(--d, 0s); }
+    @media (prefers-reduced-motion: reduce) { [data-rise] { animation: none; } }
+
+    /* 页面骨架 */
+    .page { flex-direction: column; min-height: 100vh; display: flex; overflow-x: clip; }
+    .main { flex-direction: column; flex: 1; display: flex; }
+    .home section {
+      --gutter: max(32px, calc((100vw - 1240px) / 2));
+      padding-inline: var(--gutter);
+      position: relative;
+    }
+    @media (max-width: 900px) { .home section { --gutter: 20px; } }
+
+    .home :is(h1, h2) {
+      letter-spacing: -.045em; text-wrap: balance; font-weight: 600; line-height: 1;
+    }
+    .home p { text-wrap: pretty; }
+    .home strong { color: var(--fg); font-weight: 600; }
+    .tilt { rotate: var(--r, 0deg); }
+
+    /* 头像（DOM 构建，无位图） */
+    .avatar {
+      width: 35px; height: 35px; border-radius: 50%; flex: none;
+      display: grid; place-items: center;
+      font-size: 12px; font-weight: 600; letter-spacing: -.01em; color: #000;
+      background: linear-gradient(140deg, #d9d9de, #8a8a92);
+    }
+    .avatar--a { background: linear-gradient(140deg, #f1c27d, #c97b3a); }
+    .avatar--b { background: linear-gradient(140deg, #a8c7ff, #4f7bf7); }
+    .avatar--c { background: linear-gradient(140deg, #a9e5b8, #3f9d5b); }
+    .avatar--d { background: linear-gradient(140deg, #e6e6ea, #9a9aa2); }
+
+    /* 状态标签（语义色文字） */
+    .status { font-size: 13px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; }
+    .status--warn { color: var(--warn); }
+    .status--info { color: var(--accent); }
+    .status--ok { color: var(--ok-strong); }
+
+    /* 行内 chip */
+    .chip {
+      white-space: nowrap; background: var(--chip); border-radius: .26em;
+      align-items: center; gap: .24em; padding: 0 .32em 0 .24em; display: inline-flex;
+    }
+    .chip svg { width: .68em; height: .68em; }
+
+    /* 图标块（25% 圆角 + 描边） */
+    .icon-tile {
+      border: 1px solid var(--border-strong); background: var(--tile); border-radius: 25%;
+      place-items: center; display: grid; flex: none;
+    }
+    .icon-tile svg { width: 56%; height: 56%; }
+
+    /* ============================================================
+       3. 导航
+       ============================================================ */
+    .nav {
+      z-index: 50; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 75%, transparent);
+      border-bottom: 1px solid transparent; transition: border-color .3s;
+      position: sticky; top: 0;
+    }
+    .page.home > .nav { backdrop-filter: none; -webkit-backdrop-filter: none; background: #000; }
+    .nav.is-scrolled { border-bottom-color: var(--border); }
+    .nav-inner {
+      justify-content: space-between; align-items: center; gap: 24px;
+      max-width: 1240px; margin: 0 auto; padding: 12px 32px; display: flex;
+    }
+    .nav-brand { color: var(--fg); align-items: baseline; gap: 4px; transition: color .2s; display: inline-flex; }
+    .nav-brand:hover { color: #fff; }
+    .nav-brand-mark { flex: none; width: auto; height: 1cap; }
+    .nav-brand-name { letter-spacing: -.025em; color: var(--fg-muted); font-size: 16px; font-weight: 500; line-height: 1; }
+    .nav-right { align-items: center; gap: 8px; display: inline-flex; }
+    .nav-link { color: var(--fg-muted); letter-spacing: -.01em; white-space: nowrap; padding: 0 10px; font-size: 13px; transition: color .18s; }
+    .nav-link:hover { color: var(--fg); }
+    .nav-stars {
+      height: 36px; color: var(--fg-muted); letter-spacing: -.01em; white-space: nowrap;
+      align-items: center; gap: 7px; padding: 0 10px; font-size: 13px; transition: color .18s; display: inline-flex;
+    }
+    .nav-stars:hover { color: var(--fg); }
+    .nav-stars strong { color: var(--fg); font-weight: 600; }
+    .nav-stars svg { color: var(--warn); flex-shrink: 0; }
+    .nav-lang { position: relative; }
+    .nav-lang-trigger {
+      height: 36px; color: var(--fg-muted); letter-spacing: -.01em; white-space: nowrap; cursor: pointer;
+      align-items: center; gap: 7px; padding: 0 10px; font-size: 13px; list-style: none; transition: color .18s; display: inline-flex;
+    }
+    .nav-lang-trigger::-webkit-details-marker { display: none; }
+    .nav-lang-trigger svg { flex-shrink: 0; }
+    .nav-lang-trigger:hover, .nav-lang[open] .nav-lang-trigger { color: var(--fg); }
+    .nav-lang-chevron { opacity: .6; transition: transform .18s; }
+    .nav-lang[open] .nav-lang-chevron { transform: rotate(180deg); }
+    .nav-lang-menu {
+      border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-card);
+      min-width: 200px; padding: 6px; list-style: none; animation: .18s both fade-in;
+      position: absolute; top: calc(100% + 6px); right: 0; box-shadow: var(--shadow-menu);
+    }
+    .nav-lang-menu a {
+      color: var(--fg-muted); white-space: nowrap; border-radius: 6px;
+      justify-content: space-between; align-items: center; gap: 12px;
+      padding: 7px 10px; font-size: 13px; transition: color .18s, background .18s; display: flex;
+    }
+    .nav-lang-menu a:hover { color: var(--fg); background: #ffffff0a; }
+    .nav-lang-menu a[aria-current="true"] { color: var(--fg); }
+    .nav-lang-menu svg { color: var(--ok); flex-shrink: 0; }
+
+    /* ============================================================
+       4. 下载按钮组
+       ============================================================ */
+    .dl { flex-wrap: wrap; gap: 10px; display: flex; }
+    .dl-btn {
+      border: 1px solid var(--border-strong); letter-spacing: -.01em; white-space: nowrap;
+      border-radius: 10px; justify-content: center; align-items: center; gap: 9px;
+      height: 48px; padding: 0 18px; font-size: 15px; font-weight: 500;
+      transition: background .16s, border-color .16s; display: inline-flex;
+    }
+    .dl-btn:hover { background: var(--hover-fill); border-color: var(--hover-border); }
+    .dl-btn--main { color: #fff; background: var(--cta); border-color: transparent; font-weight: 600; }
+    .dl-btn--main:hover { background: var(--cta-hover); border-color: transparent; }
+    .dl-btn svg { flex: none; width: 15px; height: 15px; }
+    .dl-icon { display: none; }
+    html:not([data-platform]) .dl-icon--apple,
+    [data-platform="mac"] .dl-icon--apple,
+    [data-platform="ios"] .dl-icon--apple,
+    [data-platform="win"] .dl-icon--windows,
+    [data-platform="linux"] .dl-icon--linux,
+    [data-platform="android"] .dl-icon--android { display: block; }
+
+    /* ============================================================
+       5. Hero（1440×1010 缩放舞台）
+       ============================================================ */
+    .hero { --u: min(.0695vw, 1px); height: calc(var(--u) * 1010); padding: 0; }
+    .hero-float { z-index: 3; max-width: none; position: absolute; inset: 0; pointer-events: none; }
+    .hero-float-mark { left: calc(50% + var(--u) * var(--x)); top: calc(var(--u) * var(--y)); width: calc(var(--u) * var(--s)); height: calc(var(--u) * var(--s)); position: absolute; }
+    .hero-float-card {
+      border: 1px solid var(--border-strong); width: 100%; height: 100%; rotate: var(--rot);
+      background: var(--tile); border-radius: 25%; place-items: center; display: grid;
+      box-shadow: var(--shadow-tile);
+    }
+    .hero-float-card svg { width: 56%; height: 56%; }
+    .hero-float-mark[data-mark="a"] { --x: 104; --y: 16; --s: 162; --rot: -14deg; }
+    .hero-float-mark[data-mark="b"] { --x: 236; --y: 168; --s: 126; --rot: 10deg; }
+    .hero-float-mark[data-mark="c"] { --x: 606; --y: 32; --s: 74; --rot: 15deg; }
+    .hero-float-mark[data-mark="d"] { --x: -114; --y: 318; --s: 62; --rot: -9deg; }
+    .hero-float-mark[data-mark="e"] { --x: -116; --y: 640; --s: 70; --rot: 12deg; }
+    .hero-float-mark[data-mark="f"] { --x: 566; --y: 606; --s: 124; --rot: -11deg; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-float-card { animation: .9s var(--ease-out) both mark-in; }
+    }
+
+    .hero-copy { z-index: 2; top: calc(var(--u) * 52); left: calc(50% - var(--u) * 604); position: absolute; }
+    .hero h1 { width: calc(var(--u) * 740); font-size: calc(var(--u) * 86 * var(--fit)); }
+    .hero h1 span { width: max-content; display: block; }
+    .hero-copy p { width: max(calc(var(--u) * 430), 316px); color: var(--fg-muted); margin: 30px 0 28px; font-size: 18px; line-height: 1.5; }
+    .hero-copy .dl-btn:not(.dl-btn--main) { background: #000; }
+    .actions { width: max-content; min-width: calc(var(--u) * 430); display: grid; }
+    @media (min-width: 481px) {
+      .actions .dl { grid-template-columns: repeat(3, auto); display: grid; }
+      .actions .dl-btn--main { grid-column: 1 / -1; }
+    }
+
+    .award { max-width: 100%; margin-top: calc(var(--u) * 52); justify-self: center; justify-items: center; gap: 20px; display: grid; }
+    .wreath { align-items: center; gap: 12px; display: flex; }
+    .wreath > span { text-align: center; gap: 6px; display: grid; }
+    .award .laurel { height: 112px; width: auto; flex: none; color: var(--fg); }
+    .award .laurel--right { scale: -1 1; }
+    .award strong { letter-spacing: -.035em; font-size: 38px; line-height: 1.05; }
+    .wreath a { color: var(--fg-muted); font-size: 17px; }
+    .wreath a:hover { color: var(--fg); text-underline-offset: 3px; text-decoration: underline; }
+    .said { text-align: center; justify-items: center; gap: 12px; display: grid; }
+    .award q { letter-spacing: -.025em; quotes: "“" "”"; white-space: pre-line; text-wrap: balance; font-size: 22px; font-weight: 500; line-height: 1.25; }
+    .who { color: var(--fg-muted); align-items: center; gap: 8px; font-size: 14px; display: flex; }
+    .who .avatar { width: 22px; height: 22px; font-size: 10px; }
+
+    .hero-stage { position: static; }
+    .hero-desktop { --r: -4deg; top: calc(var(--u) * 318); left: calc(50% - var(--u) * 52); width: calc(var(--u) * 1040); position: absolute; }
+    .hero-phone { --r: 6.5deg; top: calc(var(--u) * 88); left: calc(50% + var(--u) * 372); width: calc(var(--u) * 286); position: absolute; }
+
+    /* 桌面窗口模型（DOM 构建） */
+    .win {
+      background: #0b0b0c; border-radius: var(--radius); box-shadow: var(--ring);
+      overflow: hidden; font-size: calc(var(--u) * 13); line-height: 1.35;
+      display: grid; grid-template-rows: auto 1fr;
+    }
+    .win-bar { display: flex; align-items: center; gap: .7em; padding: .75em 1.1em; border-bottom: 1px solid var(--border); color: var(--fg-muted); }
+    .win-dots { display: flex; gap: .4em; }
+    .win-dots i { width: .7em; height: .7em; border-radius: 50%; background: #2a2a2e; display: block; }
+    .win-bar b { color: var(--fg); font-weight: 600; letter-spacing: -.01em; }
+    .win-bar span { color: var(--fg-dim); }
+    .win-body { display: grid; grid-template-columns: 21em 1fr; min-height: 34em; }
+    .win-side { border-right: 1px solid var(--border); padding: .9em; display: grid; gap: .7em; align-content: start; }
+    .win-search { display: flex; align-items: center; gap: .5em; color: var(--fg-dim); border: 1px solid var(--border); border-radius: .6em; padding: .45em .7em; }
+    .win-search svg { width: 1.1em; height: 1.1em; }
+    .win-list { display: grid; gap: .15em; }
+    .win-list li { display: grid; grid-template-columns: 1fr auto; gap: .1em .6em; padding: .55em .6em; border-radius: .6em; }
+    .win-list li:first-child { background: #131316; }
+    .win-list b { font-weight: 500; letter-spacing: -.01em; }
+    .win-list small { color: var(--fg-dim); font-size: .85em; grid-column: 1; }
+    .win-list .status { font-size: .85em; align-self: center; grid-row: 1 / span 2; grid-column: 2; }
+    .win-main { padding: 1.1em 1.3em; display: grid; gap: .9em; align-content: start; }
+    .win-crumbs { color: var(--fg-dim); display: flex; gap: .5em; align-items: center; }
+    .win-crumbs b { color: var(--fg); font-weight: 500; }
+    .win-msg { border: 1px solid var(--border); border-radius: .9em; padding: .9em 1em; display: grid; gap: .5em; max-width: 34em; }
+    .win-msg p { color: var(--fg-muted); }
+    .win-msg p b { color: var(--fg); font-weight: 600; }
+    .win-meta { display: flex; gap: .6em; align-items: center; color: var(--fg-dim); font-size: .92em; }
+    .win-input { margin-top: auto; border: 1px solid var(--border); border-radius: .9em; padding: .7em .9em; color: var(--fg-dim); display: flex; justify-content: space-between; align-items: center; }
+    .win-input svg { width: 1.2em; height: 1.2em; }
+
+    /* 手机模型（container query 单位） */
+    .phone { width: 100%; container-type: inline-size; }
+    .phone-body {
+      background: #000; border-radius: 17.5cqw; padding: 3.2cqw;
+      box-shadow: inset 0 0 0 .9cqw var(--bezel-1), inset 0 0 0 1.4cqw var(--bezel-2), 0 24px 60px -12px rgba(0, 0, 0, .9);
+    }
+    .phone-screen { border-radius: 14.3cqw; position: relative; overflow: hidden; background: #000; font-size: 3.9cqw; line-height: 1.3; }
+    .phone-island { background: #000; border-radius: 99px; width: 28cqw; height: 8.2cqw; margin-left: -14cqw; position: absolute; top: 3.2cqw; left: 50%; z-index: 2; }
+    .ps-status { display: flex; justify-content: space-between; align-items: center; padding: 4.6cqw 6cqw 2cqw; font-size: 3.5cqw; font-weight: 600; letter-spacing: -.01em; }
+    .ps-status svg { width: 4.6cqw; height: 4.6cqw; }
+    .ps-head { display: flex; justify-content: space-between; align-items: center; padding: 2cqw 6cqw 2.4cqw; }
+    .ps-head b { font-size: 5.4cqw; font-weight: 600; letter-spacing: -.03em; }
+    .ps-head span { width: 8cqw; height: 8cqw; border-radius: 50%; background: #17171a; display: grid; place-items: center; }
+    .ps-head svg { width: 4.4cqw; height: 4.4cqw; }
+    .ps-pills { display: flex; gap: 2cqw; padding: 0 6cqw 2.6cqw; overflow: hidden; }
+    .ps-pill { white-space: nowrap; border: 1px solid var(--border); border-radius: 99px; padding: 1.2cqw 3cqw; font-size: 3.3cqw; color: var(--fg-muted); }
+    .ps-pill:first-child { color: var(--fg); border-color: var(--border-strong); background: #131316; }
+    .ps-list { display: grid; }
+    .ps-list li { display: grid; grid-template-columns: 1fr auto; gap: .6cqw 3cqw; padding: 2.6cqw 6cqw; border-top: 1px solid var(--border); align-items: center; }
+    .ps-list b { font-weight: 500; letter-spacing: -.01em; }
+    .ps-list small { color: var(--fg-dim); font-size: 3.1cqw; grid-column: 1; }
+    .ps-list .status { font-size: 3.2cqw; grid-row: 1 / span 2; grid-column: 2; }
+    .ps-tab { display: flex; justify-content: space-around; align-items: center; margin: 4cqw 6cqw 5cqw; padding: 2.4cqw; border-radius: 99px; background: #17171a; }
+    .ps-tab svg { width: 5cqw; height: 5cqw; color: var(--fg-muted); }
+    .ps-tab svg:first-child { color: var(--accent); }
+    .ps-thread { display: grid; gap: 2.4cqw; padding: 2cqw 6cqw 4cqw; }
+    .ps-bubble { border: 1px solid var(--border); border-radius: 3cqw; padding: 2.4cqw 3cqw; color: var(--fg-muted); max-width: 82%; }
+    .ps-bubble--me { justify-self: end; background: #131316; color: var(--fg); }
+    .ps-bubble b { color: var(--fg); font-weight: 600; }
+    .ps-code { padding: 2cqw 6cqw 4cqw; font-family: var(--font-mono); font-size: 3.1cqw; display: grid; gap: 1cqw; color: var(--fg-muted); }
+    .ps-code i { font-style: normal; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ps-code .add { color: var(--ok-strong); }
+    .ps-code .del { color: #ff8f8f; }
+    .ps-code .kw { color: var(--accent); }
+    .ps-term { padding: 2cqw 6cqw 5cqw; font-family: var(--font-mono); font-size: 3.1cqw; display: grid; gap: 1.2cqw; color: var(--fg-muted); }
+    .ps-term b { color: var(--fg); font-weight: 500; }
+    .ps-term .ok { color: var(--ok-strong); }
+
+    /* ============================================================
+       6. BYO（工具行）
+       ============================================================ */
+    .byo { padding-block: 24px 72px; }
+    .byo h2 { font-size: calc(clamp(64px, 12.4vw, 184px) * var(--fit)); letter-spacing: -.06em; line-height: .86; }
+    .byo h2 span { width: max-content; display: block; }
+    .byo h2 span + span { margin-left: 1.32em; }
+    .byo ul { justify-content: space-between; margin: 56px -8px 0 20px; list-style: none; display: flex; }
+    .byo li { align-content: start; font-size: 15px; display: grid; }
+    .byo code { color: var(--fg-muted); font-family: var(--font-mono); font-size: 12px; }
+    .byo .icon-tile { width: var(--s); height: var(--s); margin-bottom: 16px; rotate: var(--r); }
+    .byo .icon-tile svg { width: 54%; height: 54%; }
+    .byo li:nth-child(1) { --s: 128px; --r: -7deg; margin-top: 18px; }
+    .byo li:nth-child(2) { --s: 96px; --r: 5deg; margin-top: 74px; }
+    .byo li:nth-child(3) { --s: 84px; --r: -11deg; margin-top: 8px; }
+    .byo li:nth-child(4) { --s: 112px; --r: 8deg; margin-top: 52px; }
+    .byo li:nth-child(5) { --s: 92px; --r: -4deg; margin-top: 0; }
+    .byo li:nth-child(6) { --s: 120px; --r: 10deg; margin-top: 44px; }
+    @media (max-width: 900px) {
+      .byo { padding-block: 56px max(72px, 23.6vw - 90px); }
+      .byo h2 { font-size: calc(18.4vw * var(--fit)); }
+      .byo h2 span + span { margin-left: .62em; }
+      .byo ul { grid-template-columns: repeat(3, auto); gap: 20px 12px; margin: 36px 0 0; display: grid; }
+    }
+    @media (max-width: 560px) {
+      .byo li:nth-child(1) { --s: 100px; }
+      .byo li:nth-child(2) { --s: 78px; margin-top: 40px; }
+      .byo li:nth-child(3) { --s: 70px; }
+      .byo li:nth-child(4) { --s: 86px; margin-top: 24px; }
+      .byo li:nth-child(5) { --s: 74px; }
+      .byo li:nth-child(6) { --s: 94px; margin-top: 16px; }
+      .byo li { font-size: 14px; }
+      .byo code { font-size: 10.5px; }
+    }
+
+    /* ============================================================
+       7. Relay（滚动驱动装配图）
+       ============================================================ */
+    .relay {
+      --p: 1; --scrolled: 1;
+      --title: calc(clamp(38px, min(6vw, 10.5vh), 88px) * var(--fit));
+      --gap: 56px; --phone: 236px; --computer: 112px;
+      padding-top: 120px;
+    }
+    .relay h2 { font-size: var(--title); }
+    .relay h2 span { display: block; }
+    .relay h2 span + span { margin-left: .7em; }
+    .lanes {
+      grid-template: var(--phone) var(--computer) var(--computer) / 116px repeat(9, minmax(0, 1fr));
+      margin-top: var(--gap); display: grid;
+    }
+    .lane { border-top: 1px solid var(--border); grid-column: 1 / -1; align-items: center; display: flex; }
+    .lane span { letter-spacing: -.015em; width: 108px; font-size: 16px; font-weight: 600; line-height: 1.2; }
+    .box { z-index: 2; grid-area: 1 / 2 / 2 / 7; align-self: center; margin: 0 8px; }
+    .wires { grid-area: 1 / 2 / 4 / 11; position: relative; }
+    .wires i { transform-origin: 0 0; width: 1.5px; scale: 1 var(--p); background: var(--wire); position: absolute; display: block; }
+    .wires .a { left: 16.6667%; top: calc(var(--phone) / 2); height: calc((var(--phone) + var(--computer)) / 2); }
+    .wires .b, .wires .c { top: calc(var(--phone) + var(--computer) / 2); width: 3.33333%; height: 1.5px; scale: var(--p) 1; }
+    .wires .b { left: 31.6667%; }
+    .wires .c { left: 53.8889%; }
+    .wires .d { left: 72.2222%; top: calc(var(--phone) + var(--computer) / 2); height: var(--computer); }
+    .wires .e { left: 83.3333%; top: calc(var(--phone) / 2); height: calc(var(--phone) / 2 + var(--computer) * 1.5); transform-origin: 0 100%; }
+    .stop, .lanes ol { list-style: none; display: contents; }
+    .name {
+      clip-path: inset(50%); white-space: nowrap; width: 1px; height: 1px;
+      position: absolute; overflow: hidden;
+    }
+    .name svg { fill: none; stroke: currentColor; stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round; }
+    .link { display: none; }
+    .lanes li {
+      z-index: 1; border: 1px solid var(--border-strong); background: var(--tile); border-radius: var(--radius-lg);
+      align-self: center; align-items: center; gap: 14px; margin: 0 8px; padding: 13px 18px;
+      font-size: 16px; line-height: 1.3; display: flex;
+    }
+    .lanes li b { font-weight: 600; }
+    .lanes li p { color: var(--fg-muted); text-wrap: balance; }
+    .lanes li .icon-tile { background: var(--tile-2); width: 44px; height: 44px; }
+    .lanes li .icon-tile svg { width: 58%; height: 58%; }
+    .done li { border-color: var(--ok-border); }
+    .done li b { color: var(--ok-strong); }
+    .done li p { color: var(--fg); }
+
+    @media (min-width: 1081px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+      .js .relay {
+        --gap: clamp(24px, 5vh, 56px);
+        --phone: clamp(190px, 27vh, 236px);
+        --computer: clamp(84px, 13vh, 112px);
+        --stage: calc(var(--title) * 2 + var(--gap) + var(--phone) + var(--computer) * 2);
+        box-sizing: border-box;
+        height: calc(120px + var(--stage) + 230vh);
+      }
+      .js .stage { top: calc((100vh + 60px - var(--stage)) / 2); position: sticky; }
+      .js .lane { opacity: calc(var(--scrolled) * 7 - .9); }
+      .js .box {
+        transform-origin: 0 0;
+        translate: calc((1 - var(--p)) * 40px) calc((1 - var(--p)) * 34px);
+        scale: calc(1 + (1 - var(--p)) * .62);
+        rotate: calc((1 - var(--p)) * -1.5deg);
+      }
+      .js .lanes li {
+        opacity: calc(var(--p) * 3);
+        translate: 0 calc((1 - var(--p)) * -70px);
+        rotate: calc((1 - var(--p)) * 7deg);
+      }
+    }
+
+    /* Prompt 卡（即输入框） */
+    .prompt-box { border: 1px solid var(--border-strong); background: var(--panel); border-radius: 26px; padding: 24px 28px 18px; }
+    .prompt-box p { letter-spacing: -.035em; text-wrap: balance; font-size: clamp(20px, 2vw, 28px); font-weight: 500; line-height: 1.22; }
+    .prompt-box svg { fill: none; stroke: currentColor; stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round; }
+    .prompt-box .bar { color: var(--fg-muted); align-items: center; gap: 20px; margin-top: 24px; font-size: 16px; display: flex; }
+    .prompt-box .bar > svg { width: 22px; height: 22px; }
+    .prompt-box .model { color: var(--fg); align-items: center; gap: 9px; margin-left: auto; display: flex; }
+    .prompt-box .model svg { width: 20px; height: 20px; }
+    .prompt-box .send { color: #fff; background: var(--cta); border-radius: 50%; place-items: center; width: 44px; height: 44px; display: grid; flex: none; }
+    .prompt-box .send svg { width: 20px; height: 20px; }
+
+    @media (max-width: 1080px) {
+      .relay { padding-top: 120px; }
+      .lanes { max-width: 640px; margin-top: 38px; display: block; }
+      .lane, .wires { display: none; }
+      .stop { display: block; }
+      .name {
+        clip-path: none; letter-spacing: -.02em; align-items: center; gap: 9px;
+        width: auto; height: auto; font-size: 19px; font-weight: 600; display: flex; position: static;
+      }
+      .name svg { width: 21px; height: 21px; }
+      .box { margin: 14px 0 0; }
+      .link { transform-origin: 0 0; width: 2px; height: 46px; scale: 1 var(--p); background: #6a6a70; margin-left: 41px; display: block; }
+      .panel {
+        border: 1px solid var(--border-strong); opacity: calc(.22 + var(--p) * .78);
+        background: var(--panel); border-radius: 24px; padding: 18px 20px 20px;
+      }
+      .panel.done { border-color: var(--ok-border); }
+      .lanes ol { gap: 26px; margin-top: 18px; display: grid; }
+      .done ol { margin-top: 12px; }
+      .lanes li {
+        opacity: calc(.25 + var(--p) * .75); background: 0 0; border: 0; margin: 0; padding: 0;
+        position: relative; grid-area: auto !important;
+      }
+      .lanes li + li::before {
+        content: ""; transform-origin: 0 0; width: 2px; height: 22px; scale: 1 var(--p);
+        background: #6a6a70; position: absolute; bottom: calc(100% + 2px); left: 21px;
+      }
+    }
+    @media (max-width: 560px) {
+      .relay { --title: 8.6vw; }
+      .relay h2 span { display: inline; }
+      .relay h2 span + span { margin-left: 0; }
+    }
+
+    /* ============================================================
+       8. Phones（手机墙）
+       ============================================================ */
+    .phones { padding-top: 130px; }
+    .phones-head { margin-left: 13%; }
+    .phones-head h2 { font-size: calc(clamp(38px, 5.4vw, 78px) * var(--fit)); }
+    .phones-head h2 span { display: block; }
+    .phones-row { margin: 76px calc(var(--gutter) * -1) 0; justify-content: center; align-items: start; display: flex; position: relative; }
+    .phones-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .phones figure { flex-direction: column; gap: 18px; width: clamp(220px, 21.5vw, 310px); display: flex; flex: none; }
+    .phones figcaption { letter-spacing: -.025em; text-wrap: balance; padding-inline: 14px; font-size: 19px; font-weight: 600; line-height: 1.2; }
+    .phones figure:nth-child(1) { --r: -7deg; z-index: 1; margin-top: 64px; }
+    .phones figure:nth-child(2) { --r: 3deg; margin: -20px 0 0 14px; }
+    .phones figure:nth-child(3) { --r: -3deg; z-index: 1; margin: 120px 0 0 6px; }
+    .phones figure:nth-child(4) { --r: 5.5deg; flex-direction: column-reverse; margin: 10px 0 0 44px; }
+    .phones figure:nth-child(3) figcaption { padding-left: 44px; }
+    .phones figure:nth-child(4) figcaption { padding-left: 84px; }
+    .live { --r: -5deg; z-index: 2; width: min(31vw, 440px); position: absolute; bottom: 58px; left: calc(50% - min(35vw, 510px)); }
+    .live-card {
+      border-radius: 7% / 22%; background: rgba(38, 38, 42, .62);
+      -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+      border: 1px solid rgba(255, 255, 255, .1); box-shadow: var(--shadow-float);
+      padding: 5.5% 6% 5%; font-size: clamp(11px, 1.05vw, 15px); line-height: 1.35;
+    }
+    .live-head { display: flex; align-items: baseline; gap: .5em; color: var(--fg-muted); margin-bottom: .9em; }
+    .live-head b { color: var(--fg); font-weight: 600; }
+    .live-head .live-warn { color: var(--warn); }
+    .live-list { display: grid; gap: .55em; }
+    .live-list li { display: grid; grid-template-columns: 1fr auto; gap: .1em .8em; align-items: center; }
+    .live-list b { font-weight: 600; letter-spacing: -.01em; }
+    .live-list small { color: var(--fg-dim); font-size: .9em; grid-column: 1; }
+    .live-list .status { grid-row: 1 / span 2; grid-column: 2; font-size: .95em; }
+    .phones-quotes { gap: 56px; margin-top: 64px; display: flex; }
+    .phones-quotes > :nth-child(1) { --r: -1.5deg; --tweet-size: 27px; --tweet-leading: 1.2; width: 430px; }
+    .phones-quotes > :nth-child(2) { --r: 2deg; width: 260px; margin-top: 72px; }
+    .phones-quotes > :nth-child(3) { --r: -2.5deg; --tweet-size: 19px; --tweet-leading: 1.3; width: 320px; margin-top: 18px; }
+    @media (max-width: 1080px) {
+      .phones { padding-top: 96px; }
+      .phones-head { margin-left: 0; }
+      .phones-quotes { gap: 36px; }
+    }
+    @media (max-width: 1000px) {
+      .phones figure { width: min(66vw, 290px); }
+      .phones figure:nth-child(n) { margin-left: 0; }
+      .phones figure:nth-child(n) figcaption { padding-left: 14px; }
+      .phones figure:nth-child(2) { margin-top: 30px; }
+      .phones figure:nth-child(3) { margin-top: 84px; }
+      .phones figure:nth-child(4) { margin-top: 44px; }
+      .live { width: min(80vw, 380px); bottom: 20px; left: 60px; }
+      .phones-quotes { flex-direction: column; margin-top: 28px; }
+      .phones-quotes > :nth-child(n) { width: auto; margin-top: 0; }
+      .phones-quotes > :nth-child(2) { margin-left: 26%; }
+      .phones-quotes > :nth-child(3) { margin-right: 14%; }
+      .phones-row {
+        scroll-snap-type: x proximity; scrollbar-width: none; justify-content: start; gap: 16px;
+        padding: 0 24px 70px 40px; scroll-padding-inline: 40px; overflow: auto hidden;
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 64px), #0000);
+        mask-image: linear-gradient(90deg, #000 calc(100% - 64px), #0000);
+      }
+      .phones figure { scroll-snap-align: start; }
+    }
+
+    /* ============================================================
+       9. 推文组件（tweet）
+       ============================================================ */
+    .tweet { flex-direction: column; gap: 12px; display: flex; }
+    .tweet p {
+      font-size: var(--tweet-size, 15px); line-height: var(--tweet-leading, 1.45);
+      letter-spacing: -.008em; text-wrap: balance; white-space: pre-line;
+    }
+    .tweet .whole { white-space: nowrap; }
+    .tweet .by { align-items: center; gap: 10px; font-size: 13.5px; line-height: 1.3; display: flex; }
+    .tweet .by > span { min-width: 0; }
+    .tweet b { letter-spacing: -.01em; font-weight: 600; display: block; }
+    .tweet .role { color: var(--fg-muted); text-wrap: balance; transition: color .16s; display: block; }
+    .tweet:hover .role { color: var(--fg); }
+
+    /* ============================================================
+       10. Praise（长引用 + 行内图标栈）
+       ============================================================ */
+    .praise { padding-top: 190px; }
+    .praise blockquote {
+      color: var(--quote-dim); letter-spacing: -.045em; text-wrap: pretty; margin: 0;
+      font-size: clamp(31px, 4.75vw, 68px); font-weight: 600; line-height: 1.14;
+    }
+    .praise blockquote b { color: var(--fg); font-weight: inherit; }
+    .praise .keep { white-space: nowrap; }
+    .thing { vertical-align: -.06em; align-items: center; height: .8em; margin: 0 .06em 0 .2em; display: inline-flex; }
+    .thing i { rotate: var(--r, 0deg); flex: none; place-items: center; font-style: normal; display: grid; }
+    .thing.agents { margin-right: .24em; }
+    .thing.agents i {
+      border: 1px solid var(--border-strong); background: var(--tile); border-radius: 25%;
+      width: .92em; height: .92em; margin-right: -.2em;
+    }
+    .thing.agents i svg { width: 56%; height: 56%; }
+    .thing.agents i:nth-child(1) { --r: -11deg; z-index: 6; }
+    .thing.agents i:nth-child(2) { --r: 7deg; z-index: 5; }
+    .thing.agents i:nth-child(3) { --r: -5deg; z-index: 4; }
+    .thing.agents i:nth-child(4) { --r: 12deg; z-index: 3; }
+    .thing.agents i:nth-child(5) { --r: -8deg; z-index: 2; }
+    .thing.agents i:nth-child(6) { --r: 9deg; z-index: 1; }
+    .thing.icon i { --r: -7deg; width: .94em; height: .94em; }
+    .thing.icon svg { width: 100%; height: 100%; }
+    .thing.repo i { --r: 8deg; width: .9em; height: .9em; }
+    .thing.repo svg { width: 100%; height: 100%; }
+    .praise .by {
+      width: fit-content; color: var(--fg-muted); text-wrap: balance; align-items: center; gap: 14px;
+      margin-top: 40px; font-size: 16px; line-height: 1.35; display: flex;
+    }
+    .praise .by .avatar { width: 44px; height: 44px; font-size: 14px; }
+    .praise .by:hover > span { color: var(--fg); text-underline-offset: 3px; text-decoration: underline; }
+    @media (prefers-reduced-motion: no-preference) {
+      .js .thing i {
+        opacity: 0; translate: 0 -.9em; rotate: calc(var(--r, 0deg) + 24deg);
+        transition: translate .55s var(--ease-pop), rotate .55s var(--ease-pop-rotate), opacity .15s linear;
+      }
+      .js .thing.is-in i { opacity: 1; translate: none; rotate: var(--r, 0deg); }
+      .js .thing i:nth-child(2) { transition-delay: 60ms; }
+      .js .thing i:nth-child(3) { transition-delay: .12s; }
+      .js .thing i:nth-child(4) { transition-delay: .18s; }
+      .js .thing i:nth-child(5) { transition-delay: .24s; }
+      .js .thing i:nth-child(6) { transition-delay: .3s; }
+    }
+    @media (max-width: 1080px) {
+      .praise { padding-top: 120px; }
+      .praise .by { margin-top: 28px; }
+    }
+
+    /* ============================================================
+       11. Wall（倾斜推文墙）
+       ============================================================ */
+    .wall { padding-top: 110px; }
+    .wall h2 { width: min(100%, 11em); margin-left: 8%; font-size: clamp(40px, 6.4vw, 94px); line-height: .96; }
+    .wall-columns { grid-template-columns: 1.1fr 1.25fr 1fr .95fr; gap: 40px; margin-top: 48px; display: grid; }
+    .wall-columns > div { align-content: start; gap: 52px; display: grid; }
+    .wall-columns > div:nth-child(1) { margin-top: 40px; }
+    .wall-columns > div:nth-child(2) { margin-top: 72px; }
+    .wall-columns > div:nth-child(3) { margin-top: 0; }
+    .wall-columns > div:nth-child(4) { margin-top: -56px; }
+    .wall [data-size="s"] { --tweet-size: 14px; margin-left: 18%; }
+    .wall [data-size="m"] { --tweet-size: 17px; --tweet-leading: 1.35; }
+    .wall [data-size="l"] { --tweet-size: 30px; --tweet-leading: 1.12; }
+    .wall [data-size]:nth-child(1) { --r: 1.5deg; }
+    .wall [data-size]:nth-child(2) { --r: -2deg; }
+    .wall [data-size]:nth-child(3) { --r: 1deg; }
+    @media (max-width: 1080px) {
+      .wall { padding-top: 110px; }
+      .wall h2 { margin-left: 0; }
+      .wall-columns { grid-template-columns: 1fr 1fr; }
+      .wall-columns > div:nth-child(n) { margin-top: 0; }
+      .wall-columns > div:nth-child(2n) { margin-top: 64px; }
+    }
+    @media (max-width: 560px) {
+      .wall-columns { grid-template-columns: 1fr; gap: 36px; }
+      .wall-columns > div:nth-child(n) { gap: 36px; margin-top: 0; }
+      .wall-columns > div:nth-child(2n) { padding-left: 12%; }
+      .wall-columns > div:nth-child(odd) { padding-right: 10%; }
+      .wall-columns > div > :nth-child(n+3) { display: none; }
+    }
+
+    /* ============================================================
+       12. Fork（分叉）
+       ============================================================ */
+    .fork { grid-template-columns: 1.15fr 1fr; gap: 90px; padding-top: 190px; display: grid; }
+    .fork .loud { --r: -2deg; --tweet-size: 31px; --tweet-leading: 1.2; max-width: 560px; margin-top: 70px; }
+    .fork h2 { font-size: clamp(34px, 4.3vw, 62px); }
+    .fork .copy p { color: var(--fg-muted); margin-top: 10px; font-size: 17px; line-height: 1.5; }
+    .fork .copy .lead { color: var(--fg); letter-spacing: -.02em; margin-top: 20px; font-size: 21px; font-weight: 600; }
+    .fork .source {
+      border: 1px solid var(--border-strong); border-radius: 10px; align-items: center; gap: 10px;
+      margin-top: 26px; padding: 12px 18px; font-size: 15px; font-weight: 500; display: inline-flex; rotate: -1.5deg;
+      transition: background .16s, border-color .16s;
+    }
+    .fork .source:hover { background: var(--hover-fill); border-color: var(--hover-border); }
+    .fork .source svg { width: 18px; height: 18px; }
+    .fork .quote { margin-top: 36px; }
+    @media (max-width: 900px) {
+      .fork { flex-direction: column-reverse; gap: 64px; padding-top: 120px; display: flex; }
+      .fork .loud { --tweet-size: 22px; margin: 0 0 0 8%; }
+    }
+
+    /* ============================================================
+       13. Kit（组件带：按钮 / 徽章 / 输入框 / 卡片）
+       ============================================================ */
+    .kit { padding-top: 110px; }
+    .kit-head { display: grid; gap: 10px; }
+    .kit h2 { font-size: clamp(28px, 3vw, 44px); }
+    .kit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px; display: grid; }
+    .kit-cell {
+      border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-card);
+      padding: 20px 22px 22px; display: grid; gap: 14px; align-content: start;
+    }
+    .kit-row { flex-wrap: wrap; gap: 10px; display: flex; align-items: center; }
+    .input {
+      width: 100%; height: 44px; padding: 0 14px; background: var(--panel);
+      border: 1px solid var(--border-strong); border-radius: 10px; color: var(--fg);
+      font: inherit; font-size: 15px; transition: border-color .16s, background .16s;
+    }
+    .input::placeholder { color: var(--fg-dim); }
+    .input:hover { border-color: var(--hover-border); }
+    .input:disabled { opacity: .5; cursor: not-allowed; }
+    .kit-card {
+      border: 1px solid var(--border-strong); background: var(--tile); border-radius: var(--radius-lg);
+      align-items: center; gap: 14px; padding: 13px 18px; font-size: 16px; line-height: 1.3; display: flex;
+    }
+    .kit-card b { font-weight: 600; display: block; }
+    .kit-card p { color: var(--fg-muted); }
+    .kit-card .icon-tile { background: var(--tile-2); width: 44px; height: 44px; }
+    .kit-card.done { border-color: var(--ok-border); }
+    .kit-card.done b { color: var(--ok-strong); }
+    .kit-card.done p { color: var(--fg); }
+    @media (max-width: 900px) { .kit-grid { grid-template-columns: 1fr; } }
+
+    /* ============================================================
+       14. CTA（终局）
+       ============================================================ */
+    .cta { margin-top: 100px; padding-bottom: 190px; }
+    .cta h2 { font-size: calc(clamp(38px, 7.2vw, 106px) * var(--fit)); margin-bottom: 40px; }
+    .cta h2 span { display: block; }
+    .cta h2 span + span { margin-left: .9em; }
+    .cta .dl { margin-left: 4px; }
+    .pile { right: max(24px, calc(var(--gutter) - 20px)); pointer-events: none; width: 520px; height: 230px; position: absolute; bottom: 0; }
+    .pile span {
+      left: var(--x); bottom: var(--y); width: var(--s); height: var(--s);
+      border: 1px solid var(--border-strong); rotate: var(--r); background: var(--tile);
+      border-radius: 25%; place-items: center; display: grid; position: absolute;
+    }
+    .pile span svg { width: 56%; height: 56%; }
+    .pile span:nth-child(1) { --s: 122px; --x: 0px; --y: 6px; --r: -12deg; }
+    .pile span:nth-child(2) { --s: 104px; --x: 130px; --y: 3px; --r: 8deg; }
+    .pile span:nth-child(3) { --s: 82px; --x: 84px; --y: 120px; --r: -21deg; }
+    .pile span:nth-child(4) { --s: 112px; --x: 246px; --y: 9px; --r: 68deg; }
+    .pile span:nth-child(5) { --s: 98px; --x: 384px; --y: 7px; --r: -20deg; }
+    .pile span:nth-child(6) { --s: 104px; --x: 316px; --y: 118px; --r: 19deg; }
+    @media (max-width: 1080px) { .cta { margin-top: 80px; padding-bottom: 280px; } }
+    @media (max-width: 560px) {
+      .cta .dl { margin-left: 0; }
+      .pile { transform-origin: bottom; margin-left: -260px; left: 50%; right: auto; scale: .68; }
+      .cta { padding-bottom: 210px; }
+    }
+
+    /* ============================================================
+       15. Footer
+       ============================================================ */
+    .footer { border-top: 1px solid var(--border); margin-top: auto; padding: 40px 0 32px; }
+    .footer-inner {
+      flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px;
+      max-width: 1240px; margin: 0 auto; padding: 0 32px; display: flex;
+    }
+    .footer-brand { color: var(--fg-dim); align-items: center; gap: 10px; font-size: 13px; display: flex; }
+    .footer-brand .nav-brand-mark { height: 14px; }
+    .footer-links { flex-wrap: wrap; justify-content: flex-end; gap: 20px; display: flex; }
+    .footer-links a { color: var(--fg-muted); font-size: 13px; transition: color .2s; }
+    .footer-links a:hover { color: var(--fg); }
+    @media (max-width: 820px) {
+      .nav-inner, .footer-inner { padding-left: 20px; padding-right: 20px; }
+      .nav-inner { gap: 8px; }
+      .nav-right { flex-basis: 248px; justify-content: space-between; gap: 0; }
+      .nav-link, .nav-stars { padding: 0 5px; line-height: 34px; }
+      .nav-lang-current, .nav-lang-chevron { display: none; }
+      .nav-lang-trigger { height: 34px; padding: 0 8px; }
+      .nav-lang-menu { left: 0; right: auto; }
+      .footer { padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 28px; }
+      .footer-links { gap: 14px 20px; justify-content: initial; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; display: grid; }
+    }
+    @media (min-width: 601px) and (max-width: 820px) { .nav-right { flex-basis: auto; gap: 8px; } }
+    @media (max-width: 600px) { .nav-stars { display: none; } }
+    @media (max-width: 420px) { .nav-inner { padding-inline: 12px; } .nav-link { font-size: 12px; } }
+    @media (max-width: 360px) { .nav-brand-name { display: none; } }
+
+    /* ============================================================
+       16. Hero 响应式（舞台缩放 → 流式）
+       ============================================================ */
+    @media (max-width: 1240px) {
+      .award { gap: 16px; margin-top: 34px; }
+      .award .laurel { height: 78px; }
+      .award strong { font-size: 23px; }
+      .wreath a { font-size: 14px; }
+      .award q { font-size: 18px; }
+    }
+    @media (min-width: 901px) and (max-width: 1240px) {
+      .said { display: none; }
+      .award { margin-top: 24px; }
+    }
+    @media (min-width: 561px) and (max-width: 1080px) {
+      .hero-copy .actions .dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .actions .dl-btn--source { grid-column: 1 / -1; }
+      .hero-copy .dl-btn { gap: 7px; height: 44px; padding: 0 13px; font-size: 14px; }
+    }
+    @media (max-width: 900px) {
+      .hero { height: auto; padding: 22px 20px 0; }
+      .hero-copy { position: static; }
+      .hero h1 { width: auto; margin-top: 16px; }
+      .hero-copy p { width: auto; margin: 22px 0 26px; }
+      .actions { min-width: 0; }
+    }
+    @media (min-width: 561px) and (max-width: 900px) {
+      .hero { --v: calc(100vw / 670); padding: 26px 24px 0; }
+      .hero-copy { width: calc(var(--v) * 418); }
+      .hero h1 { font-size: calc(var(--v) * 61 * var(--fit)); }
+      .hero-copy p { max-width: 440px; margin-right: calc(var(--v) * 26); font-size: 17px; }
+      .hero-float { max-width: none; height: calc(var(--v) * 176); position: relative; }
+      .hero-float-mark { left: calc(var(--v) * var(--x)); top: calc(var(--v) * var(--y)); width: calc(var(--v) * var(--s)); height: calc(var(--v) * var(--s)); }
+      .hero-float-mark[data-mark="a"] { --x: -10; --y: -4; --s: 158; --rot: -14deg; }
+      .hero-float-mark[data-mark="b"] { --x: 134; --y: 50; --s: 118; --rot: 9deg; }
+      .hero-float-mark[data-mark="c"] { --x: 262; --y: -6; --s: 66; --rot: 16deg; }
+      .hero-float-mark[data-mark="d"] { --x: 364; --y: 38; --s: 62; --rot: 10deg; }
+      .hero-float-mark[data-mark="e"] { --x: 276; --y: 92; --s: 62; --rot: -8deg; }
+      .hero-float-mark[data-mark="f"] { --x: 510; --y: -8; --s: 118; --rot: 12deg; }
+      .hero-phone { top: calc(var(--v) * 132); left: calc(var(--v) * 466); width: calc(var(--v) * 256); }
+      .hero-desktop { width: 125vw; margin-top: calc(var(--v) * 34); position: relative; top: 0; left: 0; }
+    }
+    @media (max-width: 560px) {
+      .hero h1 { font-size: calc(clamp(38px, 11.6vw, 92px) * var(--fit)); }
+      .actions { width: auto; }
+      .award { margin-top: 40px; }
+      .hero-float { container-type: inline-size; position: relative; }
+      .hero-float::before { content: ""; height: 38cqw; display: block; }
+      .hero-float-mark[data-mark="a"] { --x: -3cqw; --y: 3cqw; --s: 31cqw; --rot: -14deg; }
+      .hero-float-mark[data-mark="b"] { --x: 26cqw; --y: 14cqw; --s: 25cqw; --rot: 9deg; }
+      .hero-float-mark[data-mark="c"] { --x: 47cqw; --y: 0cqw; --s: 13cqw; --rot: 16deg; }
+      .hero-float-mark[data-mark="d"] { --x: 54cqw; --y: 23cqw; --s: 12cqw; --rot: -11deg; }
+      .hero-float-mark[data-mark="e"] { --x: 62cqw; --y: 7cqw; --s: 13cqw; --rot: -5deg; }
+      .hero-float-mark[data-mark="f"] { --x: 75cqw; --y: 14cqw; --s: 24cqw; --rot: 13deg; }
+      .hero-stage { height: 128vw; margin-top: 30px; position: relative; }
+      .hero-desktop { width: 135vw; top: 15%; left: -6vw; }
+      .hero-phone { width: 50vw; top: 0; left: auto; right: 2vw; }
+    }
+    @media (max-width: 480px) {
+      .dl { grid-template-columns: 1fr 1fr; width: 100%; display: grid; }
+      .dl-btn--main, .dl-btn--source { grid-column: 1 / -1; }
+    }
+
+    /* ============================================================
+       17. 物理漂浮层
+       ============================================================ */
+    .logo-layer { z-index: 45; pointer-events: none; width: 100%; height: 0; position: absolute; top: 0; left: 0; overflow-x: clip; }
+    body > .logo-layer .hero-float-mark { pointer-events: none; cursor: grab; will-change: transform; user-select: none; top: 0; left: 0; }
+    @media (hover: hover) and (pointer: fine) {
+      body > .logo-layer .hero-float-mark { pointer-events: auto; }
+    }
+    body > .logo-layer .hero-float-mark:active { cursor: grabbing; }
+    body > .logo-layer .hero-float-card { animation: none; rotate: none; }
+    body > .logo-layer svg { -webkit-user-drag: none; }
+  </style>
+</head>
+<body class="page home">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ============================ 导航 ============================ -->
+  <nav class="nav" aria-label="Primary">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top">
+        <svg class="nav-brand-mark" viewBox="0 0 20 12" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="8" height="12" rx="2"/><circle cx="15" cy="6" r="4"/></svg>
+        <span class="nav-brand-name">Demo Kit</span>
+      </a>
+      <div class="nav-right">
+        <details class="nav-lang">
+          <summary class="nav-lang-trigger">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>
+            <span class="nav-lang-current">English</span>
+            <svg class="nav-lang-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <ul class="nav-lang-menu">
+            <li><a href="#top" aria-current="true">English<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></a></li>
+            <li><a href="#top">Español</a></li>
+            <li><a href="#top">简体中文</a></li>
+            <li><a href="#top">日本語</a></li>
+            <li><a href="#top">Deutsch</a></li>
+          </ul>
+        </details>
+        <a class="nav-link" href="#relay">Docs</a>
+        <a class="nav-link" href="#phones">Web app</a>
+        <a class="nav-link" href="#cta">Download</a>
+        <a class="nav-stars" href="#cta">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6 6.1 20.7l1.2-6.6L2.5 9.5l6.6-.9z"/></svg>
+          <span><strong>12k+</strong> stars</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main" id="main">
+    <!-- ============================ Hero ============================ -->
+    <section class="hero" id="top">
+      <div class="hero-float" aria-hidden="true">
+        <span class="hero-float-mark" data-mark="a"><span class="hero-float-card"><svg viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/></svg></span></span>
+        <span class="hero-float-mark" data-mark="b"><span class="hero-float-card"><svg viewBox="0 0 24 24" fill="none" stroke="#346bf1" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4l8 14H4z"/></svg></span></span>
+        <span class="hero-float-mark" data-mark="c"><span class="hero-float-card"><svg viewBox="0 0 24 24" fill="#f5f5f5"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/></svg></span></span>
+        <span class="hero-float-mark" data-mark="d"><span class="hero-float-card"><svg viewBox="0 0 24 24" fill="none" stroke="#4ac06c" stroke-width="2" stroke-linecap="round"><path d="M3 14c3-6 6-6 9 0s6 6 9 0"/></svg></span></span>
+        <span class="hero-float-mark" data-mark="e"><span class="hero-float-card"><svg viewBox="0 0 24 24" fill="#e8a127"><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="7" r="2.6"/><circle cx="7" cy="17" r="2.6"/><circle cx="17" cy="17" r="2.6"/></svg></span></span>
+        <span class="hero-float-mark" data-mark="f"><span class="hero-float-card"><svg viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 16L16 8"/></svg></span></span>
+      </div>
+
+      <div class="hero-copy">
+        <h1 data-rise><span>Run your</span> <span>agents from</span> <span>anywhere.</span></h1>
+        <p data-rise style="--d:90ms">Built for your laptop, your phone, and <strong>your own tools</strong>. Demo Kit works with everything.</p>
+        <div class="actions">
+          <div data-rise style="--d:180ms">
+            <div class="dl">
+            <a class="dl-btn dl-btn--main" href="#cta" data-download data-label-mac="Download for macOS" data-label-win="Download for Windows" data-label-linux="Download for Linux" data-label-ios="Download for iOS" data-label-android="Download for Android">
+              <svg class="dl-icon dl-icon--apple" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.8-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.2 1.2-2.4 1.3-2.5-.1 0-2.8-1.1-2.8-3.7zM14.3 6.2c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>
+              <svg class="dl-icon dl-icon--windows" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.3l7.5-1v6.9H3zM11.5 4.1L21 2.8v8.4h-9.5zM3 12.2h7.5v6.9L3 18zM11.5 12.2H21v8.4l-9.5-1.3z"/></svg>
+              <svg class="dl-icon dl-icon--linux" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.5 0 4 2 4 4.5 0 1.6.7 2.6 1.6 3.9 1 1.4 1.4 2.7 1.4 4.1 0 2.9-2.6 5.5-7 5.5s-7-2.6-7-5.5c0-1.4.4-2.7 1.4-4.1.9-1.3 1.6-2.3 1.6-3.9C8 5 9.5 3 12 3z"/><path d="M9.5 11.5h.01M14.5 11.5h.01M10 15c1.2.8 2.8.8 4 0"/></svg>
+              <svg class="dl-icon dl-icon--android" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 9.5h11v8a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 6.5 17.5zM5 10.5h1v6H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zm14 0h1a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-1zM7.6 8.5c.4-2 2-3.5 4.4-3.5s4 1.5 4.4 3.5zM9.4 4.2l.9 1.5M14.6 4.2l-.9 1.5"/></svg>
+              <span data-download-label>Download for macOS</span>
+            </a>
+            <a class="dl-btn" href="#phones">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.8-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.2 1.2-2.4 1.3-2.5-.1 0-2.8-1.1-2.8-3.7zM14.3 6.2c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>
+              iOS
+            </a>
+            <a class="dl-btn" href="#phones">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 9.5h11v8a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 6.5 17.5zM5 10.5h1v6H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zm14 0h1a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-1zM7.6 8.5c.4-2 2-3.5 4.4-3.5s4 1.5 4.4 3.5z"/></svg>
+              Android
+            </a>
+            <a class="dl-btn dl-btn--source" href="#fork">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5v7M18 10.5c0 3.5-4 4.5-9 5"/></svg>
+              Read the source
+            </a>
+            </div>
+          </div>
+          <div class="award" data-rise style="--d:240ms">
+          <div class="wreath">
+            <svg class="laurel" viewBox="0 0 44 112" fill="currentColor" aria-hidden="true"><path d="M40 110c-14-8-24-24-26-44-1-12 1-26 6-38 1 6 1 12 0 18 3-5 6-9 10-12-2 8-3 15-2 23 2-4 5-8 9-11-3 9-5 17-4 26 2-3 5-6 8-8-3 9-6 17-5 25 2-2 4-4 7-5-4 9-8 18-13 26z"/></svg>
+            <span>
+              <strong>Demo of the Year</strong>
+              <a href="#wall">Demo Review 2026</a>
+            </span>
+            <svg class="laurel laurel--right" viewBox="0 0 44 112" fill="currentColor" aria-hidden="true"><path d="M40 110c-14-8-24-24-26-44-1-12 1-26 6-38 1 6 1 12 0 18 3-5 6-9 10-12-2 8-3 15-2 23 2-4 5-8 9-11-3 9-5 17-4 26 2-3 5-6 8-8-3 9-6 17-5 25 2-2 4-4 7-5-4 9-8 18-13 26z"/></svg>
+          </div>
+          <div class="said">
+            <q>Everything we ship starts
+in Demo Kit.</q>
+            <span class="who"><span class="avatar avatar--a">DU</span> Demo User, Demo Review</span>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-desktop tilt">
+          <div class="win">
+            <div class="win-bar">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <b>Demo Kit</b>
+              <span>/</span>
+              <span>demo-project</span>
+              <span>/</span>
+              <span>Add sharing links</span>
+            </div>
+            <div class="win-body">
+              <aside class="win-side">
+                <div class="win-search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+                  Search
+                </div>
+                <ul class="win-list">
+                  <li><b>Site favorites and CLI page</b><small>13 files · 4 weeks ago</small><span class="status status--warn">Approval</span></li>
+                  <li><b>Require login for uploads</b><small>2 files · 2 hours ago</small><span class="status status--ok">Done</span></li>
+                  <li><b>Built-in screenshot cropping</b><small>3 files · 1 hour ago</small><span class="status status--info">Working</span></li>
+                  <li><b>Dark mode dashboard polish</b><small>4 files · 40 min ago</small><span class="status status--ok">Done</span></li>
+                  <li><b>Disk and RAM check</b><small>1 file · 12 min ago</small><span class="status status--ok">Done</span></li>
+                </ul>
+              </aside>
+              <div class="win-main">
+                <div class="win-crumbs"><b>demo-project</b><span>/</span><span>Add sharing links</span></div>
+                <div class="win-msg">
+                  <p>Worked for <b>20s</b> ›</p>
+                  <div class="win-meta"><span class="avatar avatar--b" style="width:1.6em;height:1.6em;font-size:.8em">A</span> <b>4 workers</b> <span class="status status--info">2 working</span></div>
+                  <p>Okay, opening the editor, the runner and the docs…</p>
+                </div>
+                <div class="win-msg">
+                  <p><b>Done.</b> The home screen now shows the machines that are connected and how many you have.</p>
+                  <p><b>6 tests passed.</b> Want me to open the pull request?</p>
+                </div>
+                <div class="win-input"><span>Ask anything</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-phone tilt">
+          <div class="phone">
+            <div class="phone-body">
+              <div class="phone-screen">
+                <div class="phone-island"></div>
+                <div class="ps-status"><span>9:41</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v2H3zM5 14h14v2H5zM7 10h10v2H7z"/></svg></div>
+                <div class="ps-head"><b>Demo Kit</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span></div>
+                <div class="ps-pills"><span class="ps-pill">All workers</span><span class="ps-pill">All projects</span><span class="ps-pill">Select</span></div>
+                <ul class="ps-list">
+                  <li><b>Show connected machines</b><small>Demo Agent A</small><span class="status status--ok">Done</span></li>
+                  <li><b>Delete the old settings page</b><small>Demo Agent B</small><span class="status status--warn">Approval</span></li>
+                  <li><b>Fix the split view on tablet</b><small>Demo Agent B</small><span class="status status--ok">Done</span></li>
+                  <li><b>Find what slows down boot</b><small>Demo Agent A</small><span class="status status--ok">Done</span></li>
+                  <li><b>Draft the release notes</b><small>Demo Agent C</small><span class="status status--info">Working</span></li>
+                </ul>
+                <div class="ps-tab">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v6M17 4v6M5 10h14v4a7 7 0 0 1-14 0zM12 18v3"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ BYO ============================ -->
+    <section class="byo" id="byo">
+      <h2><span>Bring your</span> <span>own tools.</span></h2>
+      <ul>
+        <li><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/></svg></span><strong>Demo Agent A</strong><code>demo-a login</code></li>
+        <li><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="#346bf1" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4l8 14H4z"/></svg></span><strong>Demo Agent B</strong><code>demo-b login</code></li>
+        <li><span class="icon-tile"><svg viewBox="0 0 24 24" fill="#f5f5f5"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/></svg></span><strong>Demo CLI</strong><code>demo auth login</code></li>
+        <li><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="#4ac06c" stroke-width="2" stroke-linecap="round"><path d="M3 14c3-6 6-6 9 0s6 6 9 0"/></svg></span><strong>Demo Build</strong><code>Browser sign-in</code></li>
+        <li><span class="icon-tile"><svg viewBox="0 0 24 24" fill="#e8a127"><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="7" r="2.6"/><circle cx="7" cy="17" r="2.6"/><circle cx="17" cy="17" r="2.6"/></svg></span><strong>Demo Studio</strong><code>studio login</code></li>
+        <li><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 16L16 8"/></svg></span><strong>Demo Pilot</strong><code>SSO sign-in</code></li>
+      </ul>
+    </section>
+
+    <!-- ============================ Relay ============================ -->
+    <section class="relay" id="relay">
+      <div class="stage">
+        <h2><span>Drive every agent and</span> <span>every machine at once.</span></h2>
+        <div class="lanes">
+          <div class="lane" style="grid-row:1" aria-hidden="true"><span>Phone</span></div>
+          <div class="lane" style="grid-row:2" aria-hidden="true"><span>Laptop</span></div>
+          <div class="lane" style="grid-row:3" aria-hidden="true"><span>Cloud box</span></div>
+          <div class="wires" aria-hidden="true">
+            <i class="a" data-from="0.25" data-to="0.31"></i>
+            <i class="b" data-from="0.38" data-to="0.44"></i>
+            <i class="c" data-from="0.5" data-to="0.56"></i>
+            <i class="d" data-from="0.62" data-to="0.68"></i>
+            <i class="e" data-from="0.74" data-to="0.86"></i>
+          </div>
+          <div class="stop">
+            <div class="name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 18h2"/></svg>Phone</div>
+            <div class="box" data-from="0" data-to="0.22">
+              <div class="prompt-box">
+                <p>Ship the draft: have <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#346bf1" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 14H4z"/></svg>Demo A</span> review it and <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#4ac06c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 14c3-6 6-6 9 0s6 6 9 0"/></svg>Demo D</span> build it on <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Cloud box</span>.</p>
+                <div class="bar" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                  <span class="model"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/></svg>Demo Model 1</span>
+                  <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+                  <span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <i class="link" aria-hidden="true"></i>
+          <div class="stop panel">
+            <div class="name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Laptop</div>
+            <ol>
+              <li data-from="0.3" data-to="0.39" style="grid-row:2;grid-column:3/span 2"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/></svg></span><div><b>Demo A</b><p>Reviews the draft</p></div></li>
+              <li data-from="0.42" data-to="0.51" style="grid-row:2;grid-column:5/span 2"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="#346bf1" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4l8 14H4z"/></svg></span><div><b>Demo B</b><p>Finds a gap in the plan</p></div></li>
+              <li data-from="0.54" data-to="0.63" style="grid-row:2;grid-column:7/span 2"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/></svg></span><div><b>Demo A</b><p>Patches it, then hands off</p></div></li>
+            </ol>
+          </div>
+          <i class="link" aria-hidden="true"></i>
+          <div class="stop panel">
+            <div class="name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Cloud box</div>
+            <ol>
+              <li data-from="0.66" data-to="0.75" style="grid-row:3;grid-column:8/span 2"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="#4ac06c" stroke-width="2" stroke-linecap="round"><path d="M3 14c3-6 6-6 9 0s6 6 9 0"/></svg></span><div><b>Demo D</b><p>Builds it</p></div></li>
+            </ol>
+          </div>
+          <i class="link" aria-hidden="true"></i>
+          <div class="stop panel done">
+            <div class="name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 18h2"/></svg>Phone</div>
+            <ol>
+              <li data-from="0.84" data-to="0.93" style="grid-row:1;grid-column:9/span 2"><div><b>Done</b><p>It's built and ready to try.</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ Phones ============================ -->
+    <section class="phones" id="phones">
+      <div class="phones-head">
+        <h2><span>A pocket console</span> <span>that never sleeps.</span></h2>
+      </div>
+      <div class="phones-row" tabindex="0">
+        <figure class="tilt">
+          <div class="phone"><div class="phone-body"><div class="phone-screen">
+            <div class="phone-island"></div>
+            <div class="ps-status"><span>9:41</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v2H3zM5 14h14v2H5zM7 10h10v2H7z"/></svg></div>
+            <div class="ps-head"><b>Demo Kit</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span></div>
+            <div class="ps-pills"><span class="ps-pill">All workers</span><span class="ps-pill">Needs me</span><span class="ps-pill">Select</span></div>
+            <ul class="ps-list">
+              <li><b>Show connected machines</b><small>Demo Agent A</small><span class="status status--ok">Done</span></li>
+              <li><b>Delete the old settings page</b><small>Demo Agent B</small><span class="status status--warn">Approval</span></li>
+              <li><b>Fix the split view on tablet</b><small>Demo Agent B</small><span class="status status--ok">Done</span></li>
+              <li><b>Find what slows down boot</b><small>Demo Agent A</small><span class="status status--ok">Done</span></li>
+            </ul>
+            <div class="ps-tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v6M17 4v6M5 10h14v4a7 7 0 0 1-14 0zM12 18v3"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+            </div>
+          </div></div></div>
+          <figcaption>One queue for every worker.</figcaption>
+        </figure>
+
+        <figure class="tilt">
+          <div class="phone"><div class="phone-body"><div class="phone-screen">
+            <div class="phone-island"></div>
+            <div class="ps-status"><span>9:41</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v2H3zM5 14h14v2H5zM7 10h10v2H7z"/></svg></div>
+            <div class="ps-head"><b>Demo Agent A</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span></div>
+            <div class="ps-thread">
+              <div class="ps-bubble"><b>Demo Agent A</b> — the plan looks fine, but the migration step needs a backup.</div>
+              <div class="ps-bubble ps-bubble--me">Run it on the laptop, then report back here.</div>
+              <div class="ps-bubble"><b>Demo Agent A</b> — backup created. 612 tests passed. Want the pull request?</div>
+              <div class="ps-bubble ps-bubble--me">Open it.</div>
+            </div>
+            <div class="ps-tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v6M17 4v6M5 10h14v4a7 7 0 0 1-14 0zM12 18v3"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+            </div>
+          </div></div></div>
+          <figcaption>Reply from anywhere.</figcaption>
+        </figure>
+
+        <figure class="tilt">
+          <div class="phone"><div class="phone-body"><div class="phone-screen">
+            <div class="phone-island"></div>
+            <div class="ps-status"><span>9:41</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v2H3zM5 14h14v2H5zM7 10h10v2H7z"/></svg></div>
+            <div class="ps-head"><b>Review</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span></div>
+            <div class="ps-code">
+              <i><span class="kw">export function</span> environments() {</i>
+              <i class="add">+  const total = PULSE.connected();</i>
+              <i class="del">-  const total = PULSE.all();</i>
+              <i>  return <span class="kw">Math</span>.min(total, 12);</i>
+              <i>}</i>
+              <i class="add">+ export const ready = true;</i>
+            </div>
+            <div class="ps-tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v6M17 4v6M5 10h14v4a7 7 0 0 1-14 0zM12 18v3"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+            </div>
+          </div></div></div>
+          <figcaption>Approve each change before it lands.</figcaption>
+        </figure>
+
+        <figure class="tilt">
+          <div class="phone"><div class="phone-body"><div class="phone-screen">
+            <div class="phone-island"></div>
+            <div class="ps-status"><span>9:41</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v2H3zM5 14h14v2H5zM7 10h10v2H7z"/></svg></div>
+            <div class="ps-head"><b>Terminal</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span></div>
+            <div class="ps-term">
+              <i><b>demo@cloud-box</b> ~ $ demo run --all</i>
+              <i>→ 4 workers queued</i>
+              <i>→ building demo-project</i>
+              <i class="ok">✓ 612 tests passed</i>
+              <i class="ok">✓ ready on 3 machines</i>
+              <i><b>demo@cloud-box</b> ~ $ <span class="status status--info">▌</span></i>
+            </div>
+            <div class="ps-tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v6M17 4v6M5 10h14v4a7 7 0 0 1-14 0zM12 18v3"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+            </div>
+          </div></div></div>
+          <figcaption>A full terminal in your hand.</figcaption>
+        </figure>
+
+        <div class="live tilt">
+          <div class="live-card">
+            <div class="live-head"><b>3</b> active workers <span>·</span> <b class="live-warn">2</b> need attention</div>
+            <ul class="live-list">
+              <li><b>Put the command center in your pocket</b><small>Demo Kit</small><span class="status status--warn">Approval</span></li>
+              <li><b>Make the boot log readable</b><small>Demo Agent A</small><span class="status status--info">Input</span></li>
+              <li><b>Suspend transitions while typing</b><small>Demo Agent B</small><span class="status status--info">Working</span></li>
+              <li><b>Make remote work feel local</b><small>Demo Agent C</small><span class="status status--ok">Done</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="phones-quotes">
+        <div class="tilt"><a class="tweet" href="#wall"><p>The pocket build is what pushed me over the edge. I have never been this productive on a phone.</p><span class="by"><span class="avatar avatar--a">DU</span><span><b>Demo User 01</b><span class="role">Co-founder, Demo Mobility</span></span></span></a></div>
+        <div class="tilt"><a class="tweet" href="#wall"><p>…I shipped three commits while waiting for coffee. Incredible.</p><span class="by"><span class="avatar avatar--c">DU</span><span><b>Demo User 02</b><span class="role">Software engineer, Demo Global</span></span></span></a></div>
+        <div class="tilt"><a class="tweet" href="#wall"><p>…fixed a bug on my tablet, on my tablet. All without leaving the sofa.</p><span class="by"><span class="avatar avatar--d">DU</span><span><b>Demo User 03</b><span class="role">Designs demo pull requests</span></span></span></a></div>
+      </div>
+    </section>
+
+    <!-- ============================ Praise ============================ -->
+    <section class="praise" id="praise">
+      <blockquote>
+        …a console that is <b>quick, vendor-neutral</b>, and good enough to replace three desktop apps. It drives
+        <span class="thing agents" aria-hidden="true">
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/></svg></i>
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="#346bf1" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4l8 14H4z"/></svg></i>
+          <i><svg viewBox="0 0 24 24" fill="#f5f5f5"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/></svg></i>
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="#4ac06c" stroke-width="2" stroke-linecap="round"><path d="M3 14c3-6 6-6 9 0s6 6 9 0"/></svg></i>
+          <i><svg viewBox="0 0 24 24" fill="#e8a127"><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="7" r="2.6"/><circle cx="7" cy="17" r="2.6"/><circle cx="17" cy="17" r="2.6"/></svg></i>
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 16L16 8"/></svg></i>
+        </span>
+        <b>any worker</b> we point it at, and the <span class="thing icon" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 18h2"/></svg></i></span>
+        <b>phone remote</b> is the best we have tried. Every bit of it is
+        <span class="thing repo" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5v7M18 10.5c0 3.5-4 4.5-9 5"/></svg></i></span>
+        <b>free and open source</b>.
+      </blockquote>
+      <div class="by">
+        <span class="avatar avatar--b">DU</span>
+        <span><b>Demo User 04</b> · Demo Review, Demo Selects 2026</span>
+      </div>
+    </section>
+
+    <!-- ============================ Wall ============================ -->
+    <section class="wall" id="wall">
+      <h2>Trusted by 12,000 demo teams</h2>
+      <div class="wall-columns">
+        <div>
+          <a class="tweet tilt" data-size="m" href="#wall"><p>…I have no stake in this, so believe me: it is transformational.</p><span class="by"><span class="avatar avatar--a">DU</span><span><b>Demo User 05</b><span class="role">Cloud economist, Demo Bill</span></span></span></a>
+          <a class="tweet tilt" data-size="l" href="#wall"><p>It feels like the desktop app, minus the desktop.</p><span class="by"><span class="avatar avatar--b">DU</span><span><b>Demo User 06</b><span class="role">Creator of Demo State</span></span></span></a>
+          <a class="tweet tilt" data-size="s" href="#wall"><p>…a handful of volunteers out-shipped the giants.</p><span class="by"><span class="avatar avatar--c">DU</span><span><b>Demo User 07</b><span class="role">Co-founder, Demo Store</span></span></span></a>
+          <a class="tweet tilt" data-size="m" href="#wall"><p>A dictation app is really just this console plus one prompt.</p><span class="by"><span class="avatar avatar--d">DU</span><span><b>Demo User 08</b><span class="role">Creator of Demo UI</span></span></span></a>
+        </div>
+        <div>
+          <a class="tweet tilt" data-size="l" href="#wall"><p>Interface ranking:
+Demo Kit ………… &gt; Everything else</p><span class="by"><span class="avatar avatar--a">DU</span><span><b>Demo User 09</b><span class="role">Demo reviewer, Forward Demo</span></span></span></a>
+          <a class="tweet tilt" data-size="m" href="#wall"><p>Sheesh. This is so good… this time I am staying for good.</p><span class="by"><span class="avatar avatar--b">DU</span><span><b>Demo User 10</b><span class="role">Creator of Demo Table</span></span></span></a>
+          <a class="tweet tilt" data-size="s" href="#wall"><p>Our installer ships with this because it is a cool project…</p><span class="by"><span class="avatar avatar--c">DU</span><span><b>Demo User 11</b><span class="role">Creator of Demo Rails</span></span></span></a>
+          <a class="tweet tilt" data-size="m" href="#wall"><p>One place for every subscription: three vendors, zero tabs.</p><span class="by"><span class="avatar avatar--d">DU</span><span><b>Demo User 12</b><span class="role">Makes games with AI</span></span></span></a>
+        </div>
+        <div>
+          <a class="tweet tilt" data-size="m" href="#wall"><p>Been using it more and really liking it… would recommend.</p><span class="by"><span class="avatar avatar--b">DU</span><span><b>Demo User 13</b><span class="role">Creator of Demo Reader</span></span></span></a>
+          <a class="tweet tilt" data-size="l" href="#wall"><p>Heartbreaking: a sceptic has to admit it is really good.</p><span class="by"><span class="avatar avatar--a">DU</span><span><b>Demo User 14</b><span class="role">Security researcher</span></span></span></a>
+          <a class="tweet tilt" data-size="m" href="#wall"><p>Since I started using it I no longer care which worker runs.</p><span class="by"><span class="avatar avatar--c">DU</span><span><b>Demo User 15</b><span class="role">Maintainer of Demo Effect</span></span></span></a>
+          <a class="tweet tilt" data-size="s" href="#wall"><p>…I found my new editor and I am not going back.</p><span class="by"><span class="avatar avatar--d">DU</span><span><b>Demo User 16</b><span class="role">Teaches geospatial skills</span></span></span></a>
+        </div>
+        <div>
+          <a class="tweet tilt" data-size="m" href="#wall"><p>I spent months and a lot of money looking for the best setup. Found it.</p><span class="by"><span class="avatar avatar--c">DU</span><span><b>Demo User 17</b><span class="role">Lead engineer, Demo Monad</span></span></span></a>
+          <a class="tweet tilt" data-size="m" href="#wall"><p>…please use the cloud box with it, it is great :)</p><span class="by"><span class="avatar avatar--a">DU</span><span><b>Demo User 18</b><span class="role">Research engineer, Demo Labs</span></span></span></a>
+          <a class="tweet tilt" data-size="s" href="#wall"><p>…I have been using it as my main orchestrator…</p><span class="by"><span class="avatar avatar--b">DU</span><span><b>Demo User 19</b><span class="role">Director of DevEx, Demo AI</span></span></span></a>
+          <a class="tweet tilt" data-size="m" href="#wall"><p>I installed it on Friday and it is actually great? I am sorry, I was not familiar with your game.</p><span class="by"><span class="avatar avatar--d">DU</span><span><b>Demo User 20</b><span class="role">Columnist, Demo Space</span></span></span></a>
+          <a class="tweet tilt" data-size="s" href="#wall"><p>…I genuinely do not know how I got any work done before.</p><span class="by"><span class="avatar avatar--a">DU</span><span><b>Demo User 21</b><span class="role">Demo YouTuber</span></span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ Fork ============================ -->
+    <section class="fork" id="fork">
+      <div class="loud tilt">
+        <a class="tweet" href="#wall"><p>I was raving about it at work and this guy said “but I really dislike the maintainers” — which is fair — and I had to be like okay, download the project, change it, and I bet they hate that.</p><span class="by"><span class="avatar avatar--c">DU</span><span><b>Demo User 22</b><span class="role">Principal engineer</span></span></span></a>
+      </div>
+      <div class="copy">
+        <h2>Not your taste? Change it.</h2>
+        <p class="lead">The whole codebase is open.</p>
+        <p><strong>Change the interface.</strong> Restyle every surface to match your taste. <strong>Add a worker.</strong> Wire in your own tools and flows. <strong>Ship your own build.</strong> Self-host it, or release it under your own name.</p>
+        <a class="source" href="#kit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5v7M18 10.5c0 3.5-4 4.5-9 5"/></svg>
+          Browse the source
+        </a>
+        <div class="quote">
+          <a class="tweet" href="#wall"><p>And my own runner is complete, and it is glorious. Thanks for keeping it open.</p><span class="by"><span class="avatar avatar--b">DU</span><span><b>Demo User 23</b><span class="role">Co-creator of Demo Router</span></span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ Kit（组件带） ============================ -->
+    <section class="kit" id="kit">
+      <div class="kit-head">
+        <p class="eyebrow">UI kit</p>
+        <h2>Components</h2>
+      </div>
+      <div class="kit-grid">
+        <div class="kit-cell">
+          <p class="eyebrow">Buttons</p>
+          <div class="kit-row">
+            <a class="dl-btn dl-btn--main" href="#kit">Primary</a>
+            <a class="dl-btn" href="#kit">Secondary</a>
+            <a class="btn btn-ghost" href="#kit">Ghost</a>
+            <button class="dl-btn" type="button" disabled>Disabled</button>
+          </div>
+        </div>
+        <div class="kit-cell">
+          <p class="eyebrow">Badges &amp; tags</p>
+          <div class="kit-row">
+            <span class="nav-stars"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6 6.1 20.7l1.2-6.6L2.5 9.5l6.6-.9z"/></svg><span><strong>12k+</strong> stars</span></span>
+            <span class="status status--warn">Approval</span>
+            <span class="status status--info">Working</span>
+            <span class="status status--ok">Done</span>
+            <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#346bf1" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 14H4z"/></svg>Demo A</span>
+          </div>
+        </div>
+        <div class="kit-cell">
+          <p class="eyebrow">Input</p>
+          <input class="input" type="text" placeholder="Ask anything…" aria-label="Ask anything">
+          <input class="input" type="text" value="Disabled input" aria-label="Disabled input" disabled>
+        </div>
+        <div class="kit-cell">
+          <p class="eyebrow">Cards</p>
+          <div class="kit-card"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/></svg></span><div><b>Demo A</b><p>Reviews the draft</p></div></div>
+          <div class="kit-card done"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="#4ac06c" stroke-width="2" stroke-linecap="round"><path d="M3 14c3-6 6-6 9 0s6 6 9 0"/></svg></span><div><b>Done</b><p>It's built and ready to try.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CTA ============================ -->
+    <section class="cta" id="cta">
+      <h2><span>Every worker deserves</span> <span>a real console.</span></h2>
+      <div class="dl">
+        <a class="dl-btn dl-btn--main" href="#cta" data-download data-label-mac="Download for macOS" data-label-win="Download for Windows" data-label-linux="Download for Linux" data-label-ios="Download for iOS" data-label-android="Download for Android">
+          <svg class="dl-icon dl-icon--apple" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.8-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.2 1.2-2.4 1.3-2.5-.1 0-2.8-1.1-2.8-3.7zM14.3 6.2c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>
+          <svg class="dl-icon dl-icon--windows" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.3l7.5-1v6.9H3zM11.5 4.1L21 2.8v8.4h-9.5zM3 12.2h7.5v6.9L3 18zM11.5 12.2H21v8.4l-9.5-1.3z"/></svg>
+          <svg class="dl-icon dl-icon--linux" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.5 0 4 2 4 4.5 0 1.6.7 2.6 1.6 3.9 1 1.4 1.4 2.7 1.4 4.1 0 2.9-2.6 5.5-7 5.5s-7-2.6-7-5.5c0-1.4.4-2.7 1.4-4.1.9-1.3 1.6-2.3 1.6-3.9C8 5 9.5 3 12 3z"/><path d="M9.5 11.5h.01M14.5 11.5h.01M10 15c1.2.8 2.8.8 4 0"/></svg>
+          <svg class="dl-icon dl-icon--android" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 9.5h11v8a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 6.5 17.5zM5 10.5h1v6H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zm14 0h1a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-1zM7.6 8.5c.4-2 2-3.5 4.4-3.5s4 1.5 4.4 3.5z"/></svg>
+          <span data-download-label>Download for macOS</span>
+        </a>
+        <a class="dl-btn" href="#phones">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.8-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.2 1.2-2.4 1.3-2.5-.1 0-2.8-1.1-2.8-3.7zM14.3 6.2c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>
+          iOS
+        </a>
+        <a class="dl-btn" href="#phones">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 9.5h11v8a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 6.5 17.5zM5 10.5h1v6H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zm14 0h1a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-1zM7.6 8.5c.4-2 2-3.5 4.4-3.5s4 1.5 4.4 3.5z"/></svg>
+          Android
+        </a>
+      </div>
+      <div class="pile" aria-hidden="true">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#346bf1" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4l8 14H4z"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#4ac06c" stroke-width="2" stroke-linecap="round"><path d="M3 14c3-6 6-6 9 0s6 6 9 0"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 16L16 8"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="#f5f5f5"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="#e8a127"><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="7" r="2.6"/><circle cx="7" cy="17" r="2.6"/><circle cx="17" cy="17" r="2.6"/></svg></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ Footer ============================ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg class="nav-brand-mark" viewBox="0 0 20 12" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="8" height="12" rx="2"/><circle cx="15" cy="6" r="4"/></svg>
+        <span>© 2026 Demo Kit · 测试备案号 00000000000000</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#top">Source</a>
+        <a href="#top">Community</a>
+        <a href="#relay">Docs</a>
+        <a href="#cta">Download</a>
+        <a href="#phones">iOS app</a>
+        <a href="#phones">Android app</a>
+        <a href="#top">Terms</a>
+        <a href="#top">Privacy</a>
+        <a href="#top">Security</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    /* ============================================================
+       1. 导航滚动态 + 语言菜单关闭
+       ============================================================ */
+    (function () {
+      var nav = document.querySelector('.nav');
+      var onScroll = function () {
+        if (!nav) return;
+        if (window.scrollY > 12) nav.classList.add('is-scrolled');
+        else nav.classList.remove('is-scrolled');
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      var lang = document.querySelector('.nav-lang');
+      if (!lang) return;
+      document.addEventListener('click', function (e) {
+        if (lang.open && !lang.contains(e.target)) lang.open = false;
+      });
+      lang.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lang.open) {
+          lang.open = false;
+          var s = lang.querySelector('summary');
+          if (s) s.focus();
+        }
+      });
+      lang.addEventListener('focusout', function (e) {
+        var t = e.relatedTarget;
+        if (t && !lang.contains(t)) lang.open = false;
+      });
+    })();
+
+    /* ============================================================
+       2. 平台识别：主按钮文案与图标
+       ============================================================ */
+    (function () {
+      var ua = navigator.userAgent || '';
+      var os = '';
+      if (/Windows/i.test(ua)) os = 'win';
+      else if (/Android/i.test(ua)) os = 'android';
+      else if (/iPhone|iPad|iPod/i.test(ua)) os = 'ios';
+      else if (/Mac/i.test(ua)) os = 'mac';
+      else if (/Linux/i.test(ua)) os = 'linux';
+      if (!os) return;
+      document.documentElement.dataset.platform = os;
+      var btns = document.querySelectorAll('[data-download]');
+      for (var i = 0; i < btns.length; i++) {
+        var label = btns[i].querySelector('[data-download-label]');
+        var text = btns[i].getAttribute('data-label-' + os);
+        if (label && text) label.textContent = text;
+      }
+    })();
+
+    /* ============================================================
+       3. Relay 滚动驱动（--p / --scrolled）
+       ============================================================ */
+    (function () {
+      var sec = document.querySelector('.relay');
+      if (!sec) return;
+      var stage = sec.querySelector('.stage');
+      var fromEls = Array.prototype.slice.call(sec.querySelectorAll('[data-from]'));
+      var mobileEls = Array.prototype.slice.call(sec.querySelectorAll('.link, .panel, li'));
+      var mqDesktop = window.matchMedia('(min-width: 1081px) and (min-height: 700px)');
+      var mqMobile = window.matchMedia('(max-width: 1080px)');
+      var clamp01 = function (v) { return Math.min(1, Math.max(0, v)); };
+      var setP = function (el, v) { el.style.setProperty('--p', v.toFixed(4)); };
+
+      function update() {
+        if (mqMobile.matches) {
+          var line = window.innerHeight * 0.74;
+          for (var i = 0; i < mobileEls.length; i++) {
+            var top = mobileEls[i].getBoundingClientRect().top;
+            setP(mobileEls[i], clamp01((line - top) / (mobileEls[i].matches('.link') ? 46 : 70)));
+          }
+          return;
+        }
+        var c = 1;
+        if (mqDesktop.matches) {
+          var padTop = parseFloat(getComputedStyle(sec).paddingTop);
+          var r = sec.getBoundingClientRect();
+          var stageTop = parseFloat(getComputedStyle(stage).top);
+          c = clamp01((stageTop - r.top - padTop) / (r.height - padTop - stage.offsetHeight));
+        }
+        for (var j = 0; j < fromEls.length; j++) {
+          var from = Number(fromEls[j].dataset.from);
+          var to = Number(fromEls[j].dataset.to);
+          setP(fromEls[j], 1 - Math.pow(1 - clamp01((c - from) / (to - from)), 3));
+        }
+        sec.style.setProperty('--scrolled', c.toFixed(4));
+      }
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var raf = 0;
+      var onScroll = function () {
+        if (!raf) raf = requestAnimationFrame(function () { raf = 0; update(); });
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      update();
+    })();
+
+    /* ============================================================
+       4. Praise 行内图标栈揭示
+       ============================================================ */
+    (function () {
+      var things = document.querySelectorAll('.praise .thing');
+      if (!things.length || !('IntersectionObserver' in window)) {
+        for (var i = 0; i < things.length; i++) things[i].classList.add('is-in');
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('is-in');
+            io.unobserve(entries[i].target);
+          }
+        }
+      }, { rootMargin: '0px 0px -18% 0px' });
+      for (var j = 0; j < things.length; j++) io.observe(things[j]);
+    })();
+
+    /* ============================================================
+       5. 物理漂浮图标块（原生 rAF + 120Hz 固定子步）
+          顶部弹簧归位 / 滚动后重力下落 / 拖拽抛掷 / 碰撞摆动
+       ============================================================ */
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var hero = document.querySelector('.hero');
+      var originals = Array.prototype.slice.call(document.querySelectorAll('.hero-float-mark'));
+      if (!hero || !originals.length) return;
+
+      var G = 2100;              /* px/s²，对应源站 gravity y 2.1 */
+      var RESTITUTION = 0.3;
+      var FRICTION = 0.6;
+      var AIR = 0.01;            /* 每子步速度衰减 */
+      var STEP = 1 / 120;
+      var HOME_TOP = 24;         /* scrollY < 24 时弹簧归位 */
+
+      var layer = document.createElement('div');
+      layer.className = 'logo-layer';
+      layer.setAttribute('aria-hidden', 'true');
+
+      var clones = originals.map(function (el) { return el.cloneNode(true); });
+      var bodies = [];
+      var statics = [];
+      var pendulums = [];
+      var floorY = 0;
+      var capY = 0;
+      var width = 0;
+      var dragging = null;
+      var raf = 0;
+      var last = 0;
+      var acc = 0;
+      var idleSince = 0;
+      var wokeAt = 0;
+
+      function rad(deg) { return deg * Math.PI / 180; }
+
+      function measure(reset) {
+        width = document.documentElement.clientWidth;
+        var heroBottom = hero.getBoundingClientRect().bottom + window.scrollY;
+        var byoH2 = document.querySelector('.byo h2');
+        capY = byoH2 ? byoH2.getBoundingClientRect().bottom + window.scrollY : heroBottom;
+        floorY = Math.min(window.scrollY + window.innerHeight, capY);
+
+        bodies.forEach(function (b, i) {
+          var r = originals[i].getBoundingClientRect();
+          var size = originals[i].offsetWidth;
+          b.size = size;
+          b.home = {
+            x: r.left + r.width / 2 + window.scrollX,
+            y: r.top + r.height / 2 + window.scrollY,
+            angle: rad(parseFloat(getComputedStyle(originals[i]).getPropertyValue('--rot')) || 0)
+          };
+          b.el.style.width = b.el.style.height = size + 'px';
+          if (reset && !dragging) {
+            b.x = b.home.x; b.y = b.home.y; b.angle = b.home.angle;
+            b.vx = b.vy = b.av = 0;
+          }
+        });
+
+        statics = [];
+        var addStatic = function (el, kind) {
+          if (!el) return;
+          var r = el.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          statics.push({
+            x: r.left + window.scrollX, y: r.top + window.scrollY,
+            w: r.width, h: r.height, kind: kind || 'box'
+          });
+        };
+        var spans = document.querySelectorAll('.hero h1 span, .byo h2 span');
+        for (var i = 0; i < spans.length; i++) addStatic(spans[i], 'text');
+        var heroBits = document.querySelectorAll('.hero .dl-btn, .hero .award, .hero-copy p');
+        for (var j = 0; j < heroBits.length; j++) addStatic(heroBits[j], 'box');
+
+        pendulums = [];
+        var tilts = document.querySelectorAll('.hero-stage > .tilt, .byo .icon-tile');
+        for (var k = 0; k < tilts.length; k++) {
+          var el = tilts[k];
+          var r = el.getBoundingClientRect();
+          if (!r.width) continue;
+          var isTile = el.classList.contains('icon-tile');
+          pendulums.push({
+            el: el,
+            x: r.left + window.scrollX, y: r.top + window.scrollY, w: r.width, h: r.height,
+            rest: rad(parseFloat(getComputedStyle(el).rotate) || 0),
+            reach: el.offsetHeight / 2,
+            limit: rad(isTile ? 3 : 1.2),
+            weight: isTile ? 1 : 6,
+            lean: 0, speed: 0
+          });
+        }
+        var devices = document.querySelectorAll('.hero-stage > .tilt');
+        for (var m = 0; m < devices.length; m++) addStatic(devices[m], 'device');
+        var tiles = document.querySelectorAll('.byo .icon-tile');
+        for (var n = 0; n < tiles.length; n++) addStatic(tiles[n], 'tile');
+      }
+
+      function render() {
+        for (var i = 0; i < bodies.length; i++) {
+          var b = bodies[i];
+          b.el.style.transform = 'translate3d(' + (b.x - b.size / 2).toFixed(2) + 'px,' +
+            (b.y - b.size / 2).toFixed(2) + 'px,0) rotate(' + b.angle.toFixed(4) + 'rad)';
+        }
+        for (var j = 0; j < pendulums.length; j++) {
+          var p = pendulums[j];
+          if (!p.lean && !p.speed) continue;
+          p.el.style.translate = (-Math.sin(p.lean) * p.reach).toFixed(2) + 'px ' +
+            (-(1 - Math.cos(p.lean)) * p.reach).toFixed(2) + 'px';
+          p.el.style.rotate = (p.rest + p.lean).toFixed(4) + 'rad';
+        }
+      }
+
+      function collideStatic(b, s) {
+        var half = b.size / 2;
+        var dx = b.x - (s.x + s.w / 2);
+        var dy = b.y - (s.y + s.h / 2);
+        var ox = half + s.w / 2 - Math.abs(dx);
+        var oy = half + s.h / 2 - Math.abs(dy);
+        if (ox <= 0 || oy <= 0) return 0;
+        var impact = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
+        if (ox < oy) {
+          b.x += dx < 0 ? -ox : ox;
+          if ((dx < 0 && b.vx > 0) || (dx > 0 && b.vx < 0)) b.vx = -b.vx * RESTITUTION;
+          b.vy *= FRICTION;
+        } else {
+          b.y += dy < 0 ? -oy : oy;
+          if ((dy < 0 && b.vy > 0) || (dy > 0 && b.vy < 0)) b.vy = -b.vy * RESTITUTION;
+          b.vx *= FRICTION;
+        }
+        b.av += (Math.random() - 0.5) * 0.02;
+        return impact;
+      }
+
+      function step() {
+        var atTop = window.scrollY < HOME_TOP;
+        if (!atTop) {
+          floorY = Math.max(floorY, Math.min(window.scrollY + window.innerHeight, capY));
+        }
+        var i, j, b, s, p;
+
+        for (i = 0; i < bodies.length; i++) {
+          b = bodies[i];
+          if (dragging && dragging.body === b) {
+            b.vx = (dragging.tx - b.x) * 14;
+            b.vy = (dragging.ty - b.y) * 14;
+            var sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
+            if (sp > 2600) { b.vx *= 2600 / sp; b.vy *= 2600 / sp; }
+          } else if (atTop) {
+            /* 弹簧归位：每子步速度衰减 0.88 + 位置误差 0.012 */
+            b.vx = b.vx * 0.88 + (b.home.x - b.x) * 0.012 * 120;
+            b.vy = b.vy * 0.88 + (b.home.y - b.y) * 0.012 * 120;
+            var d = b.home.angle - b.angle;
+            b.av = b.av * 0.88 + Math.atan2(Math.sin(d), Math.cos(d)) * 0.012 * 120;
+            /* 收敛后吸附到 home，避免亚像素抖动 */
+            if (Math.abs(b.home.x - b.x) < 0.05 && Math.abs(b.home.y - b.y) < 0.05 &&
+                Math.abs(b.vx) < 1 && Math.abs(b.vy) < 1 && Math.abs(b.av) < 0.0005) {
+              b.x = b.home.x; b.y = b.home.y; b.angle = b.home.angle;
+              b.vx = b.vy = b.av = 0;
+            }
+          } else {
+            b.vy += G * STEP;
+            b.vx *= (1 - AIR);
+            b.vy *= (1 - AIR);
+            b.av *= 0.995;
+            var diff = b.home.angle - b.angle;
+            b.av += Math.atan2(Math.sin(diff), Math.cos(diff)) * 0.0011;
+          }
+
+          b.x += b.vx * STEP;
+          b.y += b.vy * STEP;
+          b.angle += b.av * STEP;
+
+          if (!atTop) {
+            var half = b.size / 2;
+            if (b.x - half < 0) { b.x = half; b.vx = Math.abs(b.vx) * RESTITUTION; }
+            if (b.x + half > width) { b.x = width - half; b.vx = -Math.abs(b.vx) * RESTITUTION; }
+            if (b.y + half > floorY) { b.y = floorY - half; b.vy = -Math.abs(b.vy) * RESTITUTION; b.vx *= FRICTION; }
+
+            for (j = 0; j < statics.length; j++) {
+              s = statics[j];
+              var impact = collideStatic(b, s);
+              if (impact > 60) {
+                for (var k = 0; k < pendulums.length; k++) {
+                  p = pendulums[k];
+                  if (Math.abs(p.x + p.w / 2 - s.x - s.w / 2) < 2 && Math.abs(p.y + p.h / 2 - s.y - s.h / 2) < 2) {
+                    var dir = (b.x < p.x + p.w / 2) ? -1 : 1;
+                    p.speed += dir * Math.min(impact, 2200) / 2200 * 2.2 / p.weight;
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        /* 图标块之间互相碰撞（轴对齐近似；仅在离开顶部后启用，顶部保持 home 姿态不互推） */
+        if (!atTop) {
+          for (i = 0; i < bodies.length; i++) {
+            for (j = i + 1; j < bodies.length; j++) {
+              var a = bodies[i], c = bodies[j];
+              var ox = (a.size + c.size) / 2 - Math.abs(a.x - c.x);
+              var oy = (a.size + c.size) / 2 - Math.abs(a.y - c.y);
+              if (ox > 0 && oy > 0) {
+                if (ox < oy) {
+                  var sgn = a.x < c.x ? -1 : 1;
+                  a.x += sgn * ox / 2; c.x -= sgn * ox / 2;
+                  var t = a.vx; a.vx = c.vx * RESTITUTION; c.vx = t * RESTITUTION;
+                } else {
+                  var sg = a.y < c.y ? -1 : 1;
+                  a.y += sg * oy / 2; c.y -= sg * oy / 2;
+                  var t2 = a.vy; a.vy = c.vy * RESTITUTION; c.vy = t2 * RESTITUTION;
+                }
+              }
+            }
+          }
+        }
+
+        /* 被撞摆动：阻尼摆（角加速度 = -130·lean - 15·speed） */
+        for (i = 0; i < pendulums.length; i++) {
+          p = pendulums[i];
+          if (!p.lean && !p.speed) continue;
+          p.speed += (-p.lean * 130 - p.speed * 15) * STEP;
+          p.lean += p.speed * STEP;
+          if (Math.abs(p.lean) > p.limit) { p.lean = Math.sign(p.lean) * p.limit; p.speed *= -0.2; }
+          if (Math.abs(p.lean) < 0.0004 && Math.abs(p.speed) < 0.004) { p.lean = 0; p.speed = 0; }
+        }
+      }
+
+      function moving() {
+        var i;
+        for (i = 0; i < bodies.length; i++) {
+          var b = bodies[i];
+          if (Math.abs(b.vx) > 0.6 || Math.abs(b.vy) > 0.6 || Math.abs(b.av) > 0.002) return true;
+        }
+        for (i = 0; i < pendulums.length; i++) {
+          if (pendulums[i].lean || pendulums[i].speed) return true;
+        }
+        return false;
+      }
+
+      function frame(now) {
+        var dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        acc += dt;
+        while (acc >= STEP) { step(); acc -= STEP; }
+        render();
+        if (dragging || moving()) idleSince = now;
+        /* 空闲 500ms 休眠；未拖拽时最长运行 7s */
+        if (now - idleSince > 500 || (!dragging && now - wokeAt > 7000)) { raf = 0; return; }
+        raf = requestAnimationFrame(frame);
+      }
+
+      function wake() {
+        idleSince = performance.now();
+        if (raf) return;
+        last = wokeAt = performance.now();
+        acc = 0;
+        raf = requestAnimationFrame(frame);
+      }
+
+      function onPointerDown(e, body) {
+        if (e.pointerType === 'touch' || e.button !== 0) return;
+        e.preventDefault();
+        body.el.setPointerCapture(e.pointerId);
+        var ox = body.x - e.pageX;
+        var oy = body.y - e.pageY;
+        dragging = { body: body, tx: e.pageX + ox, ty: e.pageY + oy };
+        var move = function (ev) {
+          if (!dragging) return;
+          dragging.tx = ev.pageX + ox;
+          dragging.ty = ev.pageY + oy;
+          wake();
+        };
+        body.el.addEventListener('pointermove', move);
+        body.el.addEventListener('lostpointercapture', function () {
+          body.el.removeEventListener('pointermove', move);
+          dragging = null;
+          wake();
+        }, { once: true });
+        wake();
+      }
+
+      function start() {
+        for (var i = 0; i < originals.length; i++) originals[i].style.visibility = 'hidden';
+        for (var j = 0; j < clones.length; j++) {
+          var el = clones[j];
+          el.style.left = '0';
+          el.style.top = '0';
+          layer.appendChild(el);
+          bodies.push({ el: el, x: 0, y: 0, vx: 0, vy: 0, angle: 0, av: 0, size: 0, home: { x: 0, y: 0, angle: 0 } });
+        }
+        document.body.appendChild(layer);
+        measure(true);
+        render();
+        for (var k = 0; k < bodies.length; k++) {
+          (function (body) {
+            body.el.addEventListener('pointerdown', function (e) { onPointerDown(e, body); });
+          })(bodies[k]);
+        }
+        window.addEventListener('scroll', wake, { passive: true });
+        var remeasure = function () {
+          clearTimeout(remeasure._t);
+          remeasure._t = setTimeout(function () { measure(false); render(); wake(); }, 150);
+        };
+        window.addEventListener('resize', remeasure);
+        /* 字体替换等布局变化后重新测量 home 与碰撞体（对应源站 ResizeObserver） */
+        if ('ResizeObserver' in window) {
+          var lastSize = document.body.offsetWidth + 'x' + document.body.offsetHeight;
+          new ResizeObserver(function () {
+            var now = document.body.offsetWidth + 'x' + document.body.offsetHeight;
+            if (now !== lastSize) { lastSize = now; remeasure(); }
+          }).observe(document.body);
+        }
+        wake();
+      }
+
+      var ready = function () {
+        var anims = hero.getAnimations ? hero.getAnimations({ subtree: true }) : [];
+        var done = function () { start(); };
+        if (!anims.length) { done(); return; }
+        Promise.allSettled(anims.map(function (a) { return a.finished; })).then(done, done);
+      };
+
+      var fontsReady = (document.fonts && document.fonts.load)
+        ? Promise.all([
+            document.fonts.load('600 16px "Inter"'),
+            document.fonts.load('500 16px "Inter"'),
+            document.fonts.load('400 16px "Inter"'),
+            document.fonts.ready
+          ]).catch(function () { return null; })
+        : Promise.resolve();
+      var loaded = new Promise(function (res) {
+        if (document.readyState === 'complete') res();
+        else window.addEventListener('load', res, { once: true });
+      });
+      Promise.all([fontsReady, loaded]).then(ready, ready);
+    })();
+  </script>
+</body>
+</html>
