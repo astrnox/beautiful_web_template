@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tilted Wall Terminal — 组件库模板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap" rel="stylesheet">
+<style>
+  /* ============================ Token 层 ============================ */
+  :root {
+    /* 页面级 8 个基础 Token */
+    --bg: #0e0f11;
+    --fg: #f3f3f4;
+    --mute: #8a8e96;
+    --dim: #5d6168;
+    --line: #1f2125;
+    --card: #131416;
+    --amber: #e8912a;
+    /* 派生表面与描边 */
+    --bg-rgb: 14 15 17;
+    --white: #ffffff;
+    --surface-1: #121315;
+    --surface-2: #18191c;
+    --surface-3: #1b1d21;
+    --border-strong: #2b2e33;
+    --link-line: #3a3d43;
+    --tile-bg: #111111;
+    /* 文字与语法色 */
+    --code-fg: #d6d8dd;
+    --pre-fg: #c9cbd0;
+    --note-code: #e8b46a;
+    --syn-dim: #62666e;
+    --syn-blue: #76a8ff;
+    --syn-amber: #f2a33c;
+    --syn-green: #4cc48c;
+    --syn-orange: #d97757;
+    --toc-num: #3f4248;
+    --marker: #4a4d53;
+    /* 环与遮罩 */
+    --ring: rgb(255 255 255 / .10);
+    --ring-strong: rgb(255 255 255 / .09);
+    --ring-bubble: rgb(255 255 255 / .12);
+    --ring-arrow: rgb(255 255 255 / .14);
+    --overlay: rgb(6 7 8 / .92);
+    --bubble: rgb(22 23 26 / .92);
+    --arrow-bg: rgb(30 31 34 / .90);
+    --watermark: rgb(255 255 255 / .04);
+    --glow: rgb(120 140 190 / .14);
+    --badge-bg: rgb(242 163 60 / .15);
+    --note-flash: rgb(242 163 60 / .28);
+    /* 阴影系统：外环 + 深投影 */
+    --shadow-tile: 0 0 0 1px var(--ring), 0 20px 50px -10px rgb(0 0 0 / .8);
+    --shadow-tile-hover: 0 0 0 2px var(--white), 0 30px 70px -10px rgb(0 0 0 / .9);
+    --shadow-window: 0 0 0 1px var(--ring-strong), 0 40px 120px -30px rgb(0 0 0 / .6);
+    --shadow-stage: 0 0 0 1px var(--ring-strong), 0 50px 120px -40px rgb(0 0 0 / .85);
+    --shadow-crop: 0 0 0 1px var(--ring-strong), 0 30px 70px -30px rgb(0 0 0 / .7);
+    --shadow-bubble: 0 0 0 1px var(--ring-bubble), 0 30px 80px rgb(0 0 0 / .55);
+    --shadow-lightbox: 0 0 0 1px var(--ring), 0 40px 120px rgb(0 0 0 / .8);
+    --shadow-msg: 0 10px 30px rgb(0 0 0 / .5), 0 0 24px rgb(242 163 60 / .25);
+    --shadow-arrow: 0 0 0 1px var(--ring-arrow);
+    --shadow-pill: 0 0 24px rgb(255 255 255 / .2);
+    /* 圆角 */
+    --r-pill: 999px;
+    --r-14: 14px;
+    --r-12: 12px;
+    --r-10: 10px;
+    --r-8: 8px;
+    --r-7: 7px;
+    --r-6: 6px;
+    --r-5: 5px;
+    --r-4: 4px;
+    /* 字体与缓动 */
+    --font: Geist, system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --ease-out: cubic-bezier(.2, .8, .2, 1);
+    --ease-fly: cubic-bezier(.45, 0, .2, 1);
+    /* 墙面节奏 */
+    --wall-gap: 20px;
+    --wall-half-gap: 10px;
+  }
+
+  /* 窗口主题 Token（演示窗口与墙面卡片共用） */
+  .win, .mini {
+    --w-bg: #17191d; --w-chrome: #101114; --w-canvas: #131518;
+    --w-fg: #eeeeef; --w-tfg: #d2d4d9; --w-muted: #98999b; --w-dim: #696a6d;
+    --w-raised: #2c2e31; --w-hover: rgb(255 255 255 / .055); --w-selected: rgb(255 255 255 / .09);
+    --w-border: rgb(255 255 255 / .094); --w-accent: #96b2d7;
+    --w-working: #76a8ff; --w-blocked: #f2a33c; --w-done: #4cc48c; --w-idle: #696a6d;
+    --w-ubg: rgb(255 255 255 / .07); --w-rule: #4a4d55;
+    --w-a1: #dc8c95; --w-a2: #a6bd91; --w-a3: #d8be87; --w-a5: #b5a2ce;
+    --w-tfs: 13.75px; --w-tlh: 21.5px; --w-tpad: 12px 14px;
+  }
+  .win.look-terminals, .mini.m-terminals {
+    --w-bg: #111214; --w-chrome: #0c0d0f; --w-canvas: #0c0d0f; --w-border: #222428;
+    --w-tfs: 14.5px; --w-tlh: 22.5px; --w-tpad: 10px 16px;
+  }
+  .win.look-editor, .mini.m-editor {
+    --w-bg: #181818; --w-chrome: #181818; --w-canvas: #1f1f1f; --w-fg: #cccccc;
+    --w-tfg: #d4d4d4; --w-muted: #9d9d9d; --w-dim: #6e7681; --w-border: #2b2b2b;
+    --w-accent: #0078d4; --w-raised: #37373d; --w-selected: #37373d;
+    --w-tfs: 12.5px; --w-tlh: 19px; --w-tpad: 6px 14px;
+  }
+  .win.look-board, .mini.m-board {
+    --w-bg: #ffffff; --w-chrome: #ffffff; --w-canvas: #f6f7f9; --w-fg: #303746;
+    --w-tfg: #25272c; --w-muted: #737b89; --w-dim: #89909d; --w-border: #e5e7ec;
+    --w-accent: #c8c1ef; --w-raised: #eeebfc; --w-selected: #eeebfc; --w-hover: rgb(0 0 0 / .04);
+    --w-working: #1f62d0; --w-blocked: #8f5d00; --w-done: #1a7f37; --w-idle: #7b7e87;
+    --w-ubg: rgb(0 0 0 / .05); --w-rule: #d5d8de;
+    --w-tfs: 13px; --w-tlh: 20px; --w-tpad: 10px 12px;
+  }
+  .win.look-retro, .mini.m-retro {
+    --w-bg: #000000; --w-chrome: #c0c0c0; --w-canvas: #008080; --w-fg: #ffffff;
+    --w-tfg: #c0c0c0; --w-muted: #c0c0c0; --w-dim: #8a8a8a; --w-border: #808080;
+    --w-accent: #000080; --w-raised: #c0c0c0; --w-selected: #000080; --w-hover: rgb(0 0 0 / .06);
+    --w-working: #c0c0c0; --w-blocked: #ffffe1; --w-done: #c0c0c0; --w-idle: #808080;
+    --w-ubg: #1c1c1c; --w-rule: #555555;
+    --w-tfs: 13px; --w-tlh: 19px; --w-tpad: 6px 10px;
+  }
+
+  /* ============================ 基础 ============================ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html { overflow-x: clip; scrollbar-gutter: stable; background: var(--bg); color: var(--fg); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  body { background: var(--bg); color: var(--fg); }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
+  a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
+  .mono { font-family: var(--mono); }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+  /* ============================ 导航 ============================ */
+  .nav { position: relative; z-index: 3; height: 72px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+  .nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
+  .nav .brand .mark { width: 24px; height: 24px; border-radius: var(--r-6); background: var(--surface-3); box-shadow: 0 0 0 1px var(--ring-strong); display: grid; place-items: center; }
+  .nav .brand .mark i { width: 10px; height: 10px; border-radius: 50%; background: var(--fg); box-shadow: 6px -6px 0 -2px var(--amber); transform: translate(-2px, 2px); }
+  .nav .links { display: flex; gap: 28px; font-size: 14px; color: var(--mute); }
+  .nav .links a:hover, .nav .links a.on { color: var(--fg); }
+  .nav .right { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--mute); }
+  .nav .right a:not(.pill):hover { color: var(--fg); }
+  .nav .right .tui { color: var(--dim); }
+
+  /* ============================ 按钮体系 ============================ */
+  .pill { height: 34px; padding: 0 14px; display: inline-flex; align-items: center; gap: 6px; border-radius: var(--r-pill); background: var(--fg); color: var(--bg); font-weight: 500; font-size: 14px; border: none; cursor: pointer; white-space: nowrap; }
+  .pill:hover { background: var(--white); }
+  .pill:disabled, .pill[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+  .ghost { display: inline-flex; align-items: center; gap: 6px; color: var(--mute); transition: color .15s ease; cursor: pointer; }
+  .ghost .arrow { display: inline-block; transition: transform .15s ease; }
+  .ghost:is(:hover, :focus-visible) { color: var(--white); }
+  .ghost:is(:hover, :focus-visible) .arrow { transform: translate(3px); }
+  .seg { height: 30px; padding: 0 12px; display: inline-flex; align-items: center; gap: 8px; border-radius: var(--r-8); border: 1px solid var(--line); background: transparent; color: var(--mute); font: inherit; font-size: 13px; cursor: pointer; }
+  .seg:hover { color: var(--fg); }
+  .seg.on { background: var(--surface-3); color: var(--fg); border-color: var(--border-strong); }
+  .seg kbd { font: 11px var(--mono); color: var(--dim); }
+  .seg:disabled { opacity: .45; pointer-events: none; }
+
+  /* ============================ Hero：倾斜窗口墙 ============================ */
+  .hero { position: relative; height: min(920px, 100vh); min-height: 720px; margin-top: -72px; overflow: hidden; border-bottom: 1px solid var(--line); width: 100vw; margin-left: calc(50% - 50vw); --copy-left: max(32px, calc((100vw - 1280px) / 2 + 32px)); }
+  .wall { position: absolute; inset: -30% -18% -30% 26%; display: flex; gap: 22px; transform: perspective(2200px) rotateX(18deg) rotateY(-12deg) rotate(6deg); transform-origin: 50% 40%; }
+  .col { flex: 1; display: flex; flex-direction: column; gap: var(--wall-gap); animation: up var(--d, 90s) linear infinite; will-change: transform; }
+  .col.down { animation-name: down; }
+  @keyframes up { from { transform: translateY(0); } to { transform: translateY(calc(-50% - var(--wall-half-gap))); } }
+  @keyframes down { from { transform: translateY(calc(-50% - var(--wall-half-gap))); } to { transform: translateY(0); } }
+  .col.touched, .col:has(.tile:focus-visible) { animation-play-state: paused; }
+  .wall-desktop .col:has(.tile:hover), .wall-desktop .col:focus-within { animation-play-state: paused; }
+  .tile { flex: none; aspect-ratio: 16 / 10; border-radius: var(--r-10); overflow: hidden; box-shadow: var(--shadow-tile); cursor: zoom-in; background: var(--tile-bg); transition: transform .25s, box-shadow .25s; padding: 0; border: 0; width: 100%; text-align: left; position: relative; }
+  .wall-desktop .tile:hover { transform: scale(1.05); box-shadow: var(--shadow-tile-hover); }
+  .wall-mobile { display: none; }
+  .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--bg) 0%, rgb(var(--bg-rgb) / .95) 30%, rgb(var(--bg-rgb) / .35) 48%, rgb(var(--bg-rgb) / 0) 60%), linear-gradient(180deg, var(--bg) 0, var(--bg) 132px, rgb(var(--bg-rgb) / 0) 260px, rgb(var(--bg-rgb) / 0) 80%, var(--bg) 100%); }
+  .hero-copy { pointer-events: none; position: absolute; z-index: 2; left: var(--copy-left); top: 50%; transform: translateY(-46%); max-width: 600px; }
+  .hero-copy :is(a, button) { pointer-events: auto; }
+  .hero h1 { font-weight: 560; font-size: clamp(52px, 7vw, 96px); line-height: .98; letter-spacing: -.045em; }
+  .hero h1 span { color: var(--mute); }
+  .hero .sub { margin-top: 26px; font-size: 19px; line-height: 1.55; color: var(--mute); max-width: 520px; }
+  .hero .sub b { color: var(--fg); font-weight: 500; }
+  .hero .cta { display: flex; gap: 12px; margin-top: 32px; align-items: center; font-size: 15px; }
+  .hero .cta .pill { height: 44px; padding: 0 20px; transition: background .15s ease, box-shadow .15s ease, transform .15s ease; }
+  .hero .cta .pill:is(:hover, :focus-visible) { background: var(--white); box-shadow: var(--shadow-pill); transform: translateY(-1px); }
+  .hero .cta a:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
+  .platforms { margin-top: 18px; font-size: 14.5px; color: var(--dim); }
+  .platforms a { color: var(--dim); transition: color .15s ease; }
+  .platforms a + a { color: var(--mute); margin-left: 4px; }
+  .platforms a:is(:hover, :focus-visible) { color: var(--white); }
+  .stats { display: flex; gap: 34px; margin-top: 48px; }
+  .stats a { display: block; min-width: 85px; border-radius: var(--r-4); transition: transform .15s ease; }
+  .stats a:is(:hover, :focus-visible) { transform: translateY(-1px); }
+  .stats a:focus-visible { outline: 2px solid var(--white); outline-offset: 6px; }
+  .stats b { display: block; font-weight: 560; font-size: 34px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; transition: color .15s ease; }
+  .stats span { font-size: 13.5px; color: var(--dim); transition: color .15s ease; }
+  .stats a:is(:hover, :focus-visible) :is(b, span) { color: var(--white); }
+  .hint { pointer-events: none; position: absolute; right: 32px; bottom: 26px; z-index: 2; font-size: 13px; color: var(--dim); }
+
+  /* ============================ 墙面卡片内的迷你窗口 ============================ */
+  .mini-wrap { container-type: inline-size; position: absolute; inset: 0; }
+  .mini { --u: 2.75px; position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--w-canvas); color: var(--w-fg); overflow: hidden; }
+  @supports (width: 1cqi) { .mini { --u: 1cqi; } }
+  .mini .m-bar { flex: none; height: calc(var(--u) * 7); display: flex; align-items: center; gap: calc(var(--u) * 1.6); padding: 0 calc(var(--u) * 2.4); background: var(--w-chrome); border-bottom: 1px solid var(--w-border); }
+  .mini .m-bar i { width: calc(var(--u) * 2.2); height: calc(var(--u) * 2.2); border-radius: 50%; background: var(--w-dim); }
+  .mini .m-bar i:nth-child(1) { background: #ff5f57; }
+  .mini .m-bar i:nth-child(2) { background: #febc2e; }
+  .mini .m-bar i:nth-child(3) { background: #28c840; }
+  .mini .m-bar span { margin-left: auto; width: calc(var(--u) * 18); height: calc(var(--u) * 2.4); border-radius: var(--r-pill); background: var(--w-raised); }
+  .mini .m-body { flex: 1; min-height: 0; display: flex; gap: calc(var(--u) * 1.6); padding: calc(var(--u) * 1.6); }
+  .mini .m-side { flex: none; width: 24%; display: flex; flex-direction: column; gap: calc(var(--u) * 1.2); padding: calc(var(--u) * 1.4); background: var(--w-chrome); border-radius: calc(var(--u) * 1.4); }
+  .mini .m-side b { height: calc(var(--u) * 2.2); border-radius: var(--r-pill); background: var(--w-dim); opacity: .55; }
+  .mini .m-side b.on { background: var(--w-selected); opacity: 1; box-shadow: inset 0 0 0 1px var(--w-border); }
+  .mini .m-pane { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 1.3); padding: calc(var(--u) * 1.6); background: var(--w-bg); border: 1px solid var(--w-border); border-radius: calc(var(--u) * 1.6); overflow: hidden; }
+  .mini .m-pane p { display: flex; gap: calc(var(--u) * 1.2); align-items: center; height: calc(var(--u) * 1.8); }
+  .mini .m-pane p i { display: block; height: calc(var(--u) * 1.5); border-radius: var(--r-pill); background: var(--w-dim); }
+  .mini .m-pane p i.l1 { background: var(--w-working); }
+  .mini .m-pane p i.l2 { background: var(--w-blocked); }
+  .mini .m-pane p i.l3 { background: var(--w-done); }
+  .mini .m-pane p i.l4 { background: var(--w-a1); }
+  .mini .m-pane p i.l5 { background: var(--w-a5); }
+  .mini .m-pane p i.l6 { background: var(--w-tfg); opacity: .7; }
+  .mini .m-pane .m-head { height: calc(var(--u) * 2.4); border-radius: var(--r-pill); background: var(--w-raised); margin-bottom: calc(var(--u) * .6); }
+  .mini .m-cols { flex: 1; min-height: 0; display: flex; gap: calc(var(--u) * 1.4); }
+  .mini .m-col { flex: 1; display: flex; flex-direction: column; gap: calc(var(--u) * 1.2); }
+  .mini .m-card { height: calc(var(--u) * 7); border-radius: calc(var(--u) * 1.2); background: var(--w-bg); border: 1px solid var(--w-border); border-left: calc(var(--u) * .8) solid var(--w-working); }
+  .mini .m-card.b { border-left-color: var(--w-blocked); }
+  .mini .m-card.c { border-left-color: var(--w-done); }
+  .mini .m-card.d { border-left-color: var(--w-a5); }
+  .mini .m-rows { flex: 1; display: flex; flex-direction: column; gap: calc(var(--u) * 1.2); padding: calc(var(--u) * 1.4); background: var(--w-bg); border: 1px solid var(--w-border); border-radius: calc(var(--u) * 1.6); }
+  .mini .m-row { display: flex; align-items: center; gap: calc(var(--u) * 1.4); height: calc(var(--u) * 3.2); }
+  .mini .m-row u { width: calc(var(--u) * 2.2); height: calc(var(--u) * 2.2); border-radius: 50%; background: var(--w-working); flex: none; }
+  .mini .m-row u.b { background: var(--w-blocked); }
+  .mini .m-row u.c { background: var(--w-done); }
+  .mini .m-row u.d { background: none; box-shadow: inset 0 0 0 calc(var(--u) * .4) var(--w-idle); }
+  .mini .m-row b { flex: 1; height: calc(var(--u) * 1.8); border-radius: var(--r-pill); background: var(--w-dim); opacity: .6; }
+  .mini .m-row em { width: calc(var(--u) * 6); height: calc(var(--u) * 1.8); border-radius: var(--r-pill); background: var(--w-raised); }
+  .mini.m-retro .m-bar { background: linear-gradient(90deg, #000080, #1084d0); border-bottom: none; }
+  .mini.m-retro .m-bar i { display: none; }
+  .mini.m-retro .m-bar span { background: #c0c0c0; }
+  .mini.m-retro .m-pane, .mini.m-retro .m-side { border-radius: 0; background: #c0c0c0; border: none; box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #fff; }
+  .mini.m-retro .m-pane p i { background: #000; }
+  .mini.m-retro .m-pane p i.l1 { background: #c0c0c0; }
+  .mini.m-retro .m-pane p i.l2 { background: #ffff55; }
+  .mini.m-retro .m-pane p i.l3 { background: #55ff55; }
+  .mini.m-retro .m-side b { background: #808080; }
+  .mini.m-board .m-bar i { background: var(--w-border); }
+  .mini.m-board .m-bar i:nth-child(1) { background: #c62a2a; }
+  .mini.m-board .m-bar i:nth-child(2) { background: #8f5d00; }
+  .mini.m-board .m-bar i:nth-child(3) { background: #1a7f37; }
+
+  /* ============================ 区块通用 ============================ */
+  .mods-note { padding-top: 26px; font-size: 15px; line-height: 1.6; color: var(--mute); }
+  .mods-note a:hover { color: var(--fg); }
+  .remake { padding-top: 90px; }
+  .remake h2 { font-size: clamp(36px, 4.8vw, 64px); line-height: 1.02; font-weight: 560; letter-spacing: -.035em; }
+  .remake h2 span { color: var(--mute); }
+  .look-picker { margin: 36px 0 22px; display: flex; justify-content: flex-end; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--dim); }
+  .look-picker > span { margin-right: auto; }
+  .look-window { position: relative; }
+  .look-glow { position: absolute; inset: -80px 0 auto; height: 500px; background: radial-gradient(50% 60% at 50% 30%, var(--glow), rgb(0 0 0 / 0) 70%); pointer-events: none; z-index: -1; }
+  .look-frame { aspect-ratio: 1240 / 660; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 98%); mask-image: linear-gradient(to bottom, #000 62%, transparent 98%); }
+  .ask { position: absolute; left: 50%; top: 30%; z-index: 10; width: min(560px, 80%); transform: translate(-50%, 12px) scale(.98); opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: var(--r-14); background: var(--bubble); backdrop-filter: blur(14px); box-shadow: var(--shadow-bubble); font: 15px var(--mono); color: var(--code-fg); }
+  .ask.show { opacity: 1; transform: translate(-50%) scale(1); }
+  .ask .p { color: var(--syn-dim); }
+  .ask .cur { display: inline-block; width: 8px; height: 17px; background: var(--code-fg); vertical-align: -3px; margin-left: 1px; }
+  .ask .work { color: var(--syn-orange); }
+
+  /* ============================ 演示窗口（设计稿尺寸 + scale） ============================ */
+  .win-fit { position: relative; width: 100%; }
+  .win { transition: opacity .35s ease; position: absolute; left: 0; top: 0; transform-origin: 0 0; width: 1240px; height: 660px; display: flex; overflow: hidden; background: var(--w-canvas); color: var(--w-fg); font: 13px/1.25 var(--font); border-radius: var(--r-12); box-shadow: var(--shadow-window); user-select: none; cursor: default; }
+  .win.off { opacity: 0; pointer-events: none; }
+  .win * { box-sizing: border-box; }
+  .win .row { display: flex; align-items: center; }
+  .win .grow { flex: 1; min-width: 0; }
+  .win .trunc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .win .lights { display: flex; gap: 8px; }
+  .win .lights i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; box-shadow: inset 0 0 0 .5px rgb(0 0 0 / .25); }
+  .win .lights i:nth-child(2) { background: #febc2e; }
+  .win .lights i:nth-child(3) { background: #28c840; }
+  .win .spin { animation: hwspin 900ms linear infinite; color: var(--w-working); display: block; flex: none; }
+  @keyframes hwspin { to { transform: rotate(360deg); } }
+  .win .dot { border-radius: 50%; flex: none; }
+  .win .badge { flex: none; padding: 0 6px; height: 18px; display: flex; align-items: center; border-radius: var(--r-5); background: var(--badge-bg); color: var(--w-blocked); font-size: 10.5px; font-weight: 600; }
+
+  .win .side { width: 268px; flex: none; background: var(--w-chrome); display: flex; flex-direction: column; border-right: 1px solid var(--w-border); }
+  .win .brand { height: 46px; flex: none; padding: 0 10px 0 76px; gap: 8px; font-size: 13.5px; font-weight: 600; }
+  .win .brand .mark { width: 20px; height: 20px; border-radius: var(--r-5); background: var(--w-raised); box-shadow: 0 0 0 1px var(--w-border); }
+  .win .lists { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .win .shead { height: 31px; flex: none; padding: 0 10px 0 16px; justify-content: space-between; font-size: 11.5px; color: var(--w-dim); }
+  .win .slist { flex: 1; min-height: 0; overflow: hidden; padding: 0 8px 14px; }
+  .win .mach { height: 26px; padding: 0 8px; gap: 7px; font-size: 11px; color: var(--w-dim); }
+  .win .space { height: 30px; padding: 0 8px; gap: 9px; border-radius: var(--r-8); cursor: pointer; }
+  .win .space:hover { background: var(--w-hover); }
+  .win .space.on { background: var(--w-selected); }
+  .win .av { width: 18px; height: 18px; border-radius: var(--r-5); flex: none; display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 700; color: #fff; background: var(--w-working); }
+  .win .av.b { background: var(--w-blocked); }
+  .win .av.c { background: var(--w-done); }
+  .win .av.d { background: var(--w-a5); }
+  .win .space .nm { flex-shrink: 0; max-width: 150px; }
+  .win .git { flex: 1; min-width: 0; gap: 5px; justify-content: flex-end; font-size: 11.5px; color: var(--w-dim); }
+  .win .agents { border-top: 1px solid var(--w-border); }
+  .win .ahead { height: 41px; flex: none; padding: 0 16px; justify-content: space-between; font-size: 11.5px; font-weight: 500; color: var(--w-dim); }
+  .win .alist { flex: 1; min-height: 0; overflow: hidden; padding: 0 8px; position: relative; }
+  .win .alist::after { content: ""; position: absolute; right: 3px; top: 4px; width: 4px; height: 66%; border-radius: 2px; background: rgb(255 255 255 / .16); }
+  .win .agent { height: 30px; padding: 0 8px; gap: 9px; border-radius: var(--r-8); cursor: pointer; }
+  .win .agent:hover { background: var(--w-hover); }
+  .win .agent .t { flex: none; font-size: 11px; color: var(--w-dim); margin-left: auto; }
+  .win .foot { flex: none; border-top: 1px solid var(--w-border); padding: 4px 8px 8px; font-size: 13px; }
+  .win .foot .r { height: 28px; padding: 0 8px; gap: 9px; border-radius: var(--r-8); color: var(--w-muted); }
+
+  .win .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .win .tabs { height: 42px; flex: none; padding: 0 10px; gap: 3px; background: var(--w-chrome); border-bottom: 1px solid var(--w-border); }
+  .win .tab { height: 29px; padding: 0 10px; gap: 7px; border-radius: var(--r-7); font-size: 12.8px; color: var(--w-muted); border: 1px solid transparent; cursor: pointer; flex: none; }
+  .win .tab:hover { background: var(--w-hover); }
+  .win .tab.on { background: var(--w-raised); border-color: var(--w-border); color: var(--w-fg); }
+  .win .tab .x { color: var(--w-dim); }
+  .win .body { flex: 1; min-height: 0; display: flex; padding: 8px; gap: 8px; }
+  .win .pane { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--w-bg); border: 1px solid var(--w-border); border-radius: var(--r-10); overflow: hidden; }
+  .win .pane.focus { border-color: var(--w-accent); }
+  .win .phead { height: 30px; flex: none; padding: 0 10px; gap: 8px; border-bottom: 1px solid var(--w-border); font-size: 12px; }
+  .win .phead .pn { font-weight: 500; flex: none; }
+  .win .phead .cwd { flex: 1; color: var(--w-dim); }
+  .win .status { height: 28px; flex: none; padding: 0 14px; gap: 16px; background: var(--w-chrome); border-top: 1px solid var(--w-border); font-size: 11.8px; color: var(--w-muted); }
+  .win .term { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: var(--w-tpad); font: var(--w-tfs)/var(--w-tlh) var(--mono); color: var(--w-tfg); font-variant-ligatures: none; overflow: hidden; }
+  .win .term .ln { white-space: pre-wrap; word-break: break-word; min-height: var(--w-tlh); }
+  .win .term .gap { height: var(--w-tlh); }
+  .win .d { color: var(--w-dim); }
+  .win .r { color: var(--w-a1); }
+  .win .g { color: var(--w-a2); }
+  .win .y { color: var(--w-a3); }
+  .win .b { color: var(--w-working); }
+  .win .m { color: var(--w-a5); }
+  .win .o { color: var(--syn-orange); }
+  .win .w { color: var(--w-fg); }
+  .win .bold { font-weight: 700; }
+  .win .user { background: var(--w-ubg); margin: 0 -14px; padding: 0 14px; }
+  .win .del { background: rgb(220 100 110 / .28); }
+  .win .add { background: rgb(120 190 120 / .22); }
+  .win .hang { display: flex; }
+  .win .hang > span:first-child { flex: none; width: 2ch; }
+  .win .hang > div { flex: 1; min-width: 0; }
+  .win .ccin { flex: none; }
+  .win .ccin .rule { height: 1px; background: var(--w-rule); margin: 10px 0; }
+  .win .caret { display: inline-block; width: .6em; height: 1.15em; vertical-align: -.2em; background: var(--w-tfg); }
+  .win .caret.blink { animation: hwblink 1s steps(1) infinite; }
+  @keyframes hwblink { 50% { opacity: 0; } }
+  .win .shim { background: linear-gradient(90deg, var(--w-dim) 0%, var(--w-fg) 50%, var(--w-dim) 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: hwshim 1.6s linear infinite; }
+  @keyframes hwshim { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+  .win .perm { color: var(--w-muted); }
+
+  /* 主题：仅终端 */
+  .win.look-terminals { flex-direction: column; }
+  .win.look-terminals .side, .win.look-terminals .tree, .win.look-terminals .board, .win.look-terminals .code, .win.look-terminals .status { display: none; }
+  .win.look-terminals .tabs { height: 48px; padding: 0 10px; gap: 8px; background: transparent; border-bottom: none; }
+  .win.look-terminals .tab { height: 32px; padding: 0 13px; border-radius: 16px; background: #1a1b1e; font-size: 13px; font-weight: 600; }
+  .win.look-terminals .tab.on { background: #2a2c30; border-color: transparent; }
+  .win.look-terminals .body { padding: 0 8px 8px; }
+  .win.look-terminals .pane { border-radius: 9px; }
+  .win.look-terminals .pane.focus { border-color: #3a3d44; }
+  .win.look-terminals .phead { height: 36px; border-bottom: none; font-size: 13.5px; }
+  .win.look-terminals .pane:nth-child(3) { display: none; }
+
+  /* 主题：编辑器 */
+  .win.look-editor { flex-direction: column; }
+  .win.look-editor .side, .win.look-editor .board, .win.look-editor .status { display: none; }
+  .win.look-editor .tree { display: flex; }
+  .win.look-editor .code { display: block; }
+  .win.look-editor .pane:nth-child(2), .win.look-editor .pane:nth-child(3) { display: none; }
+  .win.look-editor .pane { border: none; border-radius: 0; background: var(--w-bg); }
+  .win.look-editor .phead { height: 26px; border-bottom: none; font-size: 12.5px; }
+  .win.look-editor .tabs { height: 35px; background: var(--w-chrome); }
+  .win.look-editor .tab { height: 100%; border-radius: 0; border-right: 1px solid var(--w-border); }
+  .win.look-editor .tab.on { background: var(--w-canvas); box-shadow: inset 0 1px var(--w-accent); }
+  .win .tree { display: none; width: 236px; flex: none; background: var(--w-chrome); border-right: 1px solid var(--w-border); font-size: 12.5px; flex-direction: column; padding: 11px 0; }
+  .win .tree .h { padding: 0 18px 11px; font-size: 10.5px; letter-spacing: .04em; color: var(--w-muted); }
+  .win .vt { height: 22px; gap: 6px; padding: 0 18px; color: var(--w-tfg); white-space: nowrap; }
+  .win .vt.on { background: var(--w-selected); }
+  .win .vt .ch { color: var(--w-dim); }
+  .win .code { display: none; height: 254px; flex: none; overflow: hidden; font: 13px/20px var(--mono); color: var(--w-tfg); padding: 8px 0; }
+  .win .cl { display: flex; white-space: pre; }
+  .win .cl .n { width: 56px; flex: none; text-align: right; padding-right: 22px; color: var(--w-dim); }
+  .win .cl.mod .n { box-shadow: inset -3px 0 #2ea043; color: var(--w-tfg); }
+  .win .code .k { color: #c586c0; }
+  .win .code .s { color: #ce9178; }
+  .win .code .c { color: #4ec9b0; }
+  .win .code .a { color: #9cdcfe; }
+  .win .code .cm { color: #6a9955; }
+
+  /* 主题：看板（浅色纸面） */
+  .win.look-board { flex-direction: column; }
+  .win.look-board .side, .win.look-board .tree, .win.look-board .tabs, .win.look-board .code, .win.look-board .status { display: none; }
+  .win.look-board .board { display: flex; }
+  .win.look-board .body { flex: 1; min-height: 0; padding: 0; gap: 12px; background: var(--w-bg); }
+  .win.look-board .pane { border-radius: var(--r-7); }
+  .win.look-board .pane:nth-child(2), .win.look-board .pane:nth-child(3) { display: none; }
+  .win.look-board .phead { height: 28px; background: #fafbfc; font-size: 11px; color: var(--w-tfg); }
+  .win .board { display: none; height: 355px; flex: none; padding: 17px 24px; gap: 16px; background: var(--w-canvas); border-top: 1px solid var(--w-border); border-bottom: 1px solid var(--w-border); }
+  .win .bd-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 9px; overflow: hidden; }
+  .win .bd-colh { height: 27px; flex: none; gap: 8px; padding: 0 3px; font-size: 13px; font-weight: 600; }
+  .win .bd-colh .n { padding: 2px 6px; border-radius: var(--r-4); font-size: 10px; background: var(--w-raised); color: var(--w-muted); }
+  .win .bd-card { height: 86px; flex: none; display: flex; border-radius: var(--r-7); overflow: hidden; background: var(--w-bg); border: 1px solid var(--w-border); cursor: pointer; transition: border-color .15s; }
+  .win .bd-card:hover { border-color: var(--w-accent); }
+  .win .bd-card .bar { width: 3px; flex: none; background: var(--w-working); }
+  .win .bd-card.b .bar { background: var(--w-blocked); }
+  .win .bd-card.c .bar { background: var(--w-done); }
+  .win .bd-card .in { flex: 1; min-width: 0; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }
+  .win .bd-card .top { font-size: 10px; color: var(--w-dim); }
+  .win .bd-card .nm { font-size: 13px; font-weight: 600; color: var(--w-tfg); }
+  .win .bd-card .bot { font-size: 10px; color: var(--w-dim); }
+
+  /* 主题：复古桌面 */
+  .win.look-retro { flex-direction: column; border-radius: var(--r-6); font-family: var(--mono); }
+  .win.look-retro .side, .win.look-retro .tree, .win.look-retro .board, .win.look-retro .code, .win.look-retro .tabs, .win.look-retro .status { display: none; }
+  .win.look-retro .body { padding: 8px; gap: 10px; }
+  .win.look-retro .pane { background: #c0c0c0; border: none; border-radius: 0; padding: 3px; box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #fff; }
+  .win.look-retro .phead { height: 20px; border: none; background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font-weight: 700; font-size: 11px; padding: 0 3px; }
+  .win.look-retro .pane:not(.focus) .phead { background: linear-gradient(90deg, #808080, #b5b5b5); color: #d4d0c8; }
+  .win.look-retro .term { margin-top: 3px; background: #000; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; }
+  .win.look-retro .pane:nth-child(3) { display: none; }
+
+  /* ============================ Anywhere / Scene ============================ */
+  .herd { padding: 110px 0 40px; border-bottom: 1px solid var(--line); }
+  .herd-head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: end; margin-bottom: 48px; }
+  .herd-head h2 { font-weight: 560; font-size: clamp(40px, 4.8vw, 64px); line-height: 1.02; letter-spacing: -.035em; }
+  .herd-head h2 span { color: var(--mute); }
+  .herd-head p { font-size: 18px; line-height: 1.6; color: var(--mute); }
+  .herd-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding: 36px 0 70px; }
+  .herd-notes > div { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .herd-notes b { font-weight: 500; font-size: 16px; }
+  .herd-notes code { overflow-wrap: anywhere; align-self: flex-start; font: 13px var(--mono); color: var(--note-code); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-6); padding: 3px 8px; }
+  .herd-notes span { font-size: 14.5px; line-height: 1.55; color: var(--mute); }
+  .herd-notes a { color: var(--fg); border-bottom: 1px solid var(--link-line); }
+  .herd-notes a:hover { border-color: var(--fg); }
+  .any-shots { display: flex; align-items: center; justify-content: center; gap: 28px; }
+  .device { border-radius: 30px; box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 40px 90px -40px rgb(0 0 0 / .85); background: var(--surface-1); overflow: hidden; position: relative; }
+  .device.phone { width: min(250px, 24%); aspect-ratio: 250 / 510; }
+  .device.wide { width: min(520px, 44%); border-radius: 22px; aspect-ratio: 520 / 380; }
+  .device .d-bar { height: 9%; display: flex; align-items: center; justify-content: space-between; padding: 0 8%; font: 11px var(--mono); color: var(--mute); }
+  .device .d-body { position: absolute; inset: 9% 0 0; display: flex; flex-direction: column; gap: 6%; padding: 6% 8%; }
+  .device .d-title { font-size: 15px; font-weight: 600; }
+  .device .d-search { height: 9%; border-radius: var(--r-8); background: var(--surface-3); box-shadow: 0 0 0 1px var(--line); }
+  .device .d-row { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: var(--r-8); background: var(--surface-3); box-shadow: 0 0 0 1px var(--line); font-size: 11px; }
+  .device .d-row u { width: 8px; height: 8px; border-radius: 50%; background: var(--syn-blue); flex: none; }
+  .device .d-row u.b { background: var(--syn-amber); }
+  .device .d-row u.c { background: var(--syn-green); }
+  .device .d-row b { flex: 1; height: 8px; border-radius: var(--r-pill); background: var(--dim); opacity: .55; }
+  .device .d-row em { font: 10px var(--mono); color: var(--dim); font-style: normal; }
+  .device .d-code { flex: 1; border-radius: var(--r-8); background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); padding: 10px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+  .device .d-code p { display: flex; gap: 6px; }
+  .device .d-code p i { height: 5px; border-radius: var(--r-pill); background: var(--dim); }
+  .device .d-code p i.l1 { background: var(--syn-blue); }
+  .device .d-code p i.l2 { background: var(--syn-amber); }
+  .device .d-code p i.l3 { background: var(--syn-green); }
+  .device .d-code p i.l4 { background: var(--syn-orange); }
+  .herd-scene { border-radius: var(--r-12); overflow: hidden; box-shadow: var(--shadow-stage); }
+  .cap { font-size: 13px; color: var(--dim); margin-top: 12px; }
+
+  /* 剧场：主面板 + 侧栏 */
+  .win.scene { width: 1240px; height: 640px; flex-direction: column; background: var(--w-canvas); --w-tfs: 12.5px; --w-tlh: 19px; --w-tpad: 10px 14px; border-radius: 0; box-shadow: none; }
+  .win.scene .sc-tree { height: 52px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--w-border); background: var(--w-chrome); font-size: 12.5px; color: var(--w-muted); transition: opacity .4s ease; }
+  .win.scene .sc-tree .who { color: var(--w-fg); font-weight: 500; }
+  .win.scene .sc-tree .arr { color: var(--w-dim); }
+  .win.scene .chip { height: 30px; display: inline-flex; align-items: center; gap: 7px; padding: 0 10px; border-radius: var(--r-8); background: var(--w-raised); border: 1px solid var(--w-border); color: var(--w-fg); white-space: nowrap; }
+  .win.scene .chip b { font: 500 11.5px var(--mono); color: var(--w-muted); }
+  .win.scene .chip i { font-style: normal; color: var(--w-dim); }
+  .win.scene .chip .st { display: inline-flex; width: 12px; justify-content: center; }
+  .win.scene .kids { display: flex; align-items: center; gap: 8px; }
+  .win.scene .chip.kid { animation: kidin .45s var(--ease-out); position: relative; margin-left: 18px; }
+  .win.scene .chip.kid::before { content: ""; position: absolute; left: -18px; top: 50%; width: 12px; border-top: 1px dashed #3a3d44; }
+  @keyframes kidin { from { opacity: 0; transform: translateX(-10px); } }
+  .win.scene .sc-body { flex: 1; min-height: 0; display: flex; gap: 8px; padding: 8px; transition: opacity .4s ease; }
+  .win.scene .pane.lead { flex: 1 1 100%; transition: flex-basis .6s var(--ease-out); }
+  .win.scene .pane.lead.narrow { flex-basis: 58%; }
+  .win.scene .sc-col { flex: 0 0 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; overflow: hidden; transition: flex-basis .6s var(--ease-out); }
+  .win.scene .sc-col.open { flex-basis: 42%; }
+  .win.scene .pane.kid { flex: 1; min-height: 0; animation: panein .5s var(--ease-out); }
+  .win.scene .pane.kid-t { order: 2; flex: 0 0 34%; }
+  .win.scene .pane.kid-r { order: 1; }
+  @keyframes panein { from { opacity: 0; transform: translateX(24px); } }
+  .win.scene .phead .cwd { font-family: var(--mono); font-size: 11px; }
+  .win.scene .banner { gap: 14px; margin: 4px 0 6px; }
+  .win.scene .box { display: inline-block; border: 1px solid var(--w-rule); border-radius: var(--r-6); padding: 3px 12px; margin-bottom: 2px; }
+  .win.scene .note { position: relative; box-shadow: inset 2px 0 var(--w-blocked); }
+  .win.scene .note .tag { color: var(--w-blocked); }
+  .win.scene .note.fresh { animation: notein 1.6s ease; }
+  @keyframes notein { from { background: var(--note-flash); } to { background: var(--w-ubg); } }
+  .win.scene .sc-msg { position: absolute; left: 0; top: 0; z-index: 5; padding: 6px 12px; border-radius: var(--r-pill); background: #2a2116; border: 1px solid var(--w-blocked); color: var(--w-blocked); font-size: 13px; white-space: nowrap; box-shadow: var(--shadow-msg); pointer-events: none; }
+  .win.scene .sc-msg.go { transition: transform .85s var(--ease-fly); }
+  .win.scene .sc-msg .mono { font-family: var(--mono); }
+  .win.scene .prompt { width: 16px; height: 16px; flex: none; display: inline-grid; place-items: center; border-radius: var(--r-4); background: #1f3a2a; color: #6fdc9a; font: 700 8.5px var(--mono); }
+  .win.scene.fade .sc-tree, .win.scene.fade .sc-body { opacity: 0; }
+  .win.scene .sc-replay { height: 28px; padding: 0 11px; border-radius: var(--r-7); border: 1px solid var(--w-border); background: var(--w-raised); color: var(--w-muted); font: 12.5px var(--font); cursor: pointer; }
+  .win.scene .sc-replay:hover { color: var(--w-fg); background: #34363a; }
+
+  /* ============================ Doc：README 长文 + 粘性目录 ============================ */
+  .doc { display: grid; grid-template-columns: 220px minmax(0, 760px); gap: 96px; padding: 110px 0 40px; }
+  .toc { position: sticky; top: 48px; align-self: start; font-size: 14px; }
+  .toc .file { font: 12px var(--mono); color: var(--dim); padding-bottom: 14px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .toc a { display: flex; gap: 12px; padding: 7px 0; color: var(--dim); transition: color .2s; }
+  .toc a span { font: 12px/20px var(--mono); color: var(--toc-num); transition: color .2s; }
+  .toc a:hover { color: var(--mute); }
+  .toc a.on { color: var(--fg); }
+  .toc a.on span { color: var(--amber); }
+  .md section { padding: 0 0 120px; scroll-margin-top: 48px; }
+  .md h2 { font-weight: 560; font-size: 34px; line-height: 1.1; letter-spacing: -.025em; margin-bottom: 22px; }
+  .md h2 i { font: 400 24px var(--mono); font-style: normal; color: var(--toc-num); margin-right: 12px; vertical-align: 3px; }
+  .md h3 { font-weight: 560; font-size: 20px; letter-spacing: -.015em; margin: 48px 0 14px; }
+  .md h3 i { font: 400 15px var(--mono); font-style: normal; color: var(--toc-num); margin-right: 10px; }
+  .md p, .md li { font-size: 17px; line-height: 1.68; color: var(--mute); }
+  .md p + p, .md pre + p { margin-top: 14px; }
+  .md b { color: var(--fg); font-weight: 500; }
+  .md code { font: 14px var(--mono); color: var(--code-fg); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-5); padding: 1px 6px; }
+  .md ul, .md ol { margin: 18px 0 0 22px; display: grid; gap: 8px; }
+  .md li::marker { color: var(--marker); font-family: var(--mono); font-size: 14px; }
+  .md pre { margin: 26px 0 0; padding: 18px 20px; background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--r-10); font: 13.5px/1.75 var(--mono); color: var(--pre-fg); white-space: pre; overflow-x: auto; }
+  .md pre .d { color: var(--syn-dim); }
+  .md pre .w { color: var(--syn-blue); }
+  .md pre .b { color: var(--syn-amber); }
+  .md pre .g { color: var(--syn-green); }
+  .md pre .o { color: var(--syn-orange); }
+  .md pre .hi { color: var(--white); }
+  .md pre .evs { display: block; min-height: 7em; }
+  .md pre .ev, .md pre .ev-wait { display: block; }
+  .md pre .ev { animation: evin .4s ease; }
+  @keyframes evin { from { opacity: 0; transform: translate(-6px); } }
+  .md .more { color: var(--fg); border-bottom: 1px solid var(--link-line); }
+  .md .more:hover { border-color: var(--fg); }
+  .md details { border-top: 1px solid var(--line); }
+  .md details:last-of-type { border-bottom: 1px solid var(--line); }
+  .md summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-size: 17px; font-weight: 500; color: var(--fg); }
+  .md summary::-webkit-details-marker { display: none; }
+  .md summary::after { content: "+"; font: 400 20px var(--mono); color: var(--dim); transition: transform .2s; }
+  .md details[open] summary::after { transform: rotate(45deg); }
+  .md details p { padding: 0 0 20px; margin: 0; }
+  .md details ul { margin: -8px 0 22px 22px; }
+  .md details a { color: var(--fg); border-bottom: 1px solid var(--link-line); }
+  .crop { margin: 30px 0 0; border-radius: var(--r-12); overflow: hidden; pointer-events: none; box-shadow: var(--shadow-crop); background: var(--surface-1); }
+  .crop.narrow { max-width: 380px; }
+  .crop .c-head { height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--mute); }
+  .crop .c-list { padding: 10px 8px 14px; display: grid; gap: 2px; }
+  .crop .c-row { height: 30px; display: flex; align-items: center; gap: 9px; padding: 0 8px; border-radius: var(--r-8); font-size: 12.5px; color: var(--mute); }
+  .crop .c-row.on { background: var(--surface-3); color: var(--fg); }
+  .crop .c-row .av { width: 18px; height: 18px; border-radius: var(--r-5); display: grid; place-items: center; font-size: 10.5px; font-weight: 700; color: var(--white); background: var(--syn-blue); flex: none; }
+  .crop .c-row .av.b { background: var(--syn-amber); }
+  .crop .c-row .av.c { background: var(--syn-green); }
+  .crop .c-row .t { margin-left: auto; font: 11px var(--mono); color: var(--dim); }
+  .crop .c-sec { padding: 12px 16px 6px; font-size: 11.5px; color: var(--dim); }
+
+  /* ============================ 组件库展示区 ============================ */
+  .kit { padding: 110px 0 40px; border-bottom: 1px solid var(--line); }
+  .kit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .kit-cell { display: flex; flex-direction: column; gap: 14px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .kit-cell h3 { font-weight: 500; font-size: 16px; }
+  .kit-cell .spec { font: 12px var(--mono); color: var(--dim); }
+  .kit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .kit-card { border: 1px solid var(--line); border-radius: var(--r-12); background: var(--surface-1); padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .kit-card b { font-weight: 500; font-size: 15px; }
+  .kit-card span { font-size: 14px; line-height: 1.55; color: var(--mute); }
+  .kit-card .foot-line { display: flex; align-items: center; gap: 8px; font: 12px var(--mono); color: var(--dim); }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 13px; color: var(--mute); }
+  .input { height: 40px; padding: 0 14px; background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--r-10); color: var(--fg); font: 13px var(--mono); outline: none; transition: border-color .15s ease; }
+  .input::placeholder { color: var(--dim); }
+  .input:focus-visible { border-color: var(--border-strong); outline: 2px solid var(--white); outline-offset: 2px; }
+  .input.err { border-color: var(--syn-orange); }
+  .field .msg { font-size: 12.5px; color: var(--syn-orange); }
+  .tag { height: 24px; padding: 0 8px; display: inline-flex; align-items: center; border-radius: var(--r-6); border: 1px solid var(--line); font-size: 13px; color: var(--mute); }
+  .tag.mono { font: 12px var(--mono); }
+  .status-badge { height: 18px; padding: 0 6px; display: inline-flex; align-items: center; border-radius: var(--r-5); background: var(--badge-bg); color: var(--syn-amber); font-size: 10.5px; font-weight: 600; }
+  .chip { height: 30px; padding: 0 10px; display: inline-flex; align-items: center; gap: 7px; border-radius: var(--r-8); background: var(--surface-3); border: 1px solid var(--line); font-size: 12.5px; color: var(--fg); }
+  .chip b { font: 500 11.5px var(--mono); color: var(--mute); }
+  .dots { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mute); }
+  .dots u { width: 8px; height: 8px; border-radius: 50%; background: var(--syn-blue); }
+  .dots u.b { background: var(--syn-amber); }
+  .dots u.c { background: var(--syn-green); }
+  .dots u.d { background: none; box-shadow: inset 0 0 0 1.5px var(--dim); }
+
+  /* ============================ 结尾 CTA + 安装框 ============================ */
+  .end { position: relative; padding: 110px 0 120px; border-top: 1px solid var(--line); overflow: hidden; }
+  .end .ram { position: absolute; right: 20px; top: 60px; width: 340px; color: var(--watermark); pointer-events: none; }
+  .end h2 { font-weight: 560; font-size: clamp(44px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -.035em; }
+  .end h2 span { color: var(--mute); }
+  .get { margin-top: 34px; max-width: 700px; }
+  .native { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 14px; }
+  .native .pill { height: 46px; padding: 0 24px; font-size: 16px; }
+  .native .or { font-size: 14px; color: var(--dim); }
+  .box { border: 1px solid var(--line); border-radius: var(--r-12); background: var(--surface-1); overflow: hidden; }
+  .box .tabs { display: flex; gap: 2px; padding: 6px; border-bottom: 1px solid var(--line); }
+  .box .tabs button { height: 28px; padding: 0 12px; border: none; border-radius: var(--r-7); background: none; color: var(--dim); font: 13px var(--font); cursor: pointer; }
+  .box .tabs button:hover { color: var(--fg); }
+  .box .tabs button.on { background: var(--surface-3); color: var(--fg); }
+  .box .line { display: flex; align-items: center; gap: 14px; padding: 14px 14px 14px 18px; }
+  .box .line code { flex: 1; min-width: 0; font-size: 13px; color: var(--code-fg); white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .box .line code span { color: var(--dim); }
+  .copy { flex: none; height: 30px; padding: 0 12px; border-radius: var(--r-7); border: 1px solid var(--border-strong); background: var(--surface-3); color: var(--fg); font: 13px var(--font); cursor: pointer; }
+  .compact .box { border: none; background: none; overflow: visible; }
+  .compact .box .tabs { padding: 0 0 10px; border: none; }
+  .compact .box .tabs button { height: 26px; padding: 0 10px; border: 1px solid transparent; }
+  .compact .box .tabs button.on { background: none; border-color: var(--border-strong); }
+  .compact .box .line { border: 1px solid var(--line); border-radius: var(--r-12); background: var(--surface-1); }
+  .under { margin-top: 12px; display: grid; gap: 8px; font-size: 13.5px; line-height: 1.5; color: var(--dim); }
+  .under a { color: var(--mute); border-bottom: 1px solid var(--link-line); }
+  .under a:hover { color: var(--fg); border-color: var(--mute); }
+
+  /* ============================ 页脚 ============================ */
+  .foot { margin-top: 120px; padding: 56px 0 64px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 40px; font-size: 14px; }
+  .foot .me { display: flex; flex-direction: column; gap: 14px; color: var(--dim); }
+  .foot .me .mark { width: 32px; height: 32px; border-radius: var(--r-8); background: var(--surface-3); box-shadow: 0 0 0 1px var(--ring-strong); display: grid; place-items: center; }
+  .foot .me .mark i { width: 12px; height: 12px; border-radius: 50%; background: var(--fg); box-shadow: 7px -7px 0 -2px var(--amber); transform: translate(-2px, 2px); }
+  .foot .me b { color: var(--fg); font-weight: 500; }
+  .foot h4 { font-size: 13px; font-weight: 500; color: var(--fg); margin-bottom: 14px; }
+  .foot ul { list-style: none; display: grid; gap: 10px; color: var(--dim); }
+  .foot ul a:hover { color: var(--fg); }
+  .foot .legal { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; color: var(--dim); }
+
+  /* ============================ 灯箱 ============================ */
+  .lightbox { position: fixed; inset: 0; z-index: 50; background: var(--overlay); backdrop-filter: blur(10px); display: none; place-items: center; border: 0; color: var(--fg); width: 100%; max-width: none; height: 100%; max-height: none; padding: 0; }
+  .lightbox[open] { display: grid; }
+  .lightbox::backdrop { background: transparent; }
+  .lightbox figure { width: min(1400px, 88vw); }
+  .lightbox .mini-wrap { position: relative; aspect-ratio: 16 / 10; border-radius: var(--r-12); box-shadow: var(--shadow-lightbox); overflow: hidden; background: #000; }
+  .lightbox figcaption { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 18px; font-size: 15px; color: var(--mute); }
+  .lightbox figcaption b { color: var(--fg); font-weight: 500; }
+  .lightbox figcaption .grow { flex: 1; }
+  .lightbox figcaption a { color: var(--fg); border-bottom: 1px solid var(--link-line); }
+  .lightbox .arr { position: fixed; top: 50%; width: 56px; height: 56px; border-radius: 50%; border: none; background: var(--arrow-bg); color: var(--white); font-size: 22px; cursor: pointer; box-shadow: var(--shadow-arrow); z-index: 2; }
+  .lightbox .arr.l { left: 3vw; }
+  .lightbox .arr.r { right: 3vw; }
+  .lightbox .x { position: fixed; top: 24px; right: 28px; background: none; border: none; color: var(--mute); font-size: 15px; cursor: pointer; }
+
+  /* ============================ 响应式 ============================ */
+  @media (min-width: 1441px) {
+    .shade { background: linear-gradient(90deg, var(--bg) 0, rgb(var(--bg-rgb) / .95) calc(var(--copy-left) + 327px), rgb(var(--bg-rgb) / .35) calc(var(--copy-left) + 586px), rgb(var(--bg-rgb) / 0) calc(var(--copy-left) + 759px)), linear-gradient(180deg, var(--bg) 0, var(--bg) 132px, rgb(var(--bg-rgb) / 0) 260px, rgb(var(--bg-rgb) / 0) 80%, var(--bg) 100%); }
+  }
+  @media (max-width: 1024px) {
+    .wrap { padding: 0 24px; }
+    .doc { gap: 48px; }
+    .herd-head { gap: 32px; }
+    .kit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-copy { max-width: 520px; }
+  }
+  @media (max-width: 960px) {
+    .herd-head, .herd-notes, .kit-grid { grid-template-columns: minmax(0, 1fr); }
+    .doc { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .toc { display: none; }
+    .crop.narrow { max-width: none; }
+    .any-shots { gap: 16px; }
+  }
+  @media (max-width: 860px) {
+    .nav .links, .nav .right .tui { display: none; }
+    .foot { grid-template-columns: 1fr 1fr; }
+    .hero { height: max(900px, calc(100svh - 72px)); min-height: 0; margin-top: 0; }
+    .hero-copy { top: 0; left: 0; transform: none; max-width: none; padding: 54px 24px 0; }
+    .hero h1 { font-size: clamp(48px, 9vw, 72px); }
+    .hero .sub { font-size: 17px; }
+    .hero .cta { flex-wrap: wrap; }
+    .stats { margin-top: 30px; gap: 28px; }
+    .stats b { font-size: 28px; }
+    .wall-desktop { display: none; }
+    .wall-mobile { display: flex; inset: 260px -70px -120px; gap: 12px; transform: none; --wall-gap: 12px; --wall-half-gap: 6px; }
+    .wall-mobile .col { min-width: 0; align-self: flex-start; }
+    .wall-mobile .tile { border-radius: var(--r-7); box-shadow: 0 0 0 1px var(--ring); touch-action: pan-y; }
+    .shade { background: linear-gradient(180deg, var(--bg) 0, var(--bg) 240px, rgb(var(--bg-rgb) / .94) 400px, rgb(var(--bg-rgb) / .8) 540px, rgb(var(--bg-rgb) / .08) 680px, var(--bg) 100%); }
+    .hint { right: 24px; bottom: 18px; }
+    .mods-note { padding-top: 22px; font-size: 14px; }
+    .remake { padding-top: 64px; }
+    .look-picker { justify-content: flex-start; margin-top: 26px; }
+    .look-picker > span { flex-basis: 100%; margin-bottom: 8px; }
+    .ask { width: 94%; padding: 10px; gap: 7px; font-size: 11px; }
+    .lightbox figure { width: 96vw; }
+    .lightbox .arr { top: auto; bottom: 24px; width: 44px; height: 44px; }
+  }
+  @media (max-width: 768px) {
+    .hero h1 { font-size: clamp(40px, 9vw, 60px); }
+    .stats { gap: 20px; }
+    .stats a { min-width: 72px; }
+    .herd { padding: 72px 0 32px; }
+    .doc { padding: 72px 0 32px; }
+    .kit { padding: 72px 0 32px; }
+    .end { padding: 72px 0 88px; }
+    .foot { margin-top: 72px; padding: 40px 0 48px; }
+    .md section { padding-bottom: 72px; }
+    .any-shots { flex-direction: column; }
+    .device.phone, .device.wide { width: min(320px, 100%); }
+    .native .pill { width: 100%; justify-content: center; }
+    .box .line { padding: 12px; gap: 10px; }
+  }
+
+  /* ============================ 动效降级 ============================ */
+  @media (prefers-reduced-motion: reduce) {
+    .col, .col.down { animation: none; }
+    .tile, .ask, .stats a, .stats b, .stats span, .win, .look-frame { transition: none; }
+    .stats a:is(:hover, :focus-visible) { transform: none; }
+    .win .caret.blink, .win .spin, .win .shim { animation: none; }
+    .win.scene .chip.kid, .win.scene .pane.kid, .win.scene .note.fresh, .md pre .ev { animation: none; }
+    .win.scene .pane.lead, .win.scene .sc-col, .win.scene .sc-tree, .win.scene .sc-body, .win.scene .sc-msg.go { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============================ 导航 ============================ -->
+  <nav class="nav">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i></span>Demo App</a>
+    <div class="links">
+      <a class="on" href="#top">App</a>
+      <a href="#anywhere">Mobile</a>
+      <a href="#scene">Core</a>
+      <a href="#remake">Showcase</a>
+      <a href="#doc">Docs</a>
+      <a href="#faq">Blog</a>
+    </div>
+    <div class="right">
+      <a class="tui" href="#end">Demo CLI ↗</a>
+      <a href="#doc">Source</a>
+      <a class="pill" href="#end">Download</a>
+    </div>
+  </nav>
+
+  <!-- ============================ Hero ============================ -->
+  <header class="hero" id="top">
+    <div class="wall wall-desktop" id="wall"></div>
+    <div class="wall wall-mobile" id="wall-mobile"></div>
+    <div class="shade"></div>
+    <div class="hero-copy">
+      <h1>Every session<br><span>shapes itself.</span></h1>
+      <p class="sub">A desktop app that runs your coding agents for you. Ask for a change and the window rebuilds around it — <b>every panel is yours to reshape</b>. Close the window and the work keeps going.</p>
+      <div class="cta">
+        <a class="pill" href="#end">Download the app</a>
+        <a class="ghost" href="#remake">See what people built <span class="arrow">→</span></a>
+      </div>
+      <p class="platforms">Runs on macOS, Windows and Linux — <a href="#anywhere">plus a phone companion <span class="arrow">→</span></a></p>
+      <div class="stats">
+        <a href="#remake"><b id="count-layouts" data-built="1284" data-live="1310">1284</b><span>layouts</span></a>
+        <a href="#remake"><b id="count-plugins" data-built="3912" data-live="3960">3912</b><span>plugins</span></a>
+        <a href="#remake"><b id="count-builders" data-built="2140" data-live="2178">2140</b><span>builders</span></a>
+      </div>
+    </div>
+    <p class="hint">Pick a window to inspect ↗</p>
+  </header>
+
+  <p class="mods-note">Beyond looks: <a href="#doc"><span id="feature-count">3912</span> plugins add whole features <span class="arrow">→</span></a></p>
+
+  <!-- ============================ Remake：指令气泡 + 换肤 ============================ -->
+  <section class="remake" id="remake">
+    <h2 id="remake-title">Describe it once.<br><span>The window rebuilds.</span></h2>
+    <div class="look-picker" id="try">
+      <span>Tell the agent how the app should look. Pick a prompt:</span>
+      <button class="seg on" type="button" data-look="default" aria-pressed="true">Default <kbd>1</kbd></button>
+      <button class="seg" type="button" data-look="terminals" aria-pressed="false">Terminals <kbd>2</kbd></button>
+      <button class="seg" type="button" data-look="editor" aria-pressed="false">Editor <kbd>3</kbd></button>
+      <button class="seg" type="button" data-look="board" aria-pressed="false">Board <kbd>4</kbd></button>
+      <button class="seg" type="button" data-look="retro" aria-pressed="false">Retro <kbd>5</kbd></button>
+    </div>
+    <div class="look-window">
+      <div class="look-glow"></div>
+      <div class="ask" id="ask"><span class="p">❯</span><span class="txt"></span></div>
+      <div class="look-frame"><div class="win-fit" id="live"></div></div>
+    </div>
+  </section>
+
+  <!-- ============================ Anywhere ============================ -->
+  <section class="herd anywhere" id="anywhere">
+    <div class="herd-head">
+      <h2>Your agents,<br><span>on every screen.</span></h2>
+      <p>The agents run on your own machines. Watch them from the desktop app, or from a phone on the couch or on the train — the app connects over SSH, and a mesh VPN works too.</p>
+    </div>
+    <figure class="any-shots">
+      <div class="device phone" aria-hidden="true">
+        <div class="d-bar"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="d-body">
+          <div class="d-title">Inbox</div>
+          <div class="d-search"></div>
+          <div class="d-row"><u class="b"></u><b></b><em>now</em></div>
+          <div class="d-row"><u></u><b></b><em>2s</em></div>
+          <div class="d-row"><u class="c"></u><b></b><em>9m</em></div>
+          <div class="d-row"><u></u><b></b><em>12m</em></div>
+        </div>
+      </div>
+      <div class="device phone" aria-hidden="true">
+        <div class="d-bar"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="d-body">
+          <div class="d-title">Retry policy</div>
+          <div class="d-code">
+            <p><i class="l1" style="width:38%"></i><i style="width:22%"></i></p>
+            <p><i style="width:26%"></i><i class="l2" style="width:30%"></i></p>
+            <p><i class="l3" style="width:44%"></i></p>
+            <p><i style="width:18%"></i><i class="l4" style="width:28%"></i></p>
+            <p><i class="l1" style="width:32%"></i><i style="width:16%"></i></p>
+            <p><i style="width:40%"></i></p>
+            <p><i class="l2" style="width:24%"></i><i style="width:20%"></i></p>
+            <p><i class="l3" style="width:36%"></i></p>
+          </div>
+        </div>
+      </div>
+      <div class="device wide" aria-hidden="true">
+        <div class="d-bar"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="d-body">
+          <div class="d-title">Split view</div>
+          <div class="d-code">
+            <p><i class="l1" style="width:22%"></i><i style="width:34%"></i><i class="l2" style="width:12%"></i></p>
+            <p><i style="width:30%"></i><i class="l3" style="width:26%"></i></p>
+            <p><i class="l4" style="width:18%"></i><i style="width:42%"></i></p>
+            <p><i style="width:26%"></i><i class="l1" style="width:20%"></i><i style="width:14%"></i></p>
+            <p><i class="l3" style="width:38%"></i></p>
+            <p><i style="width:16%"></i><i class="l2" style="width:30%"></i></p>
+            <p><i class="l1" style="width:28%"></i><i style="width:24%"></i></p>
+            <p><i style="width:34%"></i><i class="l4" style="width:16%"></i></p>
+          </div>
+        </div>
+      </div>
+    </figure>
+    <div class="herd-notes">
+      <div>
+        <b>Every machine</b>
+        <span>Point the app at a server, a VM or a cloud sandbox; its agents appear in the same list and keep working while your laptop is asleep.</span>
+      </div>
+      <div>
+        <b>Your phone</b>
+        <span>The same inbox, the same terminals: read what needs you, then answer by typing, pasting a screenshot or talking. <a href="#end">Details →</a></span>
+      </div>
+      <div>
+        <b>Nothing in between</b>
+        <span>The phone talks straight to your machines. There is no account to create, and no terminal traffic passes through anyone else.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Scene：代理协作剧场 ============================ -->
+  <section class="herd" id="scene">
+    <div class="herd-head">
+      <h2>Your agent<br><span>delegates and hears back.</span></h2>
+      <p>Hand a review or a test run to a second agent and keep working. When the helper finishes, its report lands in the first agent's input, so nothing gets copied between windows.</p>
+    </div>
+    <div class="herd-scene"><div class="win-fit" id="scene-fit"></div></div>
+    <div class="herd-notes">
+      <div>
+        <b>Start a helper</b>
+        <code>demo run --bg reviewer "review the diff, then demo send t1"</code>
+        <span>Any agent can launch another — a reviewer, a test script, anything — and say where the result should go.</span>
+      </div>
+      <div>
+        <b>Steer it mid-run</b>
+        <code>demo send t3 "take another look"</code>
+        <span>While a helper is working you can change its task or answer its questions.</span>
+      </div>
+      <div>
+        <b>Results come back</b>
+        <code>&lt;msg from="t3 reviewer"&gt;</code>
+        <span>Reports, exit codes and requests for help land in the agent that started the job. You only read the outcome.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Doc：README 长文 ============================ -->
+  <div class="doc" id="doc">
+    <aside class="toc" aria-label="On this page">
+      <div class="file">README.md</div>
+      <a href="#needs-you" class="on"><span>01</span>See what is waiting</a>
+      <a href="#running"><span>02</span>Quit the window, keep the work</a>
+      <a href="#machines"><span>03</span>All machines in one list</a>
+      <a href="#change"><span>04</span>Rewrite any part of it</a>
+      <a href="#agents"><span>05</span>Bring any agent</a>
+      <a href="#faq"><span>06</span>Questions</a>
+    </aside>
+    <article class="md">
+      <section id="needs-you">
+        <h2><i>##</i>See what is waiting</h2>
+        <p>Every agent reports whether it is working, finished or waiting on you. The list and the tab both show it, so you can ignore the rest.</p>
+        <p>One <b>space</b> per repo, one <b>tab</b> per task.</p>
+        <figure class="crop narrow">
+          <div class="c-head">Agents</div>
+          <div class="c-list">
+            <div class="c-sec">website</div>
+            <div class="c-row on"><span class="av b">W</span>landing page<span class="t">&lt;1m</span></div>
+            <div class="c-row"><span class="av">W</span>landing page<span class="t">&lt;1m</span></div>
+            <div class="c-row"><span class="av">W</span>meta tags<span class="t">4m</span></div>
+            <div class="c-row"><span class="av">W</span>docs pass<span class="t">9m</span></div>
+            <div class="c-row"><span class="av b">W</span>nav labels<span class="t">&lt;1m</span></div>
+            <div class="c-sec">core</div>
+            <div class="c-row"><span class="av">W</span>doc comments<span class="t">6m</span></div>
+            <div class="c-row"><span class="av c">P</span>readme<span class="t">12m</span></div>
+          </div>
+        </figure>
+      </section>
+
+      <section id="running">
+        <h2><i>##</i>Quit the window, keep the work</h2>
+        <p>The agents live in <b>demo-core</b>, a small server on your machine. Close the app, update it or let it crash — every terminal is still exactly where you left it.</p>
+        <pre id="term-events"><span class="d">~</span> <span class="hi">quit demo</span>
+<span class="d">~</span> <span class="hi">demo ls</span>
+<span class="d">ID          AGENT         WHERE                       STATUS</span>
+t1          Demo Agent    website / landing page       <span class="w">working</span>
+t2          Demo Agent    website / landing page       <span class="g">done</span>
+t3          Demo Agent    website / meta tags         <span class="w">working</span>
+t4          Reviewer      website / docs pass         <span class="d">idle</span>
+t5          Demo Agent    website / nav labels        <span class="b">needs you</span>
+
+<span class="d">~</span> <span class="hi">demo events</span>
+<span class="evs"><span class="d ev-wait">no changes yet…</span></span></pre>
+        <p><a class="more" href="#end">Read the demo-core notes →</a></p>
+      </section>
+
+      <section id="machines">
+        <h2><i>##</i>All machines in one list</h2>
+        <p>Any machine you can reach over SSH works: a server, a VM, a cloud sandbox. Its spaces and agents appear under its name, and starting an agent there feels the same as starting one locally.</p>
+        <figure class="crop narrow">
+          <div class="c-head">Spaces <span style="margin-left:auto">+</span></div>
+          <div class="c-list">
+            <div class="c-sec">This computer</div>
+            <div class="c-row on"><span class="av">W</span>website<span class="t">main •</span></div>
+            <div class="c-row"><span class="av b">C</span>core<span class="t">master •</span></div>
+            <div class="c-row"><span class="av">D</span>docs<span class="t">main •</span></div>
+            <div class="c-sec">vps/eu-1</div>
+            <div class="c-row"><span class="av">S</span>api-server<span class="t">main •</span></div>
+          </div>
+        </figure>
+      </section>
+
+      <section id="change">
+        <h2><i>##</i>Rewrite any part of it</h2>
+        <p>Panels are ordinary files. Ask for a new <code>space</code> or <code>tab</code> and the agent edits the layout; the window rebuilds around the change.</p>
+        <pre><span class="hi">❯</span> <span class="d">make the sidebar show only agents that need me</span>
+
+<span class="d">●</span> <span class="hi">Update</span>(src/panels/Sidebar.tsx)
+  <span class="g">+</span> filter(spaces, s =&gt; s.needsYou)
+  <span class="g">+</span> sort(by =&gt; by.updatedAt, "desc")
+<span class="d">●</span> <span class="hi">Update</span>(src/panels/Sidebar.css)
+  <span class="g">+</span> .row.dim { opacity: .55 }</pre>
+        <p>Layouts are plain files, so you can version them, share them or drop them.</p>
+      </section>
+
+      <section id="agents">
+        <h2><i>##</i>Bring any agent</h2>
+        <p>If a program can read a prompt and write to a terminal, it can be an agent here: your own CLI, a shell script, a test runner. <b>Nothing is bundled</b> — the app runs whatever you point it at.</p>
+        <pre><span class="d">$</span> <span class="hi">demo run --bg --name tests npm test</span>
+<span class="d">{"address":"t2","name":"tests","state":"live"}</span></pre>
+      </section>
+
+      <section id="faq">
+        <h2><i>##</i>Questions</h2>
+        <details>
+          <summary>What is this app?</summary>
+          <p>A desktop app that runs coding agents for you, and that your agents can reshape: panels, tabs and the sidebar are all editable.</p>
+        </details>
+        <details>
+          <summary>Which agents can it run?</summary>
+          <p>Any of them. If it runs in a terminal and reads a prompt, it can sit in a tab.</p>
+        </details>
+        <details>
+          <summary>What happens if the app quits or crashes?</summary>
+          <p>The agents keep running in the small server on your machine. The window is only a view of that server.</p>
+        </details>
+        <details>
+          <summary>Which platforms are supported?</summary>
+          <p>macOS, Windows and Linux on the desktop, plus a phone companion that talks to the same machines.</p>
+        </details>
+        <details>
+          <summary>What does it cost?</summary>
+          <p>Nothing. It is open source, and you can read every line of the layout you are using.</p>
+        </details>
+      </section>
+    </article>
+  </div>
+
+  <!-- ============================ 组件库展示区 ============================ -->
+  <section class="kit" id="kit">
+    <div class="herd-head">
+      <h2>Component kit.<br><span>Everything above, tokenised.</span></h2>
+      <p>Buttons, inputs, badges and cards all read from the same eight tokens. Change a token in <code>:root</code> and the whole page follows — no component carries its own colour.</p>
+    </div>
+    <div class="kit-grid">
+      <div class="kit-cell">
+        <h3>Buttons</h3>
+        <span class="spec">pill · ghost · seg · disabled</span>
+        <div class="kit-row">
+          <button class="pill" type="button">Primary</button>
+          <a class="ghost" href="#kit">Ghost <span class="arrow">→</span></a>
+          <button class="seg" type="button">Outline</button>
+          <button class="seg on" type="button">Selected</button>
+          <button class="pill" type="button" disabled>Disabled</button>
+        </div>
+      </div>
+      <div class="kit-cell">
+        <h3>Inputs</h3>
+        <span class="spec">1px line · 10px radius · white focus ring</span>
+        <div class="field">
+          <label for="f1">Command</label>
+          <input class="input" id="f1" type="text" placeholder="demo run --bg tests npm test" />
+        </div>
+        <div class="field">
+          <label for="f2">With an error</label>
+          <input class="input err" id="f2" type="text" value="demo run --bg" aria-invalid="true" />
+          <span class="msg">A name is required after --bg.</span>
+        </div>
+      </div>
+      <div class="kit-cell">
+        <h3>Badges &amp; tags</h3>
+        <span class="spec">status · chip · tag · dots</span>
+        <div class="kit-row">
+          <span class="status-badge">needs you</span>
+          <span class="chip"><b>t1</b> Demo Agent <i style="font-style:normal;color:var(--dim)">lead</i></span>
+          <span class="tag">layout</span>
+          <span class="tag mono">--bg</span>
+        </div>
+        <div class="kit-row">
+          <span class="dots"><u></u>working</span>
+          <span class="dots"><u class="b"></u>needs you</span>
+          <span class="dots"><u class="c"></u>done</span>
+          <span class="dots"><u class="d"></u>idle</span>
+        </div>
+      </div>
+      <div class="kit-cell">
+        <h3>Cards</h3>
+        <span class="spec">hairline top · 12px radius · ring shadow</span>
+        <div class="kit-card">
+          <b>Every machine</b>
+          <span>Add your server, a VM or a cloud sandbox. Its agents join the same sidebar.</span>
+          <span class="foot-line"><span class="status-badge">needs you</span> 3 agents</span>
+        </div>
+      </div>
+      <div class="kit-cell">
+        <h3>Code &amp; terminal</h3>
+        <span class="spec">13.5px mono · 10px radius · syntax tokens</span>
+        <div class="kit-card">
+          <span class="mono" style="font-size:13px;color:var(--pre-fg)"><span class="d" style="color:var(--syn-dim)">~</span> demo ls<br><span style="color:var(--syn-blue)">t1</span> working · <span style="color:var(--syn-amber)">t5</span> needs you · <span style="color:var(--syn-green)">t2</span> done</span>
+        </div>
+      </div>
+      <div class="kit-cell">
+        <h3>Disclosure</h3>
+        <span class="spec">native details · mono plus · 45° rotate</span>
+        <details style="border-top:1px solid var(--line)">
+          <summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-size:17px;font-weight:500;color:var(--fg)">How does a layout load?<span class="mono" style="color:var(--dim);font-size:20px;transition:transform .2s">+</span></summary>
+          <p style="padding:0 0 20px;font-size:17px;line-height:1.68;color:var(--mute)">Layouts are plain files. The app reads them on start, and the agent rewrites them when you ask.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 结尾 CTA ============================ -->
+  <section class="end" id="end">
+    <svg class="ram" viewBox="0 0 100 100" aria-hidden="true" fill="currentColor"><path d="M12 78c0-26 16-46 38-46 16 0 28 9 28 22 0 12-9 19-20 19-9 0-15-5-15-12 0-6 4-10 10-10 5 0 8 3 8 7 0 3-2 5-5 5 2 4 7 6 12 6 8 0 14-6 14-15 0-10-8-17-20-17-18 0-31 16-31 41z"/></svg>
+    <h2>Every session<br><span>shapes itself.</span></h2>
+    <div class="get">
+      <div class="install compact">
+        <div class="native">
+          <a class="pill" href="#end">Download for desktop</a>
+          <span class="or">or install from a terminal</span>
+        </div>
+        <div class="box" data-install>
+          <div class="tabs">
+            <button type="button" data-os="unix" class="on">macOS · Linux</button>
+            <button type="button" data-os="windows">Windows</button>
+          </div>
+          <div class="line" data-os="unix"><code><span>$</span> curl -fsSL https://demo.example/install.sh | sh</code><button class="copy" type="button" data-copy="curl -fsSL https://demo.example/install.sh | sh">Copy</button></div>
+          <div class="line" data-os="windows" hidden><code><span>$</span> powershell -c "irm https://demo.example/install.ps1 | iex"</code><button class="copy" type="button" data-copy='powershell -c "irm https://demo.example/install.ps1 | iex"'>Copy</button></div>
+        </div>
+        <div class="under">
+          <p>Run it in a terminal.</p>
+          <p><a href="#doc">Every download, and what the installer does →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 页脚 ============================ -->
+  <footer class="foot">
+    <div class="me">
+      <span class="mark" aria-hidden="true"><i></i></span>
+      <span><b>Demo App</b></span>
+      <span>Built for your agents, and rebuilt by them.</span>
+      <span>Open source · Apache-2.0 license</span>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#end">Download</a></li>
+        <li><a href="#anywhere">Mobile</a></li>
+        <li><a href="#remake">Gallery</a></li>
+        <li><a href="#running">demo-core</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="#doc">Guide</a></li>
+        <li><a href="#faq">Blog</a></li>
+        <li><a href="#end">Demo CLI</a></li>
+        <li><a href="#doc">Privacy</a></li>
+        <li><a href="#doc">Security</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Community</h4>
+      <ul>
+        <li><a href="#doc">Source</a></li>
+        <li><a href="#doc">Forum</a></li>
+        <li><a href="#doc">Feed</a></li>
+        <li><a href="#end">hello@demo.example</a></li>
+      </ul>
+    </div>
+    <div class="legal">测试备案号 00000000000000 · 示例文案与名称均为测试数据</div>
+  </footer>
+</div>
+
+<!-- ============================ 灯箱 ============================ -->
+<dialog class="lightbox" id="lightbox">
+  <button class="x" id="box-close" type="button">Close</button>
+  <button class="arr l" id="box-prev" type="button" aria-label="Previous window">‹</button>
+  <button class="arr r" id="box-next" type="button" aria-label="Next window">›</button>
+  <figure>
+    <div class="mini-wrap" id="box-stage"></div>
+    <figcaption>
+      <b id="box-name">Window</b>
+      <span class="by" id="box-by">by a community builder</span>
+      <span class="grow"></span>
+      <span class="mono" id="box-count">1 / 10</span>
+      <a id="box-get" href="#remake">Open in the gallery →</a>
+    </figcaption>
+  </figure>
+</dialog>
+
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const $ = id => document.getElementById(id);
+
+  /* ============================ 墙面：迷你窗口卡片 ============================ */
+  const PICKS = [
+    { kind: 'm-editor', name: 'Split editor', seed: 11 },
+    { kind: 'm-terminals', name: 'Terminal grid', seed: 23 },
+    { kind: 'm-board', name: 'Board view', seed: 37 },
+    { kind: 'm-retro', name: 'Retro desk', seed: 41 },
+    { kind: 'm-agents', name: 'Agent list', seed: 53 },
+    { kind: 'm-editor', name: 'Diff review', seed: 67 },
+    { kind: 'm-terminals', name: 'Log stream', seed: 71 },
+    { kind: 'm-board', name: 'Sprint board', seed: 83 },
+    { kind: 'm-agents', name: 'Needs you', seed: 97 },
+    { kind: 'm-editor', name: 'Long session', seed: 101 }
+  ];
+
+  function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+
+  function lines(r, rows, wide) {
+    let out = '';
+    for (let i = 0; i < rows; i++) {
+      const n = 1 + Math.floor(r() * 3);
+      let segs = '';
+      for (let k = 0; k < n; k++) {
+        const w = Math.round((wide ? 14 + r() * 34 : 18 + r() * 52));
+        const cls = ['', 'l1', 'l2', 'l3', 'l4', 'l5', 'l6'][Math.floor(r() * 7)];
+        segs += `<i class="${cls}" style="width:${w}%"></i>`;
+      }
+      out += `<p>${segs}</p>`;
+    }
+    return out;
+  }
+
+  function miniHTML(kind, seed) {
+    const r = rng(seed * 7919 + 13);
+    const bar = '<div class="m-bar"><i></i><i></i><i></i><span></span></div>';
+    if (kind === 'm-terminals') {
+      return `<div class="mini-wrap"><div class="mini ${kind}">${bar}<div class="m-body">
+        <div class="m-pane">${lines(r, 9, true)}</div>
+        <div class="m-pane">${lines(r, 9, true)}</div>
+        <div class="m-pane">${lines(r, 9, true)}</div></div></div></div>`;
+    }
+    if (kind === 'm-board') {
+      const col = () => `<div class="m-col"><div class="m-card"></div><div class="m-card b"></div><div class="m-card c"></div><div class="m-card d"></div></div>`;
+      return `<div class="mini-wrap"><div class="mini ${kind}">${bar}<div class="m-body"><div class="m-cols">${col()}${col()}${col()}</div></div></div></div>`;
+    }
+    if (kind === 'm-retro') {
+      return `<div class="mini-wrap"><div class="mini ${kind}">${bar}<div class="m-body">
+        <div class="m-side"><b class="on"></b><b></b><b></b><b></b><b></b></div>
+        <div class="m-pane">${lines(r, 8, true)}</div>
+        <div class="m-pane">${lines(r, 8, true)}</div></div></div></div>`;
+    }
+    if (kind === 'm-agents') {
+      const dot = () => ['<u></u>', '<u class="b"></u>', '<u class="c"></u>', '<u class="d"></u>'][Math.floor(r() * 4)];
+      let rows = '';
+      for (let i = 0; i < 8; i++) rows += `<div class="m-row">${dot()}<b style="width:${Math.round(40 + r() * 50)}%"></b><em></em></div>`;
+      return `<div class="mini-wrap"><div class="mini ${kind}">${bar}<div class="m-body"><div class="m-rows">${rows}</div>
+        <div class="m-pane">${lines(r, 8, false)}</div></div></div></div>`;
+    }
+    let side = '';
+    for (let i = 0; i < 9; i++) side += `<b class="${i === 2 ? 'on' : ''}" style="width:${Math.round(45 + r() * 50)}%"></b>`;
+    return `<div class="mini-wrap"><div class="mini ${kind}">${bar}<div class="m-body">
+      <div class="m-side">${side}</div>
+      <div class="m-pane"><div class="m-head"></div>${lines(r, 8, false)}</div>
+      <div class="m-pane"><div class="m-head"></div>${lines(r, 8, false)}</div></div></div></div>`;
+  }
+
+  const DARK_IDX = [0, 1, 4, 5, 6, 8];
+  function buildWall(el, cols) {
+    let html = '';
+    for (let c = 0; c < cols; c++) {
+      const down = c % 2 === 1;
+      let tiles = '';
+      for (let copy = 0; copy < 2; copy++) {
+        for (let i = 0; i < 6; i++) {
+          const idx = c <= 1 ? DARK_IDX[(c * 2 + i) % DARK_IDX.length] : (c * 2 + i) % PICKS.length;
+          tiles += `<button class="tile" type="button" data-i="${idx}" aria-label="Open ${PICKS[idx].name}">${miniHTML(PICKS[idx].kind, PICKS[idx].seed + c)}</button>`;
+        }
+      }
+      html += `<div class="col${down ? ' down' : ''}" style="--d:${80 + 11 * c}s">${tiles}</div>`;
+    }
+    el.innerHTML = html;
+  }
+  buildWall($('wall'), 5);
+  buildWall($('wall-mobile'), 3);
+
+  /* 触摸暂停（移动端墙面） */
+  const touchCols = new Map();
+  $('wall-mobile').addEventListener('touchstart', e => {
+    for (const t of e.changedTouches) {
+      const col = t.target.closest('.tile')?.closest('.col');
+      if (col) { touchCols.set(t.identifier, col); col.classList.add('touched'); }
+    }
+  }, { passive: true });
+  const release = e => {
+    for (const t of e.changedTouches) {
+      const col = touchCols.get(t.identifier);
+      touchCols.delete(t.identifier);
+      if (col && ![...touchCols.values()].includes(col)) col.classList.remove('touched');
+    }
+  };
+  $('wall-mobile').addEventListener('touchend', release, { passive: true });
+  $('wall-mobile').addEventListener('touchcancel', release, { passive: true });
+  addEventListener('blur', () => { touchCols.forEach(c => c.classList.remove('touched')); touchCols.clear(); });
+
+  /* ============================ 计数：从 60% 缓出到目标值 ============================ */
+  function countUp(el) {
+    const built = Number(el.dataset.built), live = Number(el.dataset.live);
+    let shown = reduced.matches ? built : Math.round(built * 0.6);
+    let frame = 0, goal = built;
+    const to = (target, ms) => {
+      cancelAnimationFrame(frame);
+      goal = target;
+      if (reduced.matches) { el.textContent = shown = target; return; }
+      const from = shown, start = performance.now();
+      const step = now => {
+        const t = Math.min(1, (now - start) / ms);
+        el.textContent = shown = Math.round(from + (target - from) * (1 - Math.pow(1 - t, 3)));
+        if (t < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    };
+    el.textContent = shown;
+    to(built, 1600);
+    return n => { if (n !== goal) to(n, 900); };
+  }
+  const counters = ['count-layouts', 'count-plugins', 'count-builders'].map(id => countUp($(id)));
+  setTimeout(() => {
+    ['count-layouts', 'count-plugins', 'count-builders'].forEach((id, i) => counters[i](Number($(id).dataset.live)));
+    $('feature-count').textContent = $('count-plugins').dataset.live;
+  }, 2600);
+
+  /* ============================ 演示窗口：设计稿尺寸 + scale ============================ */
+  const WIN_W = 1240, WIN_H = 660;
+  function fit(fitEl, win, h) {
+    const k = fitEl.clientWidth / WIN_W;
+    win.style.transform = `scale(${k})`;
+    fitEl.style.height = (h || WIN_H) * k + 'px';
+  }
+
+  function winHTML() {
+    const row = (cls, av, name, git, extra) => `<div class="space row ${cls}"><span class="av ${av}">${name[0].toUpperCase()}</span><span class="nm trunc">${name}</span><span class="git row">${git}</span>${extra || ''}</div>`;
+    return `
+      <div class="side">
+        <div class="brand row"><span class="lights"><i></i><i></i><i></i></span><span class="mark"></span><span>Demo App</span></div>
+        <div class="lists">
+          <div>
+            <div class="shead row"><span>Spaces</span><span>+</span></div>
+            <div class="slist">
+              <div class="mach row">This computer</div>
+              ${row('on', '', 'website', 'main •', '<span class="badge">needs you</span>')}
+              ${row('', 'b', 'core', 'master •')}
+              ${row('', 'c', 'docs', 'main •')}
+              <div class="mach row">vps/eu-1</div>
+              ${row('', 'd', 'api-server', 'main •')}
+            </div>
+          </div>
+          <div class="agents">
+            <div class="ahead row"><span>Agents</span><span>⚙</span></div>
+            <div class="alist">
+              <div class="agent row on"><span class="dot" style="width:7px;height:7px;background:var(--w-blocked)"></span><span class="nm trunc">landing page</span><span class="t">&lt;1m</span></div>
+              <div class="agent row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" class="spin"><circle cx="12" cy="12" r="9.4" stroke-opacity="0.24"/><path d="M12 2.6a9.4 9.4 0 0 1 9.4 9.4"/></svg><span class="nm trunc">meta tags</span><span class="t">4m</span></div>
+              <div class="agent row"><span class="dot" style="width:7px;height:7px;background:var(--w-done)"></span><span class="nm trunc">docs pass</span><span class="t">9m</span></div>
+              <div class="agent row"><span class="dot" style="width:7px;height:7px;box-shadow:inset 0 0 0 1.5px var(--w-idle)"></span><span class="nm trunc">nav labels</span><span class="t">12m</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="foot">
+          <div class="r row">Settings</div>
+          <div class="r row" style="color:var(--w-dim)">Add machine</div>
+        </div>
+      </div>
+      <div class="tree">
+        <div class="h">EXPLORER</div>
+        <div class="vt row on"><span class="ch">▾</span>src</div>
+        <div class="vt row"><span class="ch">▸</span>components</div>
+        <div class="vt row"><span class="ch">▸</span>panels</div>
+        <div class="vt row"><span class="ch">▸</span>styles</div>
+        <div class="vt row"><span class="ch">▾</span>scripts</div>
+        <div class="vt row"><span class="ch">·</span>build.mjs</div>
+        <div class="vt row"><span class="ch">·</span>serve.mjs</div>
+        <div class="vt row"><span class="ch">▸</span>tests</div>
+        <div class="vt row"><span class="ch">·</span>package.json</div>
+        <div class="vt row"><span class="ch">·</span>README.md</div>
+      </div>
+      <div class="main">
+        <div class="tabs row">
+          <div class="tab row on"><span class="dot" style="width:8px;height:8px;background:var(--w-blocked)"></span>landing page<span class="x">×</span></div>
+          <div class="tab row"><span class="dot" style="width:8px;height:8px;background:var(--w-working)"></span>meta tags<span class="x">×</span></div>
+          <div class="tab row"><span class="dot" style="width:8px;height:8px;background:var(--w-done)"></span>docs pass<span class="x">×</span></div>
+          <div class="tab row"><span class="dot" style="width:8px;height:8px;background:var(--w-idle)"></span>nav labels<span class="x">×</span></div>
+        </div>
+        <div class="board">
+          <div class="bd-col"><div class="bd-colh row">Needs you <span class="n">2</span></div>
+            <div class="bd-card b"><div class="bar"></div><div class="in"><div class="top">website · landing page</div><div class="nm">Rename the nav label</div><div class="bot">waiting on you</div></div></div>
+            <div class="bd-card b"><div class="bar"></div><div class="in"><div class="top">website · nav labels</div><div class="nm">Pick a cover image</div><div class="bot">waiting on you</div></div></div>
+          </div>
+          <div class="bd-col"><div class="bd-colh row">Working <span class="n">3</span></div>
+            <div class="bd-card"><div class="bar"></div><div class="in"><div class="top">website · meta tags</div><div class="nm">Regenerate previews</div><div class="bot">4m</div></div></div>
+            <div class="bd-card"><div class="bar"></div><div class="in"><div class="top">core · doc comments</div><div class="nm">Thread the replies</div><div class="bot">6m</div></div></div>
+            <div class="bd-card"><div class="bar"></div><div class="in"><div class="top">vps/eu-1 · api-server</div><div class="nm">Backfill metrics</div><div class="bot">1m</div></div></div>
+          </div>
+          <div class="bd-col"><div class="bd-colh row">Done <span class="n">4</span></div>
+            <div class="bd-card c"><div class="bar"></div><div class="in"><div class="top">website · docs pass</div><div class="nm">Fix the broken links</div><div class="bot">9m ago</div></div></div>
+            <div class="bd-card c"><div class="bar"></div><div class="in"><div class="top">docs · readme</div><div class="nm">Rewrite the intro</div><div class="bot">12m ago</div></div></div>
+          </div>
+        </div>
+        <div class="code">
+          <div class="cl"><span class="n">104</span><span class="cm">// every panel is a file</span></div>
+          <div class="cl"><span class="n">105</span><span><span class="k">export const</span> sidebar = {</span></div>
+          <div class="cl"><span class="n">106</span><span>  <span class="a">space</span>: <span class="s">"website"</span>,</span></div>
+          <div class="cl"><span class="n">107</span><span>  <span class="a">filter</span>: <span class="s">"needs-you"</span>,</span></div>
+          <div class="cl mod"><span class="n">108</span><span>  <span class="a">sort</span>: <span class="s">"updated-desc"</span>,</span></div>
+          <div class="cl"><span class="n">109</span><span>};</span></div>
+          <div class="cl"><span class="n">110</span><span></span></div>
+          <div class="cl"><span class="n">111</span><span><span class="k">export function</span> <span class="c">render</span>(rows) {</span></div>
+          <div class="cl"><span class="n">112</span><span>  <span class="k">return</span> rows.<span class="c">map</span>(row);</span></div>
+          <div class="cl"><span class="n">113</span><span>}</span></div>
+        </div>
+        <div class="body">
+          <div class="pane focus">
+            <div class="phead row"><span class="pn">Demo Agent</span><span class="cwd">~/code/website</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" class="spin"><circle cx="12" cy="12" r="9.4" stroke-opacity="0.24"/><path d="M12 2.6a9.4 9.4 0 0 1 9.4 9.4"/></svg></div>
+            <div class="term">
+              <div class="ln"><span class="d">❯</span> rename the sidebar label to Extensions</div>
+              <div class="gap"></div>
+              <div class="ln"><span class="g">⏺</span> <span class="bold">Update</span>(src/components/SiteLayout.tsx)</div>
+              <div class="ln">  <span class="d">⎿</span>  2 additions, 2 removals</div>
+              <div class="ln del">      <span class="d">118</span> - &lt;a href="/plugins/"&gt;Plugins&lt;/a&gt;</div>
+              <div class="ln add">      <span class="d">118</span> + &lt;a href="/plugins/"&gt;Extensions&lt;/a&gt;</div>
+              <div class="gap"></div>
+              <div class="ln"><span class="o">✻ Working…</span> <span class="d">(12s · esc to interrupt)</span></div>
+              <div class="ccin">
+                <div class="rule"></div>
+                <div class="ln"><span class="d">❯</span> <span class="caret blink"></span></div>
+                <div class="rule"></div>
+                <div class="ln">  <span class="r">⏵⏵ permissions pre-approved</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="pane">
+            <div class="phead row"><span class="pn">Reviewer</span><span class="cwd">~/code/website</span><span class="dot" style="width:8px;height:8px;background:var(--w-idle)"></span></div>
+            <div class="term">
+              <div class="ln"><span class="d">&gt;_</span> <span class="bold">Reviewer</span> <span class="d">(v0.9.0)</span></div>
+              <div class="ln"><span class="d">model:</span> demo-model low</div>
+              <div class="gap"></div>
+              <div class="ln"><span class="d">›</span> review the uncommitted diff</div>
+              <div class="gap"></div>
+              <div class="ln"><span class="d">•</span> <span class="bold">Ran</span> git diff --stat</div>
+              <div class="ln">  <span class="d">└</span> src/components/SiteLayout.tsx | 6 +++---</div>
+              <div class="ln">  <span class="d"> </span> src/components/SiteTitle.tsx  | 2 +-</div>
+              <div class="gap"></div>
+              <div class="ln"><span class="shim">◦ Working</span> <span class="d">(4s • esc to interrupt)</span></div>
+            </div>
+          </div>
+          <div class="pane">
+            <div class="phead row"><span class="pn">tests</span><span class="cwd">~/code/website</span><span class="dot" style="width:8px;height:8px;background:var(--w-done)"></span></div>
+            <div class="term">
+              <div class="ln"><span class="d">$</span> npm test</div>
+              <div class="ln"><span class="g">✓</span> renders the sidebar <span class="d">[0.42ms]</span></div>
+              <div class="ln"><span class="g">✓</span> keeps one row per space <span class="d">[0.31ms]</span></div>
+              <div class="ln"><span class="g">✓</span> filters by status <span class="d">[0.28ms]</span></div>
+              <div class="gap"></div>
+              <div class="ln"><span class="g"> 95 pass</span></div>
+              <div class="ln"> 0 fail</div>
+            </div>
+          </div>
+        </div>
+        <div class="status row">
+          <span class="row" style="gap:6px"><span class="dot" style="width:7px;height:7px;background:var(--w-working)"></span>3 working</span>
+          <span class="row" style="gap:6px"><span class="dot" style="width:7px;height:7px;background:var(--w-blocked)"></span>2 need you</span>
+          <span class="row" style="gap:6px"><span class="dot" style="width:7px;height:7px;background:var(--w-done)"></span>4 done</span>
+        </div>
+      </div>`;
+  }
+
+  const live = $('live');
+  let currentWin = document.createElement('div');
+  currentWin.className = 'win look-default';
+  currentWin.innerHTML = winHTML();
+  live.appendChild(currentWin);
+  fit(live, currentWin);
+  new ResizeObserver(() => fit(live, currentWin)).observe(live);
+
+  /* ============================ 指令气泡 + 换肤交叉淡入 ============================ */
+  const LOOKS = {
+    default: 'keep the sidebar and both panes',
+    terminals: 'drop the sidebar, leave only terminals',
+    editor: 'make it look like a code editor',
+    board: 'lay the agents out as a board',
+    retro: 'give it a 1998 desktop look'
+  };
+  const ask = $('ask'), txt = ask.querySelector('.txt');
+  const segs = [...document.querySelectorAll('#try .seg')];
+  let current = 'default', busy = false, seen = false;
+
+  async function remake(id) {
+    if (busy || id === current) return;
+    busy = true; current = id;
+    const r = ask.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > innerHeight) ask.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'center' });
+    segs.forEach(b => { const on = b.dataset.look === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    const prompt = LOOKS[id];
+    txt.replaceChildren(); ask.classList.add('show');
+    if (!reduced.matches) {
+      const cursor = document.createElement('span'); cursor.className = 'cur';
+      const text = document.createTextNode(''); txt.append(text, cursor);
+      await sleep(250);
+      for (let i = 1; i <= prompt.length; i++) { text.textContent = prompt.slice(0, i); await sleep(30 + Math.random() * 35); }
+      await sleep(400);
+      const work = document.createElement('span'); work.className = 'work'; work.textContent = '✻ Rebuilding the window…';
+      txt.replaceChildren(work);
+      await sleep(950);
+    }
+    const old = currentWin;
+    old.classList.add('off');
+    const next = document.createElement('div');
+    next.className = `win look-${id} off`;
+    next.innerHTML = winHTML();
+    live.appendChild(next);
+    fit(live, next);
+    currentWin = next;
+    requestAnimationFrame(() => requestAnimationFrame(() => next.classList.remove('off')));
+    await sleep(reduced.matches ? 0 : 450);
+    ask.classList.remove('show');
+    setTimeout(() => old.remove(), reduced.matches ? 0 : 400);
+    busy = false;
+  }
+  segs.forEach(b => { b.onclick = () => remake(b.dataset.look); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(live);
+  addEventListener('keydown', e => {
+    if (!seen || $('lightbox').open || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    const id = Object.keys(LOOKS)[Number(e.key) - 1];
+    if (id) remake(id);
+  });
+
+  /* ============================ 剧场：主代理 + 助手 ============================ */
+  const SPIN = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" class="spin"><circle cx="12" cy="12" r="9.4" stroke-opacity="0.24"/><path d="M12 2.6a9.4 9.4 0 0 1 9.4 9.4"/></svg>';
+  const GLYPH = '·✢✳✶✻✽✻✶✳✢';
+  const PROMPT = 'switch the sidebar label to Extensions without breaking the old links, then get a review and a test run before you call it done';
+  const REVIEW = 'Check the working tree: the label now reads Extensions and every old link must keep working. Do not edit anything, just report what you find with: demo send t1';
+  const FOUND = 'Found one leftover: the page title in src/pages/plugins.tsx still reads "Plugins". Everything else says Extensions and the old links resolve.';
+  const TESTS = ['renders the sidebar', 'keeps one row per space', 'filters by status', 'sorts by updated time', 'rate limits per address', 'maps versions and locales', 'does not expose a public API'];
+
+  const sceneFit = $('scene-fit');
+  const scene = document.createElement('div');
+  scene.className = 'win scene';
+  sceneFit.appendChild(scene);
+  const SCENE_H = 640;
+  const sizeScene = () => { const k = sceneFit.clientWidth / WIN_W; scene.style.transform = `scale(${k})`; sceneFit.style.height = SCENE_H * k + 'px'; };
+  new ResizeObserver(sizeScene).observe(sceneFit); sizeScene();
+
+  let run = 0;
+  const P = {};
+  const reset = () => {
+    P.t1 = { name: 'Demo Agent', role: 'lead', status: 'idle', blocks: [], input: '', work: null };
+    P.t2 = null; P.t3 = null;
+    scene.innerHTML = `
+      <div class="sc-tree">
+        <span class="who">you</span><span class="arr">→</span>
+        <span class="chip" data-id="t1"><span class="prompt">&gt;_</span><b>t1</b> Demo Agent <i>lead</i><span class="st"></span></span>
+        <span class="kids"></span>
+        <span class="grow"></span>
+        <button class="sc-replay" type="button">↻ Restart</button>
+      </div>
+      <div class="sc-body">
+        <div class="pane lead focus" data-id="t1"><div class="phead row"></div><div class="term"></div></div>
+        <div class="sc-col"></div>
+      </div>`;
+    scene.querySelector('.sc-replay').onclick = start;
+  };
+
+  const ln = (h, c = '') => `<div class="ln ${c}">${h}</div>`;
+  const gap = '<div class="gap"></div>';
+  const diff = rows => rows.map(([n, k, t]) => ln(`      <span class="d">${String(n).padStart(3)}</span> ${k} ${t}`, k === '-' ? 'del' : 'add')).join('');
+  const fmt = ms => { const s = Math.max(1, Math.round(ms / 1000)); return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${s % 60}s`; };
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const status = s => s === 'working' ? SPIN : `<i class="dot ${s}" style="width:7px;height:7px;background:${s === 'done' ? 'var(--w-done)' : s === 'blocked' ? 'var(--w-blocked)' : 'none'};${s === 'idle' ? 'box-shadow:inset 0 0 0 1.5px var(--w-idle)' : ''}"></i>`;
+
+  function lead(p) {
+    const out = [`<div class="row banner"><div>${ln('Demo Agent <span class="d">v2.1</span>')}${ln('<span class="d">demo-model · ~/code/website</span>')}</div></div>`];
+    for (const b of p.blocks) {
+      if (b.t === 'user') out.push(gap, ln(`<span class="d">❯</span> ${esc(b.text)}`, 'user'));
+      if (b.t === 'note') out.push(gap, `<div class="ln user note ${b.fresh ? 'fresh' : ''}"><span class="d">❯</span> <span class="tag">${esc(b.open)}</span>${esc(b.text)}<span class="tag">&lt;/msg&gt;</span></div>`);
+      if (b.t === 'say') out.push(gap, `<div class="ln hang"><span>⏺</span><div>${esc(b.text)}</div></div>`);
+      if (b.t === 'tool') {
+        out.push(gap, ln(`${b.ok ? '<span class="g">⏺</span>' : '<span class="d">⏺</span>'} <span class="bold">${b.name}</span>(${esc(b.arg)})`));
+        if (b.res) out.push(ln(`  <span class="d">⎿</span>  ${esc(b.res)}`));
+        if (b.rows) out.push(diff(b.rows));
+      }
+      if (b.t === 'worked') out.push(gap, ln(`<span class="d">✻ Finished in ${b.time}</span>`));
+    }
+    if (p.work) { const el = Date.now() - p.work.start; out.push(gap, ln(`<span class="o">${GLYPH[Math.floor(el / 120) % GLYPH.length]} ${p.work.verb}…</span> <span class="d">(${fmt(el)} · esc to interrupt)</span>`)); }
+    return `<div class="scroll">${out.join('')}</div><div class="ccin"><div class="rule"></div>${ln(`<span class="d">❯</span> ${esc(p.input)}<span class="caret${p.input ? '' : ' blink'}"></span>`)}<div class="rule"></div>${ln('  <span class="r">⏵⏵ permissions pre-approved</span>')}</div>`;
+  }
+  function reviewer(p) {
+    const out = [`<div class="box">${ln('<span class="d">&gt;_</span> <span class="bold">Reviewer</span> <span class="d">(v0.9.0)</span>')}${ln('<span class="d">model:</span> demo-model low')}</div>`];
+    for (const b of p.blocks) {
+      if (b.t === 'user') out.push(gap, ln(`<span class="d">›</span> ${esc(b.text)}`, 'user'));
+      if (b.t === 'note') out.push(gap, `<div class="ln user note ${b.fresh ? 'fresh' : ''}"><span class="d">›</span> <span class="tag">${esc(b.open)}</span>${esc(b.text)}<span class="tag">&lt;/msg&gt;</span></div>`);
+      if (b.t === 'ran') { out.push(gap, ln(`<span class="d">•</span> <span class="bold">Ran</span> ${esc(b.cmd)}`)); for (const [i, r] of (b.out ?? []).entries()) out.push(ln(`  <span class="d">${i ? ' ' : '└'}</span> ${esc(r)}`)); }
+    }
+    if (p.work) out.push(gap, ln(`<span class="shim">◦ Working</span> <span class="d">(${fmt(Date.now() - p.work.start)} • esc to interrupt)</span>`));
+    return `<div class="scroll">${out.join('')}</div>`;
+  }
+  function tests(p) {
+    const out = [ln(`<span class="d">$</span> npm test`), ln('<span class="d">demo test runner v1.3</span>')];
+    for (const t of p.lines) out.push(ln(`<span class="g">✓</span> ${esc(t)} <span class="d">[0.${(t.length * 7) % 90 + 10}ms]</span>`));
+    if (p.done) out.push(gap, ln('<span class="g"> 95 pass</span>'), ln(' 0 fail'), ln('<span class="d">Ran 95 tests across 5 files. [284.00ms]</span>'));
+    return `<div class="scroll">${out.join('')}</div>`;
+  }
+
+  function draw() {
+    for (const id of ['t1', 't2', 't3']) {
+      const p = P[id];
+      const pane = scene.querySelector(`.pane[data-id="${id}"]`);
+      if (!p || !pane) continue;
+      const head = `${id === 't1' ? '<span class="prompt">&gt;_</span>' : '<span class="prompt">&gt;_</span>'}<span class="pn">${p.name}</span><span class="cwd">${id} · ${p.role}</span>${status(p.status)}`;
+      const ph = pane.querySelector('.phead');
+      if (ph.dataset.h !== head) { ph.innerHTML = head; ph.dataset.h = head; }
+      const term = pane.querySelector('.term');
+      const html = id === 't1' ? lead(p) : id === 't2' ? tests(p) : reviewer(p);
+      if (term.dataset.h !== html) { term.innerHTML = html; term.dataset.h = html; const sc = term.querySelector('.scroll'); if (sc) sc.scrollTop = sc.scrollHeight; }
+      const chip = scene.querySelector(`.chip[data-id="${id}"] .st`);
+      if (chip && chip.dataset.s !== p.status) { chip.innerHTML = status(p.status); chip.dataset.s = p.status; }
+    }
+  }
+
+  const go = async (r, ms) => { await sleep(ms); if (r !== run) throw 'stop'; };
+  async function type(r, p, text) { for (const ch of text) { p.input += ch; await go(r, 22 + Math.random() * 30); } await go(r, 250); p.input = ''; }
+  async function stream(r, b, text) { b.text = ''; for (const w of text.split(/(\s+)/)) { b.text += w; await go(r, w.trim() ? 28 + Math.random() * 40 : 0); } }
+  function spawn(id, p, cls) {
+    P[id] = p;
+    scene.querySelector('.sc-col').insertAdjacentHTML('beforeend', `<div class="pane kid ${cls}" data-id="${id}"><div class="phead row"></div><div class="term"></div></div>`);
+    scene.querySelector('.sc-col').classList.add('open');
+    scene.querySelector('.lead').classList.add('narrow');
+    scene.querySelector('.kids').insertAdjacentHTML('beforeend', `<span class="chip kid" data-id="${id}"><span class="prompt">&gt;_</span><b>${id}</b> ${p.name} <i>${p.role}</i><span class="st"></span></span>`);
+  }
+  async function fly(r, from, to, label) {
+    const a = scene.querySelector(`.pane[data-id="${from}"]`).getBoundingClientRect();
+    const target = to === 't1' ? scene.querySelector('.pane[data-id="t1"] .ccin') : scene.querySelector(`.pane[data-id="${to}"] .term`);
+    const b = target.getBoundingClientRect(), o = scene.getBoundingClientRect(), k = o.width / WIN_W;
+    const pill = document.createElement('div');
+    pill.className = 'sc-msg';
+    pill.innerHTML = `<span class="mono">&lt;msg from="${label}"&gt;</span>`;
+    scene.appendChild(pill);
+    const x0 = (a.left - o.left + a.width / 2) / k, y0 = (a.top - o.top + 60) / k;
+    const x1 = (b.left - o.left + b.width / 2) / k, y1 = (b.top - o.top + 20) / k;
+    pill.style.transform = `translate(${x0}px, ${y0}px) translate(-50%, -50%) scale(.6)`;
+    pill.getBoundingClientRect();
+    pill.style.transform = `translate(${x1}px, ${y1}px) translate(-50%, -50%) scale(1)`;
+    pill.classList.add('go');
+    await go(r, 900);
+    pill.remove();
+  }
+  const land = (p, open, text) => { for (const b of p.blocks) b.fresh = false; p.blocks.push({ t: 'note', open, text, fresh: true }); };
+  async function tool(r, p, name, arg, res, rows, wait = 800) {
+    const b = { t: 'tool', name, arg }; p.blocks.push(b); await go(r, wait);
+    b.ok = true; b.res = res;
+    if (rows) for (let i = 1; i <= rows.length; i++) { b.rows = rows.slice(0, i); await go(r, 90); }
+    await go(r, 350);
+  }
+
+  async function play(r) {
+    if (P.t1?.blocks.length) { scene.classList.add('fade'); await go(r, 450); }
+    reset(); draw();
+    scene.classList.remove('fade');
+    const t1 = P.t1;
+    await go(r, 900);
+    await type(r, t1, PROMPT);
+    t1.blocks.push({ t: 'user', text: PROMPT }); t1.status = 'working'; t1.work = { verb: 'Working', start: Date.now() };
+    await go(r, 1200);
+    await tool(r, t1, 'Update', 'src/components/SiteLayout.tsx', '3 additions, 3 removals', [[107, '-', '&lt;a href="/plugins/"&gt;Plugins&lt;/a&gt;'], [107, '+', '&lt;a href="/plugins/"&gt;Extensions&lt;/a&gt;']]);
+    await tool(r, t1, 'Update', 'src/components/SiteTitle.tsx', '1 addition, 1 removal');
+    await tool(r, t1, 'Bash', 'demo run --bg --name tests npm test', '{"address":"t2","name":"tests","state":"live"}', null, 600);
+    spawn('t2', { name: 'tests', role: 'tests', status: 'working', lines: [], done: false }, 'kid-t');
+    await go(r, 500);
+    await tool(r, t1, 'Bash', `demo run --bg --name reviewer "${REVIEW}"`, '{"address":"t3","name":"reviewer","state":"live"}', null, 700);
+    spawn('t3', { name: 'Reviewer', role: 'reviewer', status: 'working', blocks: [{ t: 'user', text: REVIEW }], work: { start: Date.now() } }, 'kid-r');
+    const t2 = P.t2, t3 = P.t3;
+    const say = { t: 'say' }; t1.blocks.push(say); await stream(r, say, 'The label is renamed. A test run and a review are in flight, so I am waiting on both.');
+    await tool(r, t1, 'Bash', 'demo wait --children any', '', null, 300);
+    t1.work = { verb: 'Waiting on t2, t3', start: Date.now() };
+    const rs = { t: 'say' }; t3.blocks.push(rs); await stream(r, rs, 'Reading the diff now, then I will grep the site for leftovers and send what I find.');
+    for (const line of TESTS.slice(0, 4)) { t2.lines.push(line); await go(r, 220); }
+    t3.blocks.push({ t: 'ran', cmd: 'git diff --stat', out: ['src/components/SiteLayout.tsx | 6 +++---', 'src/components/SiteTitle.tsx  | 2 +-'] });
+    for (const line of TESTS.slice(4)) { t2.lines.push(line); await go(r, 220); }
+    t2.done = true; t2.status = 'done';
+    await go(r, 500);
+    await fly(r, 't2', 't1', 't2 tests');
+    land(t1, '<msg>', 'tests finished (exit 0): 95 pass, 0 fail across 5 files. Read it with: demo read t2');
+    await go(r, 900);
+    t3.blocks.push({ t: 'ran', cmd: "rg -n -i 'plugins' src index.html", out: ['src/pages/plugins.tsx:6  title="Plugins: community…"', '+ 41 lines (^t to expand)'] });
+    await go(r, 1400);
+    t3.blocks.push({ t: 'ran', cmd: `demo send t1 '${FOUND.slice(0, 46)}…'`, out: ['{"started":true,"status":"working"}'] });
+    t3.work = null; t3.status = 'idle';
+    await go(r, 400);
+    await fly(r, 't3', 't1', 't3 reviewer');
+    land(t1, '<msg from="t3 reviewer">', FOUND);
+    t1.work = { verb: 'Working', start: Date.now() };
+    await go(r, 1400);
+    await tool(r, t1, 'Update', 'src/pages/plugins.tsx', '1 addition, 1 removal', [[6, '-', 'title="Plugins: community plugin gallery"'], [6, '+', 'title="Extensions: community plugins"']]);
+    await tool(r, t1, 'Bash', 'demo send t3 "fixed the title, take another look"', '{"started":true,"status":"working"}', null, 500);
+    await fly(r, 't1', 't3', 't1 lead');
+    land(t3, '<msg from="t1 lead">', 'fixed the title, take another look');
+    t3.status = 'working'; t3.work = { start: Date.now() };
+    await go(r, 1300);
+    t3.blocks.push({ t: 'ran', cmd: 'git diff src/pages/plugins.tsx', out: ['-  title="Plugins: community plugin gallery"', '+  title="Extensions: community plugins"'] });
+    await go(r, 1000);
+    t3.blocks.push({ t: 'ran', cmd: "demo send t1 'Looks good. Nothing left.'", out: ['{"started":true,"status":"working"}'] });
+    t3.work = null; t3.status = 'done';
+    await fly(r, 't3', 't1', 't3 reviewer');
+    land(t1, '<msg from="t3 reviewer">', 'Looks good. Nothing left.');
+    await go(r, 900);
+    const done = { t: 'say' }; t1.blocks.push(done);
+    await stream(r, done, 'All set: the nav reads "Extensions" everywhere, the old links still resolve, 95 tests pass and the review came back clean after one fix.');
+    t1.work = null; t1.status = 'done';
+    t1.blocks.push({ t: 'worked', time: '1m 4s' });
+  }
+
+  let visible = false, started = false;
+  async function start() { const r = ++run; started = true; try { await play(r); } catch (e) { if (e !== 'stop') throw e; } }
+  reset(); draw();
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !started) start(); }, { threshold: .25 }).observe(sceneFit);
+  setInterval(() => { if (visible && !document.hidden) draw(); }, 60);
+
+  /* ============================ 文档：终端事件 + 目录高亮 ============================ */
+  const evBox = $('term-events');
+  if (evBox) {
+    const evs = evBox.querySelector('.evs');
+    const clock = () => new Date().toTimeString().slice(0, 8);
+    const rows = [['t1', 'website / landing page', 'working'], ['t2', 'website / landing page', 'done'], ['t3', 'website / meta tags', 'working'], ['t5', 'website / nav labels', 'needs you']];
+    let n = 0, seen = false;
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(evBox);
+    setInterval(() => {
+      if (!seen || document.hidden || reduced.matches) return;
+      const [id, where, st] = rows[n % rows.length]; n++;
+      evs.querySelector('.ev-wait')?.remove();
+      const line = document.createElement('span');
+      line.className = 'ev';
+      const cls = st === 'working' ? 'w' : st === 'done' ? 'g' : 'b';
+      line.innerHTML = `<span class="d">${clock()}</span>  ${id.padEnd(12)}${where.padEnd(28)}<span class="${cls}">${st}</span>`;
+      evs.append(line);
+      while (evs.children.length > 4) evs.firstElementChild.remove();
+    }, 3800);
+  }
+
+  const links = [...document.querySelectorAll('.toc a')];
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) links.forEach(l => l.classList.toggle('on', l.hash === '#' + e.target.id));
+  }, { rootMargin: '-35% 0px -60% 0px' });
+  document.querySelectorAll('.md section').forEach(s => io.observe(s));
+
+  /* ============================ 安装框：tab + 复制 ============================ */
+  document.querySelectorAll('[data-install]').forEach(box => {
+    const pick = os => {
+      box.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.os === os));
+      box.querySelectorAll('.line').forEach(l => (l.hidden = l.dataset.os !== os));
+    };
+    box.querySelectorAll('.tabs button').forEach(b => (b.onclick = () => pick(b.dataset.os)));
+    box.querySelectorAll('[data-copy]').forEach(b => (b.onclick = async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) { /* 剪贴板不可用时仅切换文案 */ }
+      b.textContent = 'Copied';
+      setTimeout(() => (b.textContent = 'Copy'), 1400);
+    }));
+    pick('unix');
+  });
+
+  /* ============================ 灯箱 ============================ */
+  const box = $('lightbox');
+  let at = 0;
+  function show(index) {
+    at = (index + PICKS.length) % PICKS.length;
+    const p = PICKS[at];
+    $('box-stage').innerHTML = miniHTML(p.kind, p.seed);
+    $('box-name').textContent = p.name;
+    $('box-count').textContent = `${at + 1} / ${PICKS.length}`;
+    if (!box.open) { box.showModal(); document.documentElement.style.overflow = 'hidden'; }
+  }
+  document.querySelector('.hero').addEventListener('click', e => {
+    const tile = e.target.closest('[data-i]');
+    if (tile) show(Number(tile.dataset.i));
+  });
+  $('box-prev').onclick = () => show(at - 1);
+  $('box-next').onclick = () => show(at + 1);
+  $('box-close').onclick = () => box.close();
+  $('box-stage').onclick = () => box.close();
+  box.addEventListener('click', e => { if (e.target === box) box.close(); });
+  box.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+  box.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show(at + (e.key === 'ArrowRight' ? 1 : -1)); }
+  });
+
+  /* ============================ 组件库展示区：折叠面板图标 ============================ */
+  document.querySelectorAll('.kit details').forEach(d => {
+    const plus = d.querySelector('summary .mono');
+    if (!plus) return;
+    const sync = () => { plus.style.transform = d.open ? 'rotate(45deg)' : 'none'; };
+    d.addEventListener('toggle', sync); sync();
+  });
+})();
+</script>
+</body>
+</html>

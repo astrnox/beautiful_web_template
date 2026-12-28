@@ -468,6 +468,16 @@
 
 > 原始、功能性且复古未来主义的命令行界面美学。高对比、等宽精准与闪烁光标。
 
+### [Tilted Wall Terminal](./templates/Tilted-Wall-Terminal/)
+
+<p>
+  <img src="./assets/screenshots/Tilted-Wall-Terminal-01.png" width="32.5%" alt="Tilted Wall Terminal — slide 01" />
+  <img src="./assets/screenshots/Tilted-Wall-Terminal-02.png" width="32.5%" alt="Tilted Wall Terminal — slide 02" />
+  <img src="./assets/screenshots/Tilted-Wall-Terminal-03.png" width="32.5%" alt="Tilted Wall Terminal — slide 03" />
+</p>
+
+> 近黑墨底上倾斜 3D 的"应用窗口墙"缓慢对向漂移（80–124s 线性循环，悬停或聚焦时该列暂停、卡片放大 1.05 并换上 2px 白环）；大标题第二行统一降调，结构全靠 1px 发丝线；主体是 README 长文 + 粘性目录（当前章节序号点亮为琥珀色），配指令气泡逐字输入换肤、代理协作剧场与终端块；蓝/琥珀/绿/灰状态色只出现在运行中的东西里。
+
 ### [Trae Matrix Mint](./templates/Trae-Matrix-Mint/)
 
 <p>

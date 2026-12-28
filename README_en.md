@@ -468,6 +468,16 @@ Browse, preview, and copy the templates in the interactive home page, or explore
 
 > A raw, functional, and retro-futuristic command-line interface aesthetic. High contrast, monospaced precision, and blinking cursors.
 
+### [Tilted Wall Terminal](./templates/Tilted-Wall-Terminal/)
+
+<p>
+  <img src="./assets/screenshots/Tilted-Wall-Terminal-01.png" width="32.5%" alt="Tilted Wall Terminal — slide 01" />
+  <img src="./assets/screenshots/Tilted-Wall-Terminal-02.png" width="32.5%" alt="Tilted Wall Terminal — slide 02" />
+  <img src="./assets/screenshots/Tilted-Wall-Terminal-03.png" width="32.5%" alt="Tilted Wall Terminal — slide 03" />
+</p>
+
+> A developer-tool landing page on near-black ink: a tilted 3D wall of app windows drifts in alternating columns (80–124s linear loops; hovering or focusing pauses that column, scales the card to 1.05 and swaps in a 2px white ring). Headlines drop their second line to a muted grey, structure comes from 1px hairlines, and the body is a README-style long read with a sticky table of contents whose active number turns amber — plus a prompt bubble that types a request and re-themes the window, an agent-collaboration theatre and terminal blocks. Blue, amber, green and grey appear only on things that are running.
+
 ### [Trae Matrix Mint](./templates/Trae-Matrix-Mint/)
 
 <p>
