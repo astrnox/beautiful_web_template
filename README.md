@@ -8,6 +8,16 @@
 
 ## 画廊
 
+### [Abyss Hairline](./templates/Abyss-Hairline/)
+
+<p>
+  <img src="./assets/screenshots/Abyss-Hairline-01.png" width="32.5%" alt="Abyss Hairline — slide 01" />
+  <img src="./assets/screenshots/Abyss-Hairline-02.png" width="32.5%" alt="Abyss Hairline — slide 02" />
+  <img src="./assets/screenshots/Abyss-Hairline-03.png" width="32.5%" alt="Abyss Hairline — slide 03" />
+</p>
+
+> 近黑底色（#08090A）上的发丝描边开发者工具风格：1px 白/6–14% 边框承担全部分层，全站唯一的巨型阴影留给终端窗口展台；文字层级完全用白度分级（100/90/85/65/60/42）表达，72px 负字距标题字重封顶 500。签名动效按源站实测复刻——约 450ms 的 16px 上移淡入、300ms 指示器平移的自动轮播分段控制器（≈17s 一轮）、70s 线性 logo 跑马灯（≈23.5px/s，离屏与 hover 暂停）、1s 环形 spinner、1.2s 错相思考点阵、5.2s 眨眼头像与 200ms 手风琴高度动画。彩色只允许出现在产品界面截图内部。示例文案与名称均为测试数据。
+
 ### [Academia](./templates/Academia/)
 
 <p>
