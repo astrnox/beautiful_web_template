@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abyss Hairline — 组件库</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ Token 层（全部组件只引用变量） ============ */
+:root{
+  /* 底色三层 */
+  --background:#08090a;
+  --surface:#0e0f11;
+  --surface-2:#141517;
+  --muted:#1a1b1e;
+  /* 文字 */
+  --foreground:#f7f8f8;
+  --primary:#f7f8f8;
+  --primary-foreground:#08090a;
+  --muted-foreground:#8a8f98;
+  /* 白度分级（文字层级） */
+  --text-100:#ffffff;
+  --text-90:rgba(255,255,255,.9);
+  --text-85:rgba(255,255,255,.85);
+  --text-70:rgba(255,255,255,.7);
+  --text-65:rgba(255,255,255,.65);
+  --text-60:rgba(255,255,255,.6);
+  --text-42:rgba(255,255,255,.42);
+  --text-40:rgba(255,255,255,.4);
+  --text-88:rgba(255,255,255,.88);
+  /* 描边分级（发丝线） */
+  --border-05:rgba(255,255,255,.05);
+  --border-06:rgba(255,255,255,.06);
+  --border-07:rgba(255,255,255,.07);
+  --border-08:rgba(255,255,255,.08);
+  --border-10:rgba(255,255,255,.1);
+  --border-11:rgba(255,255,255,.11);
+  --border-12:rgba(255,255,255,.12);
+  --border-14:rgba(255,255,255,.14);
+  --border-16:rgba(255,255,255,.16);
+  --border-25:rgba(255,255,255,.25);
+  --border-30:rgba(255,255,255,.3);
+  --border-35:rgba(255,255,255,.35);
+  --border:#ffffff14;
+  --input:#ffffff1a;
+  --ring:#ffffff59;
+  /* 面 */
+  --fill-025:rgba(255,255,255,.025);
+  --fill-04:rgba(255,255,255,.04);
+  --fill-05:rgba(255,255,255,.05);
+  --fill-07:rgba(255,255,255,.07);
+  --fill-10:rgba(255,255,255,.1);
+  /* 圆角 */
+  --radius:12px;
+  --r-control:8px;
+  --r-card:16px;
+  --r-glow:32px;
+  --r-pill:999px;
+  /* 字体 */
+  --font-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+  --font-app:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  /* 字号 */
+  --fs-display:72px;
+  --fs-heading:48px;
+  --fs-sub:28px;
+  --fs-card-title:15px;
+  --fs-lead:clamp(16px,1.78vw,20px);
+  --fs-body:16px;
+  --fs-card-desc:14px;
+  --fs-nav:13.5px;
+  --fs-btn-lg:14.5px;
+  --fs-btn-sm:13.5px;
+  --fs-tab:13px;
+  --fs-note:13px;
+  --fs-col-title:13px;
+  --fs-faq:16px;
+  --fs-mono:12px;
+  /* 字距 */
+  --ls-display:-.03em;
+  --ls-heading:-.025em;
+  --ls-sub:-.02em;
+  --ls-nav:-.005em;
+  --ls-tab:-.01em;
+  --ls-faq:-.01em;
+  /* 布局 */
+  --container:1200px;
+  --gutter:24px;
+  --header-h:64px;
+  --section-y:80px;
+  --section-y-lg:112px;
+  --section-y-cta:176px;
+  --gap-card:16px;
+  --gap-col:32px;
+  /* 阴影 */
+  --shadow-window:0 56px 160px -28px rgba(0,0,0,.92),0 0 0 1px rgba(255,255,255,.07),
+                  inset 0 1px 0 rgba(255,255,255,.08);
+  --shadow-inset:inset 0 1px 0 rgba(255,255,255,.08);
+  --shadow-pill:0 10px 24px rgba(0,0,0,.3);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.28);
+  /* 状态信号色（仅产品截图内使用） */
+  --dot-red:#ff5f57;
+  --dot-amber:#ffbd2e;
+  --dot-green:#28c840;
+  --signal-amber:#f0b100;
+  --signal-blue:#50a2ff;
+  --signal-green:#3ddc84;
+  /* 页脚插画 */
+  --kelp-1:#0c332b;
+  --kelp-2:#104037;
+  --kelp-3:#14523f;
+  --kelp-4:#1c6b5a;
+  --kelp-hi:rgba(126,226,241,.35);
+  /* 动效 */
+  --ease-standard:cubic-bezier(.4,0,.2,1);
+  --ease-decel:cubic-bezier(0,0,.2,1);
+  --ease-entrance:cubic-bezier(.16,1,.3,1);
+  --dur-fast:150ms;
+  --dur-tab:200ms;
+  --dur-indicator:300ms;
+  --dur-window:500ms;
+  --dur-entrance:450ms;
+  --dur-accordion:200ms;
+  --marquee-gap:88px;
+  --marquee-dur:70s;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-sans);font-size:var(--fs-body);line-height:24px;
+  color:var(--foreground);background:var(--background);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+::selection{background:rgba(255,255,255,.2);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+ul,ol{list-style:none}
+svg{display:block}
+code,.mono{font-family:var(--font-mono);font-size:var(--fs-mono);letter-spacing:.01em}
+
+.site-container{max-width:var(--container);margin:0 auto;padding-inline:var(--gutter)}
+.section{padding-block:var(--section-y);border-top:1px solid var(--border-06)}
+.section-lg{padding-block:var(--section-y-lg);border-top:1px solid var(--border-06)}
+.section-head{max-width:768px}
+.section-head.center{margin-inline:auto;text-align:center}
+.section-head p{margin-top:16px;color:var(--muted-foreground);font-size:var(--fs-lead);line-height:1.45;letter-spacing:-.01em}
+.eyebrow{font-size:var(--fs-note);line-height:19.5px;color:var(--text-60);display:inline-flex;align-items:center;gap:8px}
+.eyebrow .mark{display:inline-flex;width:16px;height:16px;border-radius:4px;background:var(--signal-amber);color:#08090a;
+  align-items:center;justify-content:center;font-size:10px;font-weight:600;line-height:1}
+
+/* ============ 标题体系 ============ */
+.display{font-size:var(--fs-display);font-weight:500;line-height:1;letter-spacing:var(--ls-display);color:var(--text-100);text-wrap:balance}
+.heading{font-size:var(--fs-heading);font-weight:500;line-height:1;letter-spacing:var(--ls-heading);color:var(--text-100);text-wrap:balance}
+.sub{font-size:var(--fs-sub);font-weight:500;line-height:1.15;letter-spacing:var(--ls-sub);color:var(--text-100)}
+.card-title{font-size:var(--fs-card-title);font-weight:500;line-height:22.5px;color:var(--text-100)}
+.card-desc{font-size:var(--fs-card-desc);line-height:1.55;color:var(--muted-foreground)}
+
+/* ============ 按钮体系 ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:var(--r-control);font-weight:500;letter-spacing:var(--ls-nav);white-space:nowrap;
+  border:1px solid transparent;
+  transition:color var(--dur-fast) var(--ease-standard),
+             background-color var(--dur-fast) var(--ease-standard),
+             border-color var(--dur-fast) var(--ease-standard),
+             box-shadow var(--dur-fast) var(--ease-standard);
+}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-lg{height:44px;padding:0 20px;font-size:var(--fs-btn-lg)}
+.btn-sm{height:32px;padding:0 12px;font-size:var(--fs-btn-sm)}
+.btn-primary{background:var(--primary);color:var(--primary-foreground)}
+.btn-primary:hover{background:var(--text-90)}
+.btn-outline{background:transparent;color:var(--text-100);border-color:var(--border-12)}
+.btn-outline:hover{border-color:var(--border-25);background:var(--fill-04)}
+.btn-ghost{background:var(--fill-04);color:var(--text-85)}
+.btn-ghost:hover{background:var(--fill-07);color:var(--text-100)}
+.btn-text{height:auto;padding:0;font-size:var(--fs-note);color:var(--text-70)}
+.btn-text:hover{color:var(--text-100)}
+.btn:focus-visible{outline:1px auto var(--ring);outline-offset:1px}
+.btn[disabled]{opacity:.4;pointer-events:none;background:var(--muted);color:var(--text-42);border-color:transparent}
+.btn-block{width:100%}
+
+/* ============ 徽章 / 标签 / 药丸 ============ */
+.badge{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:6px;
+  font-size:12px;line-height:1;font-weight:500;background:var(--fill-05);color:var(--text-65)}
+.badge-amber{background:rgba(240,177,0,.16);color:var(--signal-amber)}
+.badge-blue{background:rgba(80,162,255,.16);color:var(--signal-blue)}
+.badge-green{background:rgba(61,220,132,.16);color:var(--signal-green)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:20px;padding:0 6px;border-radius:var(--r-pill);
+  font-size:11px;line-height:1;background:var(--fill-10);color:var(--text-65)}
+.pill-count{background:var(--fill-07);color:var(--text-65)}
+.stat-pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 8px;border-radius:var(--r-control);
+  font-size:var(--fs-nav);font-weight:500;color:var(--text-90);
+  transition:color var(--dur-fast) var(--ease-standard),background-color var(--dur-fast) var(--ease-standard)}
+.stat-pill:hover{background:var(--fill-05);color:var(--text-100)}
+.stat-pill svg{width:14px;height:14px}
+.dot{width:6px;height:6px;border-radius:var(--r-pill);background:currentColor;flex:none}
+.dot-amber{color:var(--signal-amber)}
+.dot-blue{color:var(--signal-blue)}
+.dot-green{color:var(--signal-green)}
+.dot-muted{color:var(--text-42)}
+
+/* ============ 导航 ============ */
+.site-header{position:fixed;inset-inline:0;top:0;z-index:50;height:var(--header-h)}
+.header-backdrop{position:absolute;inset:0;z-index:-1;background:rgba(8,9,10,.8);
+  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border-06);
+  transition:opacity var(--dur-indicator) var(--ease-decel)}
+.header-inner{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--text-100);font-weight:500;
+  transition:opacity var(--dur-fast) var(--ease-standard)}
+.brand:hover{opacity:.8}
+.brand svg{width:22px;height:22px}
+.nav{display:flex;align-items:center;gap:2px}
+.nav a{display:inline-flex;align-items:center;height:32px;padding:0 10px;font-size:var(--fs-nav);font-weight:500;
+  letter-spacing:var(--ls-nav);color:var(--text-65);
+  transition:color var(--dur-fast) var(--ease-standard)}
+.nav a:hover{color:var(--text-100)}
+.nav a:focus-visible{outline:1px auto var(--ring);outline-offset:1px}
+.header-actions{display:flex;align-items:center;gap:8px}
+.icon-link{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:var(--r-control);
+  color:var(--text-65);transition:color var(--dur-fast) var(--ease-standard),background-color var(--dur-fast) var(--ease-standard)}
+.icon-link:hover{color:var(--text-100);background:var(--fill-05)}
+.icon-link svg{width:16px;height:16px}
+
+/* ============ Hero ============ */
+.hero{padding-top:128px;position:relative;overflow-x:clip}
+.hero-inner{display:flex;flex-direction:column;align-items:center;text-align:center}
+.hero .display{margin-top:24px;max-width:1024px}
+.hero .lead{margin-top:24px;max-width:864px;font-size:var(--fs-lead);line-height:1.45;letter-spacing:-.01em;color:var(--muted-foreground);text-wrap:balance}
+.cta-row{margin-top:32px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.platform-note{margin-top:20px;font-size:var(--fs-note);line-height:19.5px;color:var(--text-60)}
+
+/* ============ 分段控制器（Tab 条） ============ */
+.tabbar-wrap{margin-top:56px;display:flex;justify-content:center;overflow-x:auto;scrollbar-width:none}
+.tabbar-wrap::-webkit-scrollbar{display:none}
+.tabbar{position:relative;display:inline-flex;align-items:center;gap:2px;padding:4px;min-width:max-content;
+  border-radius:var(--radius);border:1px solid var(--border-07);background:var(--fill-025);
+  box-shadow:var(--shadow-inset)}
+.tab{position:relative;z-index:1;display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:var(--r-control);
+  font-size:var(--fs-tab);font-weight:500;letter-spacing:var(--ls-tab);color:var(--text-42);
+  transition:color var(--dur-tab) var(--ease-standard)}
+.tab[aria-selected="true"]{color:var(--text-88)}
+.tab:hover{color:var(--text-70)}
+.tab:focus-visible{outline:1px auto var(--ring);outline-offset:1px}
+.tab-indicator{position:absolute;top:4px;left:0;height:32px;border-radius:var(--r-control);
+  background:var(--fill-07);box-shadow:var(--shadow-inset);
+  transition:transform var(--dur-indicator) var(--ease-decel),width var(--dur-indicator) var(--ease-decel)}
+.tab-progress{position:absolute;left:4px;right:4px;bottom:0;height:1px;background:var(--border-06);overflow:hidden;border-radius:1px}
+.tab-progress i{display:block;height:100%;background:rgba(255,255,255,.65);transform-origin:left center;transform:scaleX(0)}
+
+/* ============ 应用窗口展台 ============ */
+.stage{position:relative;margin-top:24px}
+.hero-glow{position:absolute;inset:-32px 6% 16px;border-radius:var(--r-glow);background:rgba(255,255,255,.045);
+  filter:blur(64px);pointer-events:none}
+.window{position:relative;border-radius:var(--r-card);border:1px solid var(--border-11);background:rgba(3,3,3,.9);
+  padding:6px;box-shadow:var(--shadow-window);font-family:var(--font-app);
+  transition:opacity var(--dur-window) var(--ease-decel)}
+.window-inner{border-radius:11px;background:#0a0a0a;overflow:hidden;border:1px solid var(--border-07)}
+.window-chrome{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-bottom:1px solid var(--border-07)}
+.window-dots{display:flex;gap:6px}
+.window-dots i{width:12px;height:12px;border-radius:var(--r-pill);display:block}
+.window-dots i:nth-child(1){background:var(--dot-red)}
+.window-dots i:nth-child(2){background:var(--dot-amber)}
+.window-dots i:nth-child(3){background:var(--dot-green)}
+.window-title{font-size:12px;color:var(--text-65);letter-spacing:.01em}
+.window-tabs{display:flex;gap:6px;margin-left:12px}
+.window-tabs span{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:6px;
+  font-size:11px;color:var(--text-60);background:var(--fill-04);border:1px solid var(--border-06)}
+.window-body{display:grid;grid-template-columns:212px 1fr 240px;min-height:420px}
+.win-col{min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.win-col + .win-col{border-left:1px solid var(--border-07)}
+.win-head{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-bottom:1px solid var(--border-06);
+  font-size:11px;color:var(--text-60)}
+.win-list{padding:8px;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.win-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;font-size:12px;color:var(--text-70)}
+.win-item.is-active{background:var(--fill-07);color:var(--text-100)}
+.win-item .avatar{width:18px;height:18px;border-radius:5px;flex:none;background:var(--fill-07);border:1px solid var(--border-07)}
+.win-item .meta{margin-left:auto;font-size:10px;color:var(--text-42)}
+.win-session{padding:14px 16px;display:flex;flex-direction:column;gap:12px;font-size:12.5px;line-height:19px;color:var(--text-85)}
+.win-msg{max-width:80%;border-radius:14px;border:1px solid rgba(238,238,238,.06);background:#242424;padding:10px 14px;color:var(--text-90)}
+.win-msg.me{margin-left:auto;background:var(--fill-05)}
+.win-meta{font-size:11px;color:var(--text-42)}
+.win-row{display:flex;align-items:flex-start;gap:8px}
+.win-row .tag{flex:none;font-size:11px;color:var(--text-60)}
+.win-composer{margin-top:auto;padding:12px 16px 14px}
+.composer{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-radius:10px;
+  border:1px solid var(--border-08);background:var(--fill-025);font-size:12px;color:var(--text-42)}
+.composer .send{margin-left:auto;width:24px;height:24px;border-radius:var(--r-pill);background:var(--fill-07);
+  display:inline-flex;align-items:center;justify-content:center;color:var(--text-65)}
+.win-side-list{padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:11.5px;color:var(--text-70)}
+.win-side-row{display:flex;align-items:center;gap:8px}
+.win-side-row .num{margin-left:auto;font-family:var(--font-mono);font-size:10.5px;color:var(--text-42)}
+.panel{display:none}
+.panel.is-active{display:flex;flex-direction:column;gap:12px;animation:panel-in var(--dur-tab) var(--ease-standard)}
+@keyframes panel-in{from{opacity:0}to{opacity:1}}
+
+/* ============ 跑马灯 ============ */
+.marquee-section{padding-block:56px;border-top:1px solid var(--border-06)}
+.marquee{position:relative;overflow:hidden;display:flex;gap:var(--marquee-gap);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee-track{display:flex;flex:none;gap:var(--marquee-gap);align-items:center;
+  animation:marquee var(--marquee-dur) linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee.is-offscreen .marquee-track{animation-play-state:paused}
+.marquee-item{display:inline-flex;align-items:center;gap:10px;height:28px;font-size:13px;color:var(--text-65);
+  opacity:.75;transform:scale(.85);transition:opacity var(--dur-fast) var(--ease-standard),transform var(--dur-fast) var(--ease-standard)}
+.marquee.is-in .marquee-item{opacity:1;transform:scale(1)}
+.marquee-item svg{width:16px;height:16px;color:var(--text-42)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(calc(-100% - var(--marquee-gap)))}}
+
+/* ============ 卡片 ============ */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap-card)}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap-col)}
+.card{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-card);
+  border:1px solid var(--border-07);background:var(--surface);text-align:left;
+  transition:border-color var(--dur-fast) var(--ease-standard),background-color var(--dur-fast) var(--ease-standard)}
+.card:hover{border-color:var(--border-16)}
+.card:focus-visible{outline:none;border-color:var(--border-30)}
+.card-media{position:relative;overflow:hidden;background:#0a0a0a;border-bottom:1px solid var(--border-06)}
+.card-media .mock{padding:14px;display:flex;flex-direction:column;gap:8px;font-family:var(--font-app);font-size:11.5px;color:var(--text-70)}
+.mock-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;background:var(--fill-025);border:1px solid var(--border-06)}
+.mock-row .avatar{width:16px;height:16px;border-radius:4px;background:var(--fill-07);flex:none}
+.mock-row .bar{height:6px;border-radius:3px;background:var(--fill-07);flex:1}
+.mock-row .bar.short{flex:0 0 40%}
+.card-body{padding:20px 16px;display:flex;flex-direction:column;gap:6px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.inspect{font-size:12px;color:var(--text-40);white-space:nowrap}
+
+/* ============ 签名动效原子 ============ */
+.atom-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap-card)}
+.atom{display:flex;flex-direction:column;gap:12px;padding:20px 16px;border-radius:var(--r-card);
+  border:1px solid var(--border-07);background:var(--surface)}
+.atom .stage-box{display:flex;align-items:center;justify-content:center;height:72px;border-radius:var(--r-control);
+  background:#0a0a0a;border:1px solid var(--border-06)}
+.atom .label{font-size:12px;color:var(--muted-foreground)}
+.spinner{width:15px;height:15px;border-radius:var(--r-pill);border:2px solid var(--signal-amber);border-top-color:transparent;
+  animation:spin 1s linear infinite}
+.spinner.muted{border-color:var(--text-42);border-top-color:transparent}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dots{display:grid;grid-template-columns:repeat(3,2px);gap:2px}
+.dots i{width:2px;height:2px;border-radius:1px;background:var(--text-65);animation:dot-pulse 1.2s ease-in-out infinite}
+.dots i:nth-child(1){animation-delay:-.68s}
+.dots i:nth-child(2){animation-delay:-.81s}
+.dots i:nth-child(3){animation-delay:-.94s}
+.dots i:nth-child(4){animation-delay:-1.07s}
+.dots i:nth-child(5){animation-delay:-1.2s}
+.dots i:nth-child(6){animation-delay:-.68s}
+.dots i:nth-child(7){animation-delay:-.81s}
+.dots i:nth-child(8){animation-delay:-.94s}
+.dots i:nth-child(9){animation-delay:-1.07s}
+@keyframes dot-pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.bot{position:relative;width:34px;height:34px;border-radius:10px;background:var(--fill-05);border:1px solid var(--border-07);
+  display:flex;align-items:center;justify-content:center;gap:6px}
+.bot .eye{position:relative;width:5px;height:6px;border-radius:2px;background:var(--text-85);overflow:hidden}
+.bot .eye i{position:absolute;inset:0;background:var(--surface);transform-origin:center;
+  animation:blink 5.2s ease infinite}
+.bot .eye.b i{animation-delay:2.3s}
+@keyframes blink{0%,93%,100%{transform:scaleY(0)}95.5%{transform:scaleY(1)}}
+.progress{display:block;width:100%;height:2px;border-radius:2px;background:var(--border-06);overflow:hidden}
+.progress i{display:block;height:100%;background:rgba(255,255,255,.65);transform-origin:left center;transform:scaleX(.35)}
+.pulse-ring{position:relative;width:14px;height:14px;border-radius:var(--r-pill);background:var(--signal-green)}
+.pulse-ring::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid var(--signal-green);
+  animation:ring 1.6s var(--ease-decel) infinite}
+@keyframes ring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+
+/* ============ 表单 ============ */
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:var(--fs-note);font-weight:500;color:var(--text-85)}
+.input{height:40px;padding:0 12px;border-radius:var(--r-control);border:1px solid var(--input);
+  background:var(--fill-025);color:var(--foreground);font-family:inherit;font-size:14px;
+  transition:border-color var(--dur-fast) var(--ease-standard),box-shadow var(--dur-fast) var(--ease-standard)}
+.input::placeholder{color:var(--muted-foreground)}
+.input:hover{border-color:var(--border-14)}
+.input:focus{outline:none;border-color:var(--border-35);box-shadow:0 0 0 3px rgba(255,255,255,.175)}
+.input.mono{font-family:var(--font-mono);font-size:var(--fs-mono)}
+.input[disabled]{opacity:.4;background:var(--muted);cursor:not-allowed}
+.field .hint{font-size:12px;color:var(--text-42)}
+
+/* ============ 两列图文 ============ */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-col);align-items:center}
+.split .copy{max-width:538px;display:flex;flex-direction:column;gap:16px}
+.split .points{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.split .points li{font-size:var(--fs-body);line-height:24px;color:var(--muted-foreground)}
+.split .points b{color:var(--text-100);font-weight:500}
+.mock-panel{border-radius:var(--r-card);border:1px solid var(--border-07);background:var(--surface);padding:20px;
+  display:flex;flex-direction:column;gap:12px;font-family:var(--font-app);font-size:12.5px;color:var(--text-70)}
+.mock-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mock-metric{padding:10px;border-radius:var(--r-control);border:1px solid var(--border-06);background:var(--fill-025)}
+.mock-metric .k{font-size:11px;color:var(--text-42)}
+.mock-metric .v{font-size:18px;font-weight:500;color:var(--text-100);margin-top:4px}
+.mock-metric .d{font-size:11px;margin-top:2px}
+
+/* ============ 对比表 ============ */
+.table-card{margin-top:48px;overflow:hidden;border-radius:var(--r-card);border:1px solid var(--border-07);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--border-06)}
+thead th{font-size:var(--fs-col-title);font-weight:500;color:var(--text-60)}
+tbody th{font-weight:400;color:var(--text-85)}
+tbody td{color:var(--text-42)}
+tbody td.is-hit{color:var(--text-100);font-weight:500}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:none}
+
+/* ============ FAQ 手风琴 ============ */
+.faq{max-width:768px;margin-inline:auto;display:flex;flex-direction:column;gap:40px}
+.faq .heading{text-align:center}
+.accordion{border-top:1px solid var(--border-07)}
+.acc-item{border-bottom:1px solid var(--border-07)}
+.acc-trigger{width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+  padding:20px 0;border-radius:var(--radius);border:1px solid transparent;text-align:left;
+  font-size:var(--fs-faq);font-weight:500;line-height:24px;letter-spacing:var(--ls-faq);color:var(--text-100);
+  transition:all var(--dur-fast) var(--ease-standard)}
+.acc-trigger:hover{color:var(--text-100)}
+.acc-trigger:focus-visible{outline:none;border-color:var(--border-35);box-shadow:0 0 0 3px rgba(255,255,255,.175)}
+.acc-trigger .chev{flex:none;width:16px;height:16px;color:var(--muted-foreground);transition:transform var(--dur-fast) var(--ease-standard)}
+.acc-trigger[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.acc-panel{overflow:hidden;height:0}
+.acc-panel.is-open{animation:accordion-down var(--dur-accordion) var(--ease-standard) forwards}
+.acc-panel.is-closing{animation:accordion-up var(--dur-accordion) var(--ease-standard) forwards}
+.acc-panel .inner{padding:0 0 20px;font-size:14px;line-height:1.6;color:var(--muted-foreground)}
+@keyframes accordion-down{from{height:0}to{height:var(--panel-h,auto)}}
+@keyframes accordion-up{from{height:var(--panel-h,auto)}to{height:0}}
+
+/* ============ 终 CTA ============ */
+.cta{padding-block:var(--section-y-cta);border-top:1px solid var(--border-06);text-align:center}
+.cta .lead{margin:24px auto 0;max-width:640px;font-size:var(--fs-lead);line-height:1.45;letter-spacing:-.01em;color:var(--muted-foreground)}
+
+/* ============ 页脚 ============ */
+.site-footer{position:relative;overflow:hidden;border-top:1px solid var(--border-06);background:var(--background)}
+.footer-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.7;pointer-events:none}
+.footer-inner{position:relative;padding-block:72px 40px}
+.footer-grid{display:grid;grid-template-columns:1fr repeat(3,229px);gap:32px}
+.footer-brand p{margin-top:16px;max-width:240px;font-size:var(--fs-nav);line-height:20.25px;color:var(--muted-foreground)}
+.footer-col h3{font-size:var(--fs-col-title);font-weight:500;line-height:19.5px;color:var(--text-100)}
+.footer-col ul{margin-top:20px;display:flex;flex-direction:column;gap:16px}
+.footer-col a{font-size:var(--fs-nav);line-height:20.25px;color:var(--muted-foreground);
+  transition:color var(--dur-fast) var(--ease-standard)}
+.footer-col a:hover{color:var(--text-100)}
+.footer-col a:focus-visible{outline:1px auto var(--ring);outline-offset:1px}
+.footer-bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--border-06);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:var(--fs-note);color:var(--text-60)}
+
+/* ============ 入场动画（IntersectionObserver） ============ */
+.reveal{opacity:.001;transform:translateY(16px);
+  transition:opacity var(--dur-entrance) var(--ease-entrance),transform var(--dur-entrance) var(--ease-entrance)}
+.reveal.is-in{opacity:1;transform:none}
+
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;padding:8px 12px;border-radius:var(--r-control);
+  background:var(--surface-2);color:var(--text-100);font-size:var(--fs-note)}
+.skip:focus{left:12px}
+
+/* ============ 响应式 ============ */
+@media (max-width:1024px){
+  :root{--section-y:64px;--section-y-lg:88px;--section-y-cta:112px;--fs-display:56px;--fs-heading:40px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .atom-grid{grid-template-columns:repeat(2,1fr)}
+  .faq{gap:32px}
+  .window-body{grid-template-columns:180px 1fr}
+  .win-col:last-child{display:none}
+  .footer-grid{grid-template-columns:1fr repeat(3,1fr)}
+  .nav a:nth-child(n+3){display:none}
+}
+@media (max-width:768px){
+  :root{--gutter:16px;--section-y:56px;--section-y-lg:72px;--section-y-cta:88px;--fs-display:40px;--fs-heading:32px;--fs-sub:22px}
+  .hero{padding-top:96px}
+  .nav{display:none}
+  .grid-3,.grid-2,.split,.atom-grid{grid-template-columns:1fr}
+  .window-body{grid-template-columns:1fr}
+  .win-col:first-child{display:none}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-canvas{display:none}
+  .cta-row{flex-direction:column;align-items:stretch;max-width:384px;margin-inline:auto}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+  .icon-link{display:none}
+}
+
+/* ============ 动效降级 ============ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .marquee-track,.spinner,.dots i,.bot .eye i,.pulse-ring::after{animation:none!important}
+  .tab-indicator,.window,.panel.is-active,.btn,.card,.nav a,.stat-pill,.icon-link,.input,.acc-trigger,
+  .header-backdrop,.marquee-item{transition:none!important}
+  .acc-panel.is-open,.acc-panel.is-closing{animation:none!important;height:auto}
+  .tab-progress{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主内容</a>
+
+<!-- ============ Header ============ -->
+<header class="site-header">
+  <div class="header-backdrop" aria-hidden="true"></div>
+  <div class="site-container header-inner">
+    <a class="brand" href="#top" aria-label="Demo Deck 首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 17c3-6 6-9 9-9s6 3 9 9"/><path d="M8 17h8"/><circle cx="12" cy="6" r="1.4"/>
+      </svg>
+      <span>Demo Deck</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#bots">智能体</a>
+      <a href="#docs">文档</a>
+      <a href="#changelog">更新日志</a>
+      <a href="#enterprise">企业版</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-link" href="#community" aria-label="社区主页">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
+      </a>
+      <a class="icon-link" href="#feed" aria-label="动态订阅">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 19L19 5M19 5H8M19 5v11"/></svg>
+      </a>
+      <a class="stat-pill" href="#stars" aria-label="星标数量">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9 6.7 19.6l1-5.8L3.5 9.7l5.9-.9z"/></svg>
+        <span>8.6k</span>
+      </a>
+      <a class="btn btn-ghost btn-sm" href="#plugins">插件</a>
+      <a class="btn btn-primary btn-sm" href="#download">下载</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ Hero ============ -->
+<section class="hero" id="top">
+  <div class="site-container hero-inner">
+    <p class="eyebrow"><span>由</span><span class="mark" aria-hidden="true">◆</span><span>Demo 加速器</span><span>支持</span></p>
+    <h1 class="display">一屏调度你的智能体编队</h1>
+    <p class="lead">在各自独立的工作树里并行运行多个编码智能体，随时接管、审阅与合并结果。</p>
+    <div class="cta-row">
+      <a class="btn btn-primary btn-lg" href="#download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
+        <span>下载桌面版</span>
+      </a>
+      <a class="btn btn-outline btn-lg" href="#repo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2.2-6-2.7"/><path d="M15 21v-3.4c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.9 5.8 3.2 5.8 3.2a4.3 4.3 0 0 0-.1 3.2A4.7 4.7 0 0 0 4.4 9.6c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+        <span>查看代码仓库</span>
+      </a>
+    </div>
+    <p class="platform-note">另支持 arm64 · x64 · Linux</p>
+  </div>
+
+  <!-- 分段控制器 + 应用窗口展台 -->
+  <div class="site-container">
+    <div class="tabbar-wrap">
+      <div class="tabbar" role="tablist" aria-label="能力演示">
+        <span class="tab-indicator" aria-hidden="true"></span>
+        <button class="tab" role="tab" id="tab-0" aria-selected="true" aria-controls="panel-0" data-index="0">编排智能体</button>
+        <button class="tab" role="tab" id="tab-1" aria-selected="false" aria-controls="panel-1" data-index="1">对话或终端</button>
+        <button class="tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" data-index="2">审阅产物</button>
+        <button class="tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" data-index="3">版本集成</button>
+        <button class="tab" role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4" data-index="4">插件扩展</button>
+        <button class="tab" role="tab" id="tab-5" aria-selected="false" aria-controls="panel-5" data-index="5">随处运行</button>
+        <span class="tab-progress" aria-hidden="true"><i></i></span>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="window">
+        <div class="window-inner">
+          <div class="window-chrome">
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="window-title">Demo Deck</span>
+            <div class="window-tabs" aria-hidden="true">
+              <span>首页</span><span>修复结算 · 进行中</span>
+            </div>
+          </div>
+          <div class="window-body">
+            <!-- 侧栏 -->
+            <div class="win-col">
+              <div class="win-head">工作区</div>
+              <div class="win-list">
+                <div class="win-item is-active"><span class="avatar"></span><span>巡检助手</span><span class="meta">9m</span></div>
+                <div class="win-item"><span class="avatar"></span><span>结算修复</span><span class="meta">42m</span></div>
+                <div class="win-item"><span class="avatar"></span><span>指标周报</span><span class="meta">41m</span></div>
+                <div class="win-item"><span class="avatar"></span><span>文档同步</span><span class="meta">2h</span></div>
+                <div class="win-item"><span class="avatar"></span><span>回归测试</span><span class="meta">5h</span></div>
+                <div class="win-item"><span class="avatar"></span><span>发布说明</span><span class="meta">1d</span></div>
+              </div>
+            </div>
+            <!-- 会话流（随 tab 切换） -->
+            <div class="win-col">
+              <div class="win-head">会话</div>
+              <div class="win-session">
+                <div class="panel is-active" id="panel-0" role="tabpanel" aria-labelledby="tab-0">
+                  <div class="win-msg me">修复结算流程：优惠码在区域税费计算前被跳过，请定位并补齐校验。</div>
+                  <div class="win-meta">已工作 48 秒</div>
+                  <div class="win-row"><span class="dot dot-amber"></span><span class="tag">进行中</span><span>结算修复 · 已创建独立工作树</span></div>
+                  <div class="win-row"><span class="dot dot-amber"></span><span class="tag">进行中</span><span>指标周报 · 汇总最近三次提交</span></div>
+                  <div class="win-row"><span class="dot dot-green"></span><span class="tag">已完成</span><span>回归测试 · 38 项全部通过</span></div>
+                  <div class="win-msg">三项任务已在各自的工作树中并行推进，完成后会自动生成合并请求。</div>
+                </div>
+                <div class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+                  <div class="win-msg me">在终端里跑一遍构建，然后把日志贴回对话。</div>
+                  <div class="win-meta">终端已连接 · 1 个会话</div>
+                  <div class="win-row"><span class="dot dot-blue"></span><span class="tag">命令</span><span class="mono">pnpm build --filter checkout</span></div>
+                  <div class="win-row"><span class="dot dot-green"></span><span class="tag">输出</span><span>构建完成，用时 12.4 秒，零警告</span></div>
+                  <div class="win-msg">对话与终端共享同一上下文，命令输出可直接引用为证据。</div>
+                </div>
+                <div class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2">
+                  <div class="win-meta">审阅 · 3 个文件变更</div>
+                  <div class="win-row"><span class="dot dot-green"></span><span class="tag">+52</span><span>结算校验逻辑</span></div>
+                  <div class="win-row"><span class="dot dot-amber"></span><span class="tag">−0</span><span>区域税费表</span></div>
+                  <div class="win-row"><span class="dot dot-blue"></span><span class="tag">审阅</span><span>可直接在差异视图里逐行批注</span></div>
+                  <div class="win-msg">差异、截图与预览并排呈现，批注会回到对应智能体的上下文。</div>
+                </div>
+                <div class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3">
+                  <div class="win-meta">版本集成 · 2 个分支</div>
+                  <div class="win-row"><span class="dot dot-green"></span><span class="tag">已推送</span><span class="mono">fix/checkout-tax</span></div>
+                  <div class="win-row"><span class="dot dot-amber"></span><span class="tag">待合并</span><span class="mono">chore/weekly-metrics</span></div>
+                  <div class="win-msg">每个工作树对应一个分支，合并请求由智能体起草、由你确认。</div>
+                </div>
+                <div class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4">
+                  <div class="win-meta">插件扩展 · 4 个已启用</div>
+                  <div class="win-row"><span class="dot dot-blue"></span><span class="tag">插件</span><span>工单同步 · 双向写入</span></div>
+                  <div class="win-row"><span class="dot dot-blue"></span><span class="tag">插件</span><span>日历排程 · 定时触发</span></div>
+                  <div class="win-row"><span class="dot dot-green"></span><span class="tag">插件</span><span>文档检索 · 本地索引</span></div>
+                  <div class="win-msg">插件以清单文件声明能力，安装后立即出现在命令面板。</div>
+                </div>
+                <div class="panel" id="panel-5" role="tabpanel" aria-labelledby="tab-5">
+                  <div class="win-meta">随处运行 · 3 台设备在线</div>
+                  <div class="win-row"><span class="dot dot-green"></span><span class="tag">在线</span><span>桌面端 · 主力工作站</span></div>
+                  <div class="win-row"><span class="dot dot-green"></span><span class="tag">在线</span><span>常驻主机 · 夜间队列</span></div>
+                  <div class="win-row"><span class="dot dot-amber"></span><span class="tag">待机</span><span>移动端 · 仅审批</span></div>
+                  <div class="win-msg">任务在常驻主机上继续执行，移动端只负责审批与回复。</div>
+                </div>
+                <div class="win-composer">
+                  <div class="composer">
+                    <span>提问、@ 文件或输入 / 唤起命令</span>
+                    <span class="send" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- 详情栏 -->
+            <div class="win-col">
+              <div class="win-head">详情</div>
+              <div class="win-side-list">
+                <div class="win-side-row"><span class="dot dot-amber"></span><span>结算修复</span><span class="num">4m</span></div>
+                <div class="win-side-row"><span class="dot dot-amber"></span><span>指标周报</span><span class="num">41m</span></div>
+                <div class="win-side-row"><span class="dot dot-blue"></span><span>文档同步</span><span class="num">2h</span></div>
+                <div class="win-side-row"><span class="dot dot-green"></span><span>回归测试</span><span class="num">已通过</span></div>
+                <div class="win-side-row"><span class="dot dot-muted"></span><span>发布说明</span><span class="num">1d</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 跑马灯 ============ -->
+<section class="marquee-section" aria-label="示例伙伴">
+  <div class="marquee" data-marquee>
+    <div class="marquee-track">
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>伙伴 01</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>伙伴 02</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 18L12 6l8 12z"/></svg>伙伴 03</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>伙伴 04</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>伙伴 05</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/></svg>伙伴 06</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>伙伴 07</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4l8 14H4z"/></svg>伙伴 08</span>
+    </div>
+    <div class="marquee-track" aria-hidden="true">
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/></svg>伙伴 01</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>伙伴 02</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18L12 6l8 12z"/></svg>伙伴 03</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M12 5v14"/></svg>伙伴 04</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6h12v12H6z"/></svg>伙伴 05</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/></svg>伙伴 06</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg>伙伴 07</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4l8 14H4z"/></svg>伙伴 08</span>
+    </div>
+    <div class="marquee-track" aria-hidden="true">
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/></svg>伙伴 01</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>伙伴 02</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18L12 6l8 12z"/></svg>伙伴 03</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M12 5v14"/></svg>伙伴 04</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6h12v12H6z"/></svg>伙伴 05</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/></svg>伙伴 06</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg>伙伴 07</span>
+      <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4l8 14H4z"/></svg>伙伴 08</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 按钮体系 ============ -->
+<section class="section" id="buttons">
+  <div class="site-container">
+    <div class="section-head reveal">
+      <h2 class="heading">按钮体系</h2>
+      <p>全站只有三种按钮形态：反色主按钮承担唯一行动，描边按钮承担次级行动，面按钮只出现在顶栏。禁用态统一降到 40% 不透明度。</p>
+    </div>
+    <div class="grid-3" style="margin-top:48px">
+      <div class="card reveal"><div class="card-body">
+        <div class="card-head"><span class="card-title">主按钮 · 反色</span><span class="badge">44px</span></div>
+        <p class="card-desc">近白底近黑字，悬停降到 90% 白。全页唯一的高对比块。</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+          <a class="btn btn-primary btn-lg" href="#buttons">下载桌面版</a>
+          <a class="btn btn-primary btn-sm" href="#buttons">下载</a>
+        </div>
+      </div></div>
+      <div class="card reveal"><div class="card-body">
+        <div class="card-head"><span class="card-title">描边按钮</span><span class="badge">1px</span></div>
+        <p class="card-desc">透明底 + 白/12% 描边，悬停描边升到 25% 并叠 4% 白底。</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+          <a class="btn btn-outline btn-lg" href="#buttons">查看代码仓库</a>
+          <a class="btn btn-outline btn-sm" href="#buttons">文档</a>
+        </div>
+      </div></div>
+      <div class="card reveal"><div class="card-body">
+        <div class="card-head"><span class="card-title">面按钮 / 文字链 / 禁用</span><span class="badge">顶栏</span></div>
+        <p class="card-desc">面按钮用 4% 白底，文字链无框，禁用态不参与任何过渡。</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px">
+          <a class="btn btn-ghost btn-sm" href="#buttons">插件</a>
+          <a class="btn btn-text" href="#buttons">查看全部 →</a>
+          <button class="btn btn-primary btn-sm" type="button" disabled>不可用</button>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 徽章 / 标签 / 状态点 ============ -->
+<section class="section" id="badges">
+  <div class="site-container">
+    <div class="section-head reveal">
+      <h2 class="heading">徽章、标签与状态点</h2>
+      <p>语义色只允许出现在产品界面截图内部：琥珀表示进行中，蓝色表示信息，绿色表示通过。页面自身的标签一律使用白度分级。</p>
+    </div>
+    <div class="grid-3" style="margin-top:48px">
+      <div class="card reveal"><div class="card-body">
+        <span class="card-title">中性标签</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <span class="badge">默认</span><span class="badge">进行中</span><span class="pill">12</span><span class="pill pill-count">3</span>
+        </div>
+      </div></div>
+      <div class="card reveal"><div class="card-body">
+        <span class="card-title">语义标签（仅截图内）</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <span class="badge badge-amber">进行中</span><span class="badge badge-blue">信息</span><span class="badge badge-green">已通过</span>
+        </div>
+      </div></div>
+      <div class="card reveal"><div class="card-body">
+        <span class="card-title">状态点</span>
+        <div style="display:flex;gap:16px;align-items:center;margin-top:12px">
+          <span class="dot dot-amber"></span><span class="dot dot-blue"></span><span class="dot dot-green"></span><span class="dot dot-muted"></span>
+          <span class="pill" style="gap:8px"><span class="dot dot-green"></span>在线</span>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 签名动效原子 ============ -->
+<section class="section" id="atoms">
+  <div class="site-container">
+    <div class="section-head reveal">
+      <h2 class="heading">签名动效原子</h2>
+      <p>这些是全站唯一"会动"的东西：环形 spinner、错相思考点、眨眼头像、进度条与脉冲环。全部按实测时长与缓动复刻。</p>
+    </div>
+    <div class="atom-grid" style="margin-top:48px">
+      <div class="atom reveal">
+        <div class="stage-box"><span class="spinner" aria-hidden="true"></span></div>
+        <span class="card-title">环形 spinner</span>
+        <span class="label">1s · linear · infinite</span>
+      </div>
+      <div class="atom reveal">
+        <div class="stage-box"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <span class="card-title">思考点阵</span>
+        <span class="label">1.2s · ease-in-out · 负延迟错相</span>
+      </div>
+      <div class="atom reveal">
+        <div class="stage-box"><span class="bot" aria-hidden="true"><span class="eye"><i></i></span><span class="eye b"><i></i></span></span></div>
+        <span class="card-title">眨眼头像</span>
+        <span class="label">5.2s · 两组延迟 0s / 2.3s</span>
+      </div>
+      <div class="atom reveal">
+        <div class="stage-box" style="flex-direction:column;gap:14px;padding-inline:20px">
+          <span class="progress" aria-hidden="true"><i></i></span>
+          <span class="pulse-ring" aria-hidden="true"></span>
+        </div>
+        <span class="card-title">进度条 / 脉冲环</span>
+        <span class="label">scaleX 推进 · 1.6s 脉冲</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 卡片网格 ============ -->
+<section class="section-lg" id="cards">
+  <div class="site-container">
+    <div class="section-head reveal">
+      <h2 class="heading">卡片与界面舞台</h2>
+      <p>卡片靠 1px 白/7% 描边分区，不带阴影；上半部是界面舞台，下半部是标题与描述。悬停描边升到 16%，聚焦升到 30%。</p>
+    </div>
+    <div class="grid-3" style="margin-top:48px">
+      <article class="card reveal" tabindex="0">
+        <div class="card-media"><div class="mock">
+          <div class="mock-row"><span class="avatar"></span><span class="bar"></span></div>
+          <div class="mock-row"><span class="avatar"></span><span class="bar short"></span></div>
+          <div class="mock-row"><span class="avatar"></span><span class="bar"></span></div>
+        </div></div>
+        <div class="card-body">
+          <div class="card-head"><h3 class="card-title">并行工作树</h3><span class="inspect">点击查看</span></div>
+          <p class="card-desc">每个任务在独立工作树里推进，互不干扰。</p>
+        </div>
+      </article>
+      <article class="card reveal" tabindex="0">
+        <div class="card-media"><div class="mock">
+          <div class="mock-row"><span class="dot dot-amber"></span><span class="bar"></span></div>
+          <div class="mock-row"><span class="dot dot-green"></span><span class="bar short"></span></div>
+          <div class="mock-row"><span class="dot dot-blue"></span><span class="bar"></span></div>
+        </div></div>
+        <div class="card-body">
+          <div class="card-head"><h3 class="card-title">状态一览</h3><span class="inspect">点击查看</span></div>
+          <p class="card-desc">进行中、已完成与待审阅在同一屏内对齐。</p>
+        </div>
+      </article>
+      <article class="card reveal" tabindex="0">
+        <div class="card-media"><div class="mock">
+          <div class="mock-row"><span class="avatar"></span><span class="bar short"></span></div>
+          <div class="mock-row"><span class="avatar"></span><span class="bar"></span></div>
+          <div class="mock-row"><span class="avatar"></span><span class="bar short"></span></div>
+        </div></div>
+        <div class="card-body">
+          <div class="card-head"><h3 class="card-title">上下文共享</h3><span class="inspect">点击查看</span></div>
+          <p class="card-desc">对话、终端与差异视图共享同一份上下文。</p>
+        </div>
+      </article>
+      <article class="card reveal" tabindex="0">
+        <div class="card-media"><div class="mock">
+          <div class="mock-row"><span class="avatar"></span><span class="bar"></span></div>
+          <div class="mock-row"><span class="avatar"></span><span class="bar"></span></div>
+        </div></div>
+        <div class="card-body">
+          <div class="card-head"><h3 class="card-title">审批流</h3><span class="inspect">点击查看</span></div>
+          <p class="card-desc">默认只读，越权动作先回到你这里确认。</p>
+        </div>
+      </article>
+      <article class="card reveal" tabindex="0">
+        <div class="card-media"><div class="mock">
+          <div class="mock-row"><span class="dot dot-green"></span><span class="bar short"></span></div>
+          <div class="mock-row"><span class="dot dot-green"></span><span class="bar"></span></div>
+          <div class="mock-row"><span class="dot dot-amber"></span><span class="bar short"></span></div>
+        </div></div>
+        <div class="card-body">
+          <div class="card-head"><h3 class="card-title">用量与账号</h3><span class="inspect">点击查看</span></div>
+          <p class="card-desc">配额消耗与重置时间在同一处可见。</p>
+        </div>
+      </article>
+      <article class="card reveal" tabindex="0">
+        <div class="card-media"><div class="mock">
+          <div class="mock-row"><span class="avatar"></span><span class="bar"></span></div>
+          <div class="mock-row"><span class="avatar"></span><span class="bar short"></span></div>
+        </div></div>
+        <div class="card-body">
+          <div class="card-head"><h3 class="card-title">插件市场</h3><span class="inspect">点击查看</span></div>
+          <p class="card-desc">用清单文件声明能力，安装即出现在命令面板。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 表单 ============ -->
+<section class="section" id="inputs">
+  <div class="site-container">
+    <div class="section-head reveal">
+      <h2 class="heading">输入框</h2>
+      <p>40px 高、8px 圆角、10% 白描边；聚焦时描边升到 35% 并叠 3px 白色光环。命令类输入使用等宽字体。</p>
+    </div>
+    <div class="grid-3" style="margin-top:48px">
+      <div class="card reveal"><div class="card-body">
+        <div class="field">
+          <label for="f-name">工作区名称</label>
+          <input class="input" id="f-name" type="text" placeholder="例如：结算修复">
+          <span class="hint">用于在工作树列表中标识。</span>
+        </div>
+      </div></div>
+      <div class="card reveal"><div class="card-body">
+        <div class="field">
+          <label for="f-cmd">启动命令</label>
+          <input class="input mono" id="f-cmd" type="text" value="pnpm test --filter checkout">
+          <span class="hint">等宽字体，便于核对参数。</span>
+        </div>
+      </div></div>
+      <div class="card reveal"><div class="card-body">
+        <div class="field">
+          <label for="f-disabled">只读字段</label>
+          <input class="input" id="f-disabled" type="text" value="由管理员锁定" disabled>
+          <span class="hint">禁用态不响应悬停与聚焦。</span>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 两列图文 ============ -->
+<section class="section-lg" id="split">
+  <div class="site-container">
+    <div class="split">
+      <div class="copy reveal">
+        <h2 class="heading">打开任务，随时接手</h2>
+        <p class="card-desc" style="font-size:16px;line-height:24px">当任务变成代码，每个智能体都在自己的工作树里推进。随时打开任意一个，精确查看它改了什么，再决定是否合并。</p>
+        <ul class="points">
+          <li><b>逐行批注。</b>批注会回到对应智能体的上下文。</li>
+          <li><b>随时接管。</b>同一个编辑器、终端与浏览器。</li>
+          <li><b>先审后合。</b>默认只读，越权动作先问过你。</li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+          <a class="btn btn-primary btn-lg" href="#download">下载桌面版</a>
+          <a class="btn btn-outline btn-lg" href="#docs">阅读文档</a>
+        </div>
+      </div>
+      <div class="mock-panel reveal">
+        <div class="mock-metrics">
+          <div class="mock-metric"><div class="k">访问量</div><div class="v">12,480</div><div class="d" style="color:var(--signal-green)">+2%</div></div>
+          <div class="mock-metric"><div class="k">注册</div><div class="v">318</div><div class="d" style="color:#ff6b6b">−18%</div></div>
+          <div class="mock-metric"><div class="k">激活率</div><div class="v">41%</div><div class="d" style="color:var(--signal-green)">+1%</div></div>
+        </div>
+        <div class="mock-row"><span class="avatar"></span><span class="bar"></span><span class="pill">4m</span></div>
+        <div class="mock-row"><span class="avatar"></span><span class="bar short"></span><span class="pill">41m</span></div>
+        <div class="mock-row"><span class="avatar"></span><span class="bar"></span><span class="pill">2h</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 对比表 ============ -->
+<section class="section-lg" id="compare">
+  <div class="site-container">
+    <div class="section-head reveal">
+      <h2 class="heading">能力对比</h2>
+      <p>命中列使用近白文字，未命中列降到白/42%，靠白度而不是颜色完成对比。</p>
+    </div>
+    <div class="table-card reveal">
+      <table>
+        <thead>
+          <tr><th scope="col">能力</th><th scope="col">Demo Deck</th><th scope="col">传统编辑器</th><th scope="col">封装工具</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">并行工作树</th><td class="is-hit">原生支持</td><td>需手动切换</td><td>部分支持</td></tr>
+          <tr><th scope="row">智能体接管</th><td class="is-hit">随时接手</td><td>—</td><td>受限</td></tr>
+          <tr><th scope="row">逐行批注回写</th><td class="is-hit">支持</td><td>—</td><td>—</td></tr>
+          <tr><th scope="row">移动端审批</th><td class="is-hit">支持</td><td>—</td><td>部分支持</td></tr>
+          <tr><th scope="row">插件清单</th><td class="is-hit">声明式</td><td>扩展市场</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section-lg" id="faq">
+  <div class="site-container">
+    <div class="faq">
+      <div class="reveal">
+        <h2 class="heading">常见问题</h2>
+      </div>
+      <div class="accordion reveal" data-accordion>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="acc-1" id="acc-t-1">
+            <span>这是什么工具？</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button></h3>
+          <div class="acc-panel" id="acc-1" role="region" aria-labelledby="acc-t-1"><div class="inner">一个面向并行智能体的开发环境：每个任务在独立工作树里运行，结果以差异与预览呈现，由你确认后合并。</div></div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="acc-2" id="acc-t-2">
+            <span>工作树是怎么隔离的？</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button></h3>
+          <div class="acc-panel" id="acc-2" role="region" aria-labelledby="acc-t-2"><div class="inner">每个任务对应一个工作树与一个分支，改动以合并请求的形式回到主干，互不覆盖。</div></div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="acc-3" id="acc-t-3">
+            <span>支持哪些智能体？</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button></h3>
+          <div class="acc-panel" id="acc-3" role="region" aria-labelledby="acc-t-3"><div class="inner">通过命令行接入任意智能体，账号与订阅沿用你已有的方案。</div></div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="acc-4" id="acc-t-4">
+            <span>可以在手机上审批吗？</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button></h3>
+          <div class="acc-panel" id="acc-4" role="region" aria-labelledby="acc-t-4"><div class="inner">可以。任务在常驻主机上继续执行，移动端负责回复、审批与发起新任务。</div></div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="acc-5" id="acc-t-5">
+            <span>是否开源？</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button></h3>
+          <div class="acc-panel" id="acc-5" role="region" aria-labelledby="acc-t-5"><div class="inner">核心以开源许可发布，可自行构建与自托管。</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 终 CTA ============ -->
+<section class="cta" id="download">
+  <div class="site-container">
+    <h2 class="display reveal">现在就开始</h2>
+    <p class="lead reveal">免费且开源，功能每天发布。把并行智能体放进一个窗口。</p>
+    <div class="cta-row reveal">
+      <a class="btn btn-primary btn-lg" href="#download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
+        <span>下载桌面版</span>
+      </a>
+      <a class="btn btn-outline btn-lg" href="#community">加入社区</a>
+    </div>
+    <p class="platform-note reveal">另支持 arm64 · x64 · Linux</p>
+  </div>
+</section>
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer class="site-footer">
+  <canvas class="footer-canvas" aria-hidden="true"></canvas>
+  <div class="site-container footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 17c3-6 6-9 9-9s6 3 9 9"/><path d="M8 17h8"/><circle cx="12" cy="6" r="1.4"/>
+          </svg>
+          <span>Demo Deck</span>
+        </a>
+        <p>面向并行智能体的开发环境。免费、开源，支持桌面与常驻主机。</p>
+      </div>
+      <div class="footer-col">
+        <h3>产品</h3>
+        <ul>
+          <li><a href="#download">下载</a></li>
+          <li><a href="#changelog">更新日志</a></li>
+          <li><a href="#plugins">插件</a></li>
+          <li><a href="#enterprise">企业版</a></li>
+          <li><a href="#docs">文档</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>社区</h3>
+        <ul>
+          <li><a href="#repo">代码仓库</a></li>
+          <li><a href="#community">讨论区</a></li>
+          <li><a href="#feed">动态订阅</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>公司</h3>
+        <ul>
+          <li><a href="#status">服务状态</a></li>
+          <li><a href="#privacy">隐私</a></li>
+          <li><a href="#terms">条款</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Demo Deck. 保留所有权利。测试备案号 00000000000000</span>
+      <span>由 Demo 加速器支持 · 示例文案与名称均为测试数据</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---------- 入场动画：IntersectionObserver + CSS transition ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if (reduce.matches || !("IntersectionObserver" in window)) {
+    reveals.forEach(function(el){ el.classList.add("is-in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---------- 跑马灯：离屏暂停（实测行为）+ hover 暂停（CSS） ---------- */
+  var marquee = document.querySelector("[data-marquee]");
+  if (marquee && "IntersectionObserver" in window) {
+    var mio = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        marquee.classList.toggle("is-offscreen", !entry.isIntersecting);
+        if (entry.isIntersecting) marquee.classList.add("is-in");
+      });
+    }, { threshold: 0.05 });
+    mio.observe(marquee);
+  }
+
+  /* ---------- Tab：指示器平移 + 面板淡入 + 自动轮播 + 进度条 ---------- */
+  var tabbar = document.querySelector(".tabbar");
+  if (tabbar) {
+    var tabs = Array.prototype.slice.call(tabbar.querySelectorAll(".tab"));
+    var indicator = tabbar.querySelector(".tab-indicator");
+    var progress = tabbar.querySelector(".tab-progress i");
+    var panels = tabs.map(function(t){ return document.getElementById(t.getAttribute("aria-controls")); });
+    var index = 0;
+    var AUTO_MS = 17000;
+    var start = performance.now();
+    var rafId = null;
+
+    function place(){
+      var t = tabs[index];
+      if (!t || !indicator) return;
+      indicator.style.width = t.offsetWidth + "px";
+      indicator.style.transform = "translateX(" + (t.offsetLeft - 4) + "px)";
+    }
+
+    function select(i, userTriggered){
+      index = (i + tabs.length) % tabs.length;
+      tabs.forEach(function(t, n){ t.setAttribute("aria-selected", n === index ? "true" : "false"); });
+      panels.forEach(function(p, n){
+        if (!p) return;
+        p.classList.toggle("is-active", n === index);
+      });
+      place();
+      start = performance.now();
+      if (userTriggered && rafId === null) loop();
+    }
+
+    function tick(now){
+      var ratio = Math.min(1, (now - start) / AUTO_MS);
+      if (progress) progress.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+      if (ratio >= 1) {
+        select(index + 1, false);
+      }
+    }
+
+    function loop(){
+      if (reduce.matches) { rafId = null; return; }
+      rafId = requestAnimationFrame(function(now){
+        tick(now);
+        loop();
+      });
+    }
+
+    tabs.forEach(function(t, n){
+      t.addEventListener("click", function(){ select(n, true); });
+      t.addEventListener("keydown", function(e){
+        if (e.key === "ArrowRight") { e.preventDefault(); tabs[(n + 1) % tabs.length].focus(); select(n + 1, true); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); tabs[(n - 1 + tabs.length) % tabs.length].focus(); select(n - 1, true); }
+      });
+    });
+
+    window.addEventListener("resize", place);
+    select(0, false);
+    if (!reduce.matches) loop();
+    reduce.addEventListener && reduce.addEventListener("change", function(){
+      if (reduce.matches) { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
+      else { loop(); }
+    });
+  }
+
+  /* ---------- 手风琴：accordion-down / accordion-up 200ms ---------- */
+  Array.prototype.slice.call(document.querySelectorAll("[data-accordion]")).forEach(function(root){
+    root.querySelectorAll(".acc-trigger").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var panel = document.getElementById(btn.getAttribute("aria-controls"));
+        if (!panel) return;
+        var open = btn.getAttribute("aria-expanded") === "true";
+
+        /* 降级：不做高度动画，直接切换 */
+        if (reduce.matches) {
+          btn.setAttribute("aria-expanded", open ? "false" : "true");
+          panel.classList.toggle("is-open", !open);
+          panel.style.height = open ? "0px" : "auto";
+          return;
+        }
+
+        if (open) {
+          panel.style.setProperty("--panel-h", panel.scrollHeight + "px");
+          panel.classList.remove("is-open");
+          panel.classList.add("is-closing");
+          btn.setAttribute("aria-expanded", "false");
+          panel.addEventListener("animationend", function handler(){
+            panel.classList.remove("is-closing");
+            panel.style.height = "0px";
+            panel.removeEventListener("animationend", handler);
+          });
+        } else {
+          panel.style.height = "";
+          panel.style.setProperty("--panel-h", panel.scrollHeight + "px");
+          panel.classList.remove("is-closing");
+          panel.classList.add("is-open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+  });
+
+  /* ---------- 页脚点阵插画（静态，绘制一次） ---------- */
+  var canvas = document.querySelector(".footer-canvas");
+  if (canvas && canvas.getContext) {
+    var draw = function(){
+      var rect = canvas.getBoundingClientRect();
+      var w = Math.max(1, Math.round(rect.width));
+      var h = Math.max(1, Math.round(rect.height));
+      canvas.width = w;
+      canvas.height = h;
+      var ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, w, h);
+      var greens = ["#0c332b", "#104037", "#14523f", "#1c6b5a"];
+      var strands = [
+        { x: 0.04, amp: 0.035, len: 0.92, phase: 0.2 },
+        { x: 0.09, amp: 0.028, len: 0.78, phase: 1.4 },
+        { x: 0.15, amp: 0.04, len: 0.6, phase: 2.6 },
+        { x: 0.86, amp: 0.035, len: 0.86, phase: 0.9 },
+        { x: 0.91, amp: 0.03, len: 0.7, phase: 2.1 },
+        { x: 0.96, amp: 0.04, len: 0.95, phase: 3.3 }
+      ];
+      var step = 9;
+      strands.forEach(function(s, si){
+        var top = h * (1 - s.len);
+        for (var y = h - 6; y > top; y -= step) {
+          var t = (h - y) / (h - top);
+          var x = w * s.x + Math.sin(t * 6.2 + s.phase) * w * s.amp * (0.35 + t);
+          var size = 2.2 + t * 1.8;
+          ctx.fillStyle = greens[(si + Math.floor(t * 4)) % greens.length];
+          ctx.beginPath();
+          ctx.arc(x, y, size, 0, Math.PI * 2);
+          ctx.fill();
+          if (si % 3 === 0 && Math.floor(t * 20) % 7 === 0) {
+            ctx.fillStyle = "rgba(126,226,241,.35)";
+            ctx.beginPath();
+            ctx.arc(x + 5, y - 3, 1.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      });
+    };
+    draw();
+    window.addEventListener("resize", draw);
+  }
+})();
+</script>
+</body>
+</html>

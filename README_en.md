@@ -8,6 +8,16 @@ Browse, preview, and copy the templates in the interactive home page, or explore
 
 ## Gallery
 
+### [Abyss Hairline](./templates/Abyss-Hairline/)
+
+<p>
+  <img src="./assets/screenshots/Abyss-Hairline-01.png" width="32.5%" alt="Abyss Hairline — slide 01" />
+  <img src="./assets/screenshots/Abyss-Hairline-02.png" width="32.5%" alt="Abyss Hairline — slide 02" />
+  <img src="./assets/screenshots/Abyss-Hairline-03.png" width="32.5%" alt="Abyss Hairline — slide 03" />
+</p>
+
+> Hairline-bordered developer-tool style on near-black (#08090A): 1px white/6–14% borders do all the separation and the only large shadow is reserved for the terminal window stage; text hierarchy is expressed purely through white-alpha steps (100/90/85/65/60/42) while the 72px negative-tracking display type never exceeds weight 500. Signature motion reproduced from live measurements — ~450ms 16px rise-and-fade entrance, 300ms sliding indicator on an auto-advancing segmented control (≈17s per tab), 70s linear logo marquee (≈23.5px/s, paused off-screen and on hover), 1s ring spinners, 1.2s offset thinking dots, 5.2s blinking avatar and 200ms accordion height animation. Colour is only allowed inside product UI mockups. All copy and names are test data.
+
 ### [Academia](./templates/Academia/)
 
 <p>
