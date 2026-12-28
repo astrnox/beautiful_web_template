@@ -188,6 +188,16 @@
 
 > 苹果风格美学，搭配丰富的网格渐变、高级感模糊与克制的布局。
 
+### [Halftone Sky Editorial](./templates/Halftone-Sky-Editorial/)
+
+<p>
+  <img src="./assets/screenshots/Halftone-Sky-Editorial-01.png" width="32.5%" alt="Halftone Sky Editorial — slide 01" />
+  <img src="./assets/screenshots/Halftone-Sky-Editorial-02.png" width="32.5%" alt="Halftone Sky Editorial — slide 02" />
+  <img src="./assets/screenshots/Halftone-Sky-Editorial-03.png" width="32.5%" alt="Halftone Sky Editorial — slide 03" />
+</p>
+
+> 晴空蓝半调云首屏 + 暖中性编辑式排版 + 像素位图字标 + 等宽徽章 + 黑白纪实照片收尾；标题乱码解码轮换、云加载点阵、演示脚本循环、证言错峰入场与图标互换均按源站实测节奏复刻，支持深浅双模式与减少动态降级。
+
 ### [Hues Live Canvas](./templates/Hues-Live-Canvas/)
 
 <p>

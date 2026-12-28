@@ -188,6 +188,16 @@ Browse, preview, and copy the templates in the interactive home page, or explore
 
 > Apple-inspired aesthetic with rich mesh gradients, premium blur, and constrained layouts.
 
+### [Halftone Sky Editorial](./templates/Halftone-Sky-Editorial/)
+
+<p>
+  <img src="./assets/screenshots/Halftone-Sky-Editorial-01.png" width="32.5%" alt="Halftone Sky Editorial — slide 01" />
+  <img src="./assets/screenshots/Halftone-Sky-Editorial-02.png" width="32.5%" alt="Halftone Sky Editorial — slide 02" />
+  <img src="./assets/screenshots/Halftone-Sky-Editorial-03.png" width="32.5%" alt="Halftone Sky Editorial — slide 03" />
+</p>
+
+> A halftone-cloud sky hero over warm-neutral editorial typography, with a pixel bitmap wordmark, mono badges, and a black-and-white documentary photo closer. The scrambling headline rotation, cloud loader dot matrix, scripted demo loops, staggered testimonial reveal, and icon-swap button all follow the measured source rhythm, with light/dark themes and reduced-motion fallbacks.
+
 ### [Hues Live Canvas](./templates/Hues-Live-Canvas/)
 
 <p>
